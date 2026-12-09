@@ -973,7 +973,7 @@ function renderPromociones() {
       ? (promo.tipo === "PRODUCTO" ? objetivo.nombre : `Categoria: ${objetivo.nombre}`)
       : `#${promo.idReferencia}`;
     const vigencia = [promo.fechaInicio, promo.fechaFin]
-      .map((f) => (f ? dateFormat.format(new Date(f)) : "...")
+      .map((f) => (f ? dateFormat.format(new Date(f)) : "..."))
       .join(" - ");
     return `
     <tr>
