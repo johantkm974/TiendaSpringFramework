@@ -40,8 +40,14 @@ public class TiendaController {
     }
 
     @GetMapping("/productos-comprados")
-    public List<Producto> listarProductosComprados() {
-        return detalleVentaService.listarProductosComprados();
+    public List<ProductoTiendaResponse> listarProductosComprados() {
+        // Destacados: con datos de promoción y las promociones PRIMERO
+        return tiendaService.listarDestacados(detalleVentaService.listarProductosComprados());
+    }
+
+    @GetMapping("/promociones")
+    public List<Map<String, Object>> promocionesVigentes() {
+        return tiendaService.promocionesVigentes();
     }
 
     @GetMapping("/productos/{id}")

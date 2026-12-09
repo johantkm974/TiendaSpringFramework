@@ -37,6 +37,7 @@
       <button class="nav-item" data-view="categorias">Categorias</button>
       <button class="nav-item" data-view="banners">Banners</button>
       <button class="nav-item" data-view="contenido">Contenido</button>
+      <button class="nav-item" data-view="promociones">Promociones</button>
     </nav>
   </aside>
 
@@ -449,6 +450,62 @@
               </tr>
             </thead>
             <tbody id="contenidoRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="promociones">
+      <div class="section-title">
+        <div>
+          <h2>Promociones</h2>
+          <span>Descuentos por producto o por categoria. El precio final se calcula solo.</span>
+        </div>
+      </div>
+
+      <div class="work-grid">
+        <form class="form-panel" id="promoForm">
+          <h3 id="promoFormTitle">Nueva promocion</h3>
+          <input type="hidden" name="idPromocion">
+          <label>Tipo
+            <select name="tipo" id="promoTipo" required>
+              <option value="PRODUCTO">Producto</option>
+              <option value="CATEGORIA">Categoria</option>
+            </select>
+          </label>
+          <label>Aplicar a<select name="idReferencia" id="promoReferencia" required></select></label>
+          <label>Nombre<input name="nombre" placeholder="Oferta Flash"></label>
+          <label>Descuento %<input name="porcentaje" type="number" step="0.01" min="1" max="99" required placeholder="20"></label>
+          <label class="span-2">Mensaje para el cliente<input name="mensaje" placeholder="¡OFERTA! -20% solo por hoy"></label>
+          <label>Desde<input name="fechaInicio" type="datetime-local"></label>
+          <label>Hasta<input name="fechaFin" type="datetime-local"></label>
+          <label>Estado
+            <select name="estado">
+              <option value="ACTIVO">ACTIVO</option>
+              <option value="INACTIVO">INACTIVO</option>
+            </select>
+          </label>
+          <div class="form-actions span-2">
+            <button class="primary-btn" id="promoSubmitBtn" type="submit">Guardar promocion</button>
+            <button class="ghost-btn hidden" id="cancelPromoEditBtn" type="button">Cancelar edicion</button>
+          </div>
+        </form>
+
+        <div class="panel table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Tipo</th>
+                <th>Aplica a</th>
+                <th>Nombre</th>
+                <th>Descuento</th>
+                <th>Vigencia</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="promoRows"></tbody>
           </table>
         </div>
       </div>

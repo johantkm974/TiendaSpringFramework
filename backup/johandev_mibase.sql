@@ -41,7 +41,7 @@ CREATE TABLE `autenticacion` (
 
 LOCK TABLES `autenticacion` WRITE;
 /*!40000 ALTER TABLE `autenticacion` DISABLE KEYS */;
-INSERT INTO `autenticacion` VALUES (1,'admin@ventas.com','$2a$10$nZWV6LAtiIHCzvW6tZAFZ.yrY1U3CX2RkjebqbXdp9o/KG6mqE6cG','2026-12-09 12:49:34.875196',1),(2,'vendedor@ventas.com','$2a$10$pw2CVgVTEXjCgOOlrwOTPejLxP2dPTPnhwOyYJvocz1xblQcWHZu6',NULL,2);
+INSERT INTO `autenticacion` VALUES (1,'admin@ventas.com','$2a$10$nZWV6LAtiIHCzvW6tZAFZ.yrY1U3CX2RkjebqbXdp9o/KG6mqE6cG','2026-12-09 17:20:32.017172',1),(2,'vendedor@ventas.com','$2a$10$pw2CVgVTEXjCgOOlrwOTPejLxP2dPTPnhwOyYJvocz1xblQcWHZu6',NULL,2);
 /*!40000 ALTER TABLE `autenticacion` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -328,6 +328,38 @@ INSERT INTO `productos` VALUES (1,'RTX5070-001','Tarjeta grafica NVIDIA para gam
 UNLOCK TABLES;
 
 --
+-- Table structure for table `promociones`
+--
+
+DROP TABLE IF EXISTS `promociones`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `promociones` (
+  `id_promocion` int(11) NOT NULL AUTO_INCREMENT,
+  `estado` varchar(20) NOT NULL,
+  `fecha_fin` datetime(6) DEFAULT NULL,
+  `fecha_inicio` datetime(6) DEFAULT NULL,
+  `fecha_registro` datetime(6) NOT NULL,
+  `id_referencia` int(11) NOT NULL,
+  `mensaje` varchar(255) DEFAULT NULL,
+  `nombre` varchar(150) DEFAULT NULL,
+  `porcentaje` decimal(5,2) NOT NULL,
+  `tipo` varchar(20) NOT NULL,
+  PRIMARY KEY (`id_promocion`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `promociones`
+--
+
+LOCK TABLES `promociones` WRITE;
+/*!40000 ALTER TABLE `promociones` DISABLE KEYS */;
+INSERT INTO `promociones` VALUES (1,'ACTIVO',NULL,NULL,'2026-12-09 17:09:16.737696',1,'OFERTA -25% solo por hoy','Oferta Flash RTX',25.00,'PRODUCTO');
+/*!40000 ALTER TABLE `promociones` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `roles`
 --
 
@@ -424,4 +456,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-09 15:55:19
+-- Dump completed on 2026-12-09 17:20:42

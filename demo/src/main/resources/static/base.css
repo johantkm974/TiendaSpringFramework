@@ -9,8 +9,11 @@
   --text: #172033;
   --muted: #667085;
   --line: #d9e2df;
-  --green: #0e9f6e;
-  --blue: #2563eb;
+  /* ÚNICO acento de marca: ámbar del banner (#f5b84b).
+     --green/--blue unificados a ámbar oscuro (#b45309) para texto/bordes
+     legibles sobre fondo claro. El rojo se mantiene: es semántico (peligro). */
+  --green: #b45309;
+  --blue: #b45309;
   --red: #dc2626;
   --yellow: #f5b84b;
   --dark: #13201d;
@@ -68,7 +71,7 @@ input, select, textarea {
 
 input:focus, select:focus, textarea:focus {
   border-color: var(--blue);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.15);
   outline: 0;
 }
 
@@ -150,15 +153,15 @@ input:focus, select:focus, textarea:focus {
   padding: 0 20px;
   border: 0;
   border-radius: 8px;
-  background: var(--blue);
-  color: #fff;
+  background: var(--yellow);
+  color: var(--dark);
   font-weight: 700;
   cursor: pointer;
   transition: background 0.15s, transform 0.1s;
 }
 
 .primary-btn:hover {
-  background: #1d4ed8;
+  background: #e0a53a;
 }
 
 .primary-btn:active {
@@ -166,7 +169,7 @@ input:focus, select:focus, textarea:focus {
 }
 
 .primary-btn:disabled {
-  background: #93c5fd;
+  background: #fde68a;
   cursor: not-allowed;
 }
 
@@ -178,7 +181,7 @@ input:focus, select:focus, textarea:focus {
   padding: 0 16px;
   border: 0;
   border-radius: 8px;
-  background: #e9f1ff;
+  background: #fef3c7;
   color: var(--blue);
   font-weight: 700;
   cursor: pointer;
@@ -234,8 +237,8 @@ input:focus, select:focus, textarea:focus {
   align-items: center;
   padding: 4px 10px;
   border-radius: 999px;
-  background: #e7f7f1;
-  color: #166534;
+  background: #fef3c7;
+  color: #92400e;
   font-size: 12px;
   font-weight: 700;
 }
@@ -243,6 +246,62 @@ input:focus, select:focus, textarea:focus {
 /* ── Precio ── */
 .price {
   color: var(--green);
+  font-weight: 900;
+}
+
+/* ── Ofertas / promociones ── */
+.product-card {
+  position: relative;
+}
+
+.offer-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  background: var(--red);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 5px 11px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.45);
+  letter-spacing: 0.4px;
+}
+
+.offer-msg {
+  display: block;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: var(--red);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 8px;
+  text-align: center;
+  animation: offerPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes offerPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+.price-wrap {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.price-old {
+  color: #9ca3af;
+  text-decoration: line-through;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.price-new {
+  color: var(--red);
   font-weight: 900;
 }
 

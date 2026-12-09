@@ -129,6 +129,7 @@ function renderProductos() {
     const stockBajo = producto.stock <= 5;
     return `
     <article class="product-card" data-id="${producto.idProducto}">
+      ${producto.enPromocion ? `<span class="offer-badge">OFERTA -${Number(producto.descuento)}%</span>` : ''}
       <img src="${producto.imagen || fallbackImage()}" alt="${producto.nombre}">
       <div class="product-body">
         <div class="meta-row">
@@ -137,8 +138,12 @@ function renderProductos() {
         </div>
         <h3>${producto.nombre}</h3>
         <p>${producto.descripcion || "Producto disponible para compra online."}</p>
+        ${producto.enPromocion && producto.mensajeOferta ? `<p class="offer-msg">${producto.mensajeOferta}</p>` : ''}
         <div class="product-footer">
-          <strong class="price">${currency.format(producto.precio || 0)}</strong>
+          <div class="price-wrap">
+            ${producto.enPromocion ? `<span class="price-old">${currency.format(producto.precioOriginal || 0)}</span>` : ''}
+            <strong class="price${producto.enPromocion ? ' price-new' : ''}">${currency.format(producto.precio || 0)}</strong>
+          </div>
           <div class="add-actions">
             ${enCarrito > 0 ? `
               <span class="in-cart-badge">${enCarrito} en carrito</span>
@@ -431,7 +436,7 @@ function showOrderConfirmation(venta) {
   list.innerHTML = `
     <div class="order-success">
       <div class="success-icon">
-        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#0e9f6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
           <polyline points="22 4 12 14.01 9 11.01"></polyline>
         </svg>
@@ -588,7 +593,7 @@ function handlePaymentReturn() {
     list.innerHTML = `
       <div class="order-success">
         <div class="success-icon">
-          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#0e9f6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
             <polyline points="22 4 12 14.01 9 11.01"></polyline>
           </svg>

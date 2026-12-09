@@ -5,6 +5,7 @@ import com.example.demo.model.ClienteAutenticacion;
 import com.example.demo.model.DetalleVenta;
 import com.example.demo.model.Envio;
 import com.example.demo.model.Producto;
+import com.example.demo.model.Promocion;
 import com.example.demo.model.Venta;
 import com.example.demo.repository.ClienteAutenticacionRepository;
 import com.example.demo.repository.ClienteRepository;
@@ -34,6 +35,7 @@ public class TiendaService {
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
     private final PagoService pagoService;
+    private final PromocionService promocionService;
 
     public TiendaService(
             ProductoRepository productoRepository,
@@ -44,7 +46,8 @@ public class TiendaService {
             EnvioRepository envioRepository,
             PasswordEncoder passwordEncoder,
             JwtService jwtService,
-            PagoService pagoService) {
+            PagoService pagoService,
+            PromocionService promocionService) {
         this.productoRepository = productoRepository;
         this.clienteRepository = clienteRepository;
         this.clienteAutenticacionRepository = clienteAutenticacionRepository;
@@ -54,12 +57,13 @@ public class TiendaService {
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;
         this.pagoService = pagoService;
+        this.promocionService = promocionService;
     }
 
     public List<ProductoTiendaResponse> listarProductos() {
         return productoRepository.findByEstado("ACTIVO").stream()
                 .filter(producto -> producto.getStock() != null && producto.getStock() > 0)
-                .map(ProductoTiendaResponse::from)
+                .map(producto -> ProductoTiendaResponse.from(producto, promocionService.promocionDe(producto).orElse(null)))
                 .toList();
     }
 
@@ -67,7 +71,32 @@ public class TiendaService {
         Producto producto = productoRepository.findById(idProducto)
                 .filter(item -> "ACTIVO".equals(item.getEstado()))
                 .orElseThrow(() -> new IllegalArgumentException("Producto no disponible"));
-        return ProductoTiendaResponse.from(producto);
+        return ProductoTiendaResponse.from(producto, promocionService.promocionDe(producto).orElse(null));
+    }
+
+    /** Destacados: productos comprados, CON promociones primero. */
+    public List<ProductoTiendaResponse> listarDestacados(List<Producto> productos) {
+        return productos.stream()
+                .map(producto -> ProductoTiendaResponse.from(producto, promocionService.promocionDe(producto).orElse(null)))
+                .sorted((a, b) -> Boolean.compare(Boolean.TRUE.equals(b.enPromocion()), Boolean.TRUE.equals(a.enPromocion())))
+                .toList();
+    }
+
+    /** Promociones vigentes para el mensaje de oferta del frontend. */
+    public List<Map<String, Object>> promocionesVigentes() {
+        return promocionService.promocionesVigentes().stream()
+                .map(promo -> {
+                    Map<String, Object> dato = new java.util.HashMap<>();
+                    dato.put("idPromocion", promo.getIdPromocion());
+                    dato.put("tipo", promo.getTipo());
+                    dato.put("idReferencia", promo.getIdReferencia());
+                    dato.put("nombre", promo.getNombre());
+                    dato.put("mensaje", promo.getMensaje());
+                    dato.put("porcentaje", promo.getPorcentaje());
+                    dato.put("fechaFin", promo.getFechaFin());
+                    return dato;
+                })
+                .toList();
     }
 
     @Transactional
@@ -146,7 +175,8 @@ public class TiendaService {
             detalle.setVenta(ventaGuardada);
             detalle.setProducto(producto);
             detalle.setCantidad(item.cantidad());
-            detalle.setPrecioUnitario(producto.getPrecio());
+            // Precio con promoción vigente (si la hay); si no, precio normal
+            detalle.setPrecioUnitario(promocionService.precioFinal(producto));
             detalle.calcularSubtotal();
             detalleVentaRepository.save(detalle);
 
@@ -259,17 +289,29 @@ public class TiendaService {
             String nombre,
             String descripcion,
             BigDecimal precio,
+            BigDecimal precioOriginal,
+            BigDecimal descuento,
+            Boolean enPromocion,
+            String mensajeOferta,
             Integer stock,
             String marca,
             String imagen,
             String categoria) {
-        static ProductoTiendaResponse from(Producto producto) {
+        static ProductoTiendaResponse from(Producto producto, Promocion promocion) {
+            boolean hayPromo = promocion != null;
+            BigDecimal precioFinal = hayPromo
+                    ? PromocionService.aplicarDescuento(producto.getPrecio(), promocion.getPorcentaje())
+                    : producto.getPrecio();
             return new ProductoTiendaResponse(
                     producto.getIdProducto(),
                     producto.getCodigoSku(),
                     producto.getNombre(),
                     producto.getDescripcion(),
+                    precioFinal,
                     producto.getPrecio(),
+                    hayPromo ? promocion.getPorcentaje() : null,
+                    hayPromo,
+                    hayPromo ? promocion.getMensaje() : null,
                     producto.getStock(),
                     producto.getMarca(),
                     producto.getImagen(),

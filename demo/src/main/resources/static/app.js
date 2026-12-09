@@ -8,10 +8,12 @@ const state = {
   roles: [],
   banners: [],
   contenido: [],
+  promociones: [],
   resumen: null,
   editingProductId: null,
   editingBannerId: null,
-  editingContenidoId: null
+  editingContenidoId: null,
+  editingPromoId: null
 };
 
 let authToken = localStorage.getItem("authToken");
@@ -72,6 +74,9 @@ document.getElementById("bannerImageFile").addEventListener("change", function()
 document.getElementById("contenidoForm").addEventListener("submit", saveContenido);
 document.getElementById("cancelContenidoEditBtn").addEventListener("click", cancelContenidoEdit);
 document.getElementById("contenidoVistaFilter").addEventListener("change", renderContenido);
+document.getElementById("promoForm").addEventListener("submit", savePromo);
+document.getElementById("cancelPromoEditBtn").addEventListener("click", cancelPromoEdit);
+document.getElementById("promoTipo").addEventListener("change", renderPromoReferencias);
 
 async function loadData() {
   if (!authToken) {
@@ -80,7 +85,7 @@ async function loadData() {
   }
   setStatus("Cargando datos...");
   try {
-    const [resumen, productos, ventas, envios, usuarios, clientes, categorias, roles, banners, contenido] = await Promise.all([
+    const [resumen, productos, ventas, envios, usuarios, clientes, categorias, roles, banners, contenido, promociones] = await Promise.all([
       getJson("/api/dashboard/resumen"),
       getJson("/api/productos"),
       getJson("/api/ventas"),
@@ -90,7 +95,8 @@ async function loadData() {
       getJson("/api/categorias"),
       getJson("/api/roles"),
       getJson("/api/admin/banners"),
-      getJson("/api/admin/contenido")
+      getJson("/api/admin/contenido"),
+      getJson("/api/admin/promociones")
     ]);
 
     state.resumen = resumen;
@@ -103,6 +109,7 @@ async function loadData() {
     state.roles = roles;
     state.banners = banners;
     state.contenido = contenido;
+    state.promociones = promociones;
 
     render();
     setStatus("Datos actualizados");
@@ -150,6 +157,7 @@ function render() {
   renderCategories();
   renderBanners();
   renderContenido();
+  renderPromociones();
 }
 
 function showView(viewName) {
@@ -946,6 +954,123 @@ async function saveContenido(event) {
 
 async function deleteContenido(id) {
   await saveAndRefresh(`/api/admin/contenido/${id}`, "DELETE", null, "Contenido eliminado");
+}
+
+/* Promociones */
+function renderPromociones() {
+  const rows = document.getElementById("promoRows");
+  if (!rows) return;
+  if (!state.promociones.length) {
+    rows.innerHTML = emptyRow("No hay promociones registradas");
+    return;
+  }
+
+  rows.innerHTML = state.promociones.map((promo) => {
+    const objetivo = promo.tipo === "PRODUCTO"
+      ? state.productos.find((p) => p.idProducto === promo.idReferencia)
+      : state.categorias.find((c) => c.idCategoria === promo.idReferencia);
+    const nombreObjetivo = objetivo
+      ? (promo.tipo === "PRODUCTO" ? objetivo.nombre : `Categoria: ${objetivo.nombre}`)
+      : `#${promo.idReferencia}`;
+    const vigencia = [promo.fechaInicio, promo.fechaFin]
+      .map((f) => (f ? dateFormat.format(new Date(f)) : "...")
+      .join(" - ");
+    return `
+    <tr>
+      <td>#${promo.idPromocion}</td>
+      <td>${promo.tipo === "PRODUCTO" ? "Producto" : "Categoria"}</td>
+      <td>${nombreObjetivo}</td>
+      <td>${promo.nombre || "-"}</td>
+      <td><span class="badge danger">-${promo.porcentaje}%</span></td>
+      <td>${vigencia}</td>
+      <td>${stateBadge(promo.estado)}</td>
+      <td>
+        <div class="actions">
+          <button class="mini-btn" onclick="editPromo(${promo.idPromocion})">Editar</button>
+          <button class="mini-btn danger" onclick="deletePromo(${promo.idPromocion})">Eliminar</button>
+        </div>
+      </td>
+    </tr>
+  `;
+  }).join("");
+}
+
+function renderPromoReferencias() {
+  const select = document.getElementById("promoReferencia");
+  if (!select) return;
+  const tipo = document.getElementById("promoTipo").value;
+  const items = tipo === "PRODUCTO" ? state.productos : state.categorias;
+  const valueKey = tipo === "PRODUCTO" ? "idProducto" : "idCategoria";
+  select.innerHTML = items.map((item) => `<option value="${item[valueKey]}">${item.nombre}</option>`).join("");
+}
+
+function editPromo(id) {
+  const promo = state.promociones.find((item) => item.idPromocion === id);
+  if (!promo) {
+    toast("Promocion no encontrada");
+    return;
+  }
+
+  const form = document.getElementById("promoForm");
+  form.idPromocion.value = promo.idPromocion;
+  form.tipo.value = promo.tipo || "PRODUCTO";
+  renderPromoReferencias();
+  form.idReferencia.value = promo.idReferencia;
+  form.nombre.value = promo.nombre || "";
+  form.porcentaje.value = promo.porcentaje;
+  form.mensaje.value = promo.mensaje || "";
+  form.fechaInicio.value = promo.fechaInicio ? promo.fechaInicio.substring(0, 16) : "";
+  form.fechaFin.value = promo.fechaFin ? promo.fechaFin.substring(0, 16) : "";
+  form.estado.value = promo.estado || "ACTIVO";
+
+  state.editingPromoId = promo.idPromocion;
+  document.getElementById("promoFormTitle").textContent = `Editando promocion #${promo.idPromocion}`;
+  document.getElementById("promoSubmitBtn").textContent = "Actualizar promocion";
+  document.getElementById("cancelPromoEditBtn").classList.remove("hidden");
+  document.getElementById("promoForm").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function cancelPromoEdit() {
+  state.editingPromoId = null;
+  resetPromoForm();
+}
+
+function resetPromoForm() {
+  const form = document.getElementById("promoForm");
+  form.reset();
+  form.idPromocion.value = "";
+  renderPromoReferencias();
+  document.getElementById("promoFormTitle").textContent = "Nueva promocion";
+  document.getElementById("promoSubmitBtn").textContent = "Guardar promocion";
+  document.getElementById("cancelPromoEditBtn").classList.add("hidden");
+}
+
+async function savePromo(event) {
+  event.preventDefault();
+  const form = new FormData(event.currentTarget);
+  const idPromocion = form.get("idPromocion");
+  const promocion = {
+    tipo: form.get("tipo"),
+    idReferencia: Number(form.get("idReferencia")),
+    nombre: form.get("nombre"),
+    mensaje: form.get("mensaje"),
+    porcentaje: Number(form.get("porcentaje")),
+    fechaInicio: form.get("fechaInicio") || null,
+    fechaFin: form.get("fechaFin") || null,
+    estado: form.get("estado")
+  };
+
+  if (idPromocion) {
+    await saveAndRefresh(`/api/admin/promociones/${idPromocion}`, "PUT", promocion, "Promocion actualizada");
+    cancelPromoEdit();
+    return;
+  }
+  await saveAndRefresh("/api/admin/promociones", "POST", promocion, "Promocion guardada");
+  resetPromoForm();
+}
+
+async function deletePromo(id) {
+  await saveAndRefresh(`/api/admin/promociones/${id}`, "DELETE", null, "Promocion eliminada");
 }
 
 loadData();
