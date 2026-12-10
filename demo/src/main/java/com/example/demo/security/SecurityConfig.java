@@ -30,7 +30,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/", "/index.html", "/styles.css", "/app.js").permitAll()
                         .requestMatchers("/tienda", "/tienda.html", "/tienda.css", "/tienda.js").permitAll()
-                        .requestMatchers("/inicio.html", "/nosotros.html", "/productos.html", "/contactanos.html", "/libro-reclamaciones.html").permitAll()
+                        .requestMatchers("/inicio.html", "/nosotros.html", "/productos.html", "/contactanos.html", "/libro-reclamaciones.html", "/aviso-libro-reclamaciones.png").permitAll()
                         .requestMatchers("/base.css", "/client.css", "/client.js").permitAll()
                         .requestMatchers("/footer.js", "/whatsapp-float.js", "/whatsapp-float.css", "/product-modal.js").permitAll()
                         .requestMatchers("/api/auth/**").permitAll()
