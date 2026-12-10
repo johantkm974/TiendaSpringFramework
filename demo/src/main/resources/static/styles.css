@@ -471,6 +471,13 @@ h2 { font-size: 20px; font-weight: 700; }
 }
 .edit-meta b { color: #0f172a; }
 #contenidoGrid.solo-tabla { grid-template-columns: minmax(0, 1fr); }
+
+/* ── PROMOCIONES: formulario desplegable ──
+   Oculto -> la tabla ocupa todo el ancho (responsive).
+   Abierto -> formulario a la izquierda y tabla a la derecha. */
+#promoGrid.solo-tabla { grid-template-columns: minmax(0, 1fr); }
+#promoForm h3 { padding-right: 34px; }
+#promoForm:not(.hidden) { animation: editorPop 0.18s ease; }
 tr.fila-editando {
   background: #fffbeb;
   box-shadow: inset 3px 0 0 var(--amber);

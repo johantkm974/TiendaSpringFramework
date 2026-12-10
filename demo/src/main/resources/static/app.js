@@ -338,6 +338,42 @@ document.getElementById("promoForm").addEventListener("submit", savePromo);
 document.getElementById("cancelPromoEditBtn").addEventListener("click", cancelPromoEdit);
 document.getElementById("promoTipo").addEventListener("change", renderPromoReferencias);
 
+/* El formulario de Promociones esta oculto por defecto (desplegable):
+   solo aparece al pulsar "Nueva promocion" o "Editar" en la tabla. */
+function syncPromoGrid() {
+  const form = document.getElementById("promoForm");
+  const grid = document.getElementById("promoGrid");
+  if (!form || !grid) return;
+  const visible = !form.classList.contains("hidden");
+  grid.classList.toggle("solo-tabla", !visible);
+}
+
+function abrirPromoForm() {
+  const form = document.getElementById("promoForm");
+  form.classList.remove("hidden");
+  syncPromoGrid();
+  form.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function cerrarPromoForm() {
+  const form = document.getElementById("promoForm");
+  form.classList.add("hidden");
+  syncPromoGrid();
+}
+
+document.getElementById("nuevaPromoBtn").addEventListener("click", () => {
+  resetPromoForm();
+  abrirPromoForm();
+  const f = document.getElementById("promoForm");
+  if (f.nombre) f.nombre.focus();
+});
+document.getElementById("promoCloseBtn").addEventListener("click", () => {
+  cancelPromoEdit();
+  cerrarPromoForm();
+  toast("Formulario cerrado");
+});
+syncPromoGrid();
+
 async function loadData() {
   if (!authToken) {
     showLogin();
@@ -1768,12 +1804,13 @@ function editPromo(id) {
   document.getElementById("promoFormTitle").textContent = `Editando promocion #${promo.idPromocion}`;
   document.getElementById("promoSubmitBtn").textContent = "Actualizar promocion";
   document.getElementById("cancelPromoEditBtn").classList.remove("hidden");
-  document.getElementById("promoForm").scrollIntoView({ behavior: "smooth", block: "start" });
+  abrirPromoForm();
 }
 
 function cancelPromoEdit() {
   state.editingPromoId = null;
   resetPromoForm();
+  cerrarPromoForm();
 }
 
 function resetPromoForm() {
@@ -1808,6 +1845,7 @@ async function savePromo(event) {
   }
   await saveAndRefresh("/api/admin/promociones", "POST", promocion, "Promocion guardada");
   resetPromoForm();
+  cerrarPromoForm();
 }
 
 async function deletePromo(id) {

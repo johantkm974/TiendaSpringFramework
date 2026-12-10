@@ -509,10 +509,14 @@
           <h2>Promociones</h2>
           <span>Descuentos por producto o por categoria. El precio final se calcula solo.</span>
         </div>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <button class="ghost-btn" id="nuevaPromoBtn" type="button" title="Abrir el formulario para crear una promocion">+ Nueva promocion</button>
+        </div>
       </div>
 
-      <div class="work-grid">
-        <form class="form-panel" id="promoForm">
+      <div class="work-grid" id="promoGrid">
+        <form class="form-panel hidden" id="promoForm">
+          <button class="editor-close" type="button" id="promoCloseBtn" title="Cerrar el formulario" aria-label="Cerrar el formulario">&#10005;</button>
           <h3 id="promoFormTitle">Nueva promocion</h3>
           <input type="hidden" name="idPromocion">
           <label>Tipo
