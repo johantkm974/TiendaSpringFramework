@@ -35,7 +35,7 @@
       <button class="nav-item" data-view="envios">Envios</button>
       <button class="nav-item" data-view="usuarios">Usuarios</button>
       <button class="nav-item" data-view="categorias">Categorias</button>
-      <button class="nav-item" data-view="banners">Banners</button>
+      <button class="nav-item" data-view="banners">Portadas</button>
       <button class="nav-item" data-view="contenido">Contenido</button>
       <button class="nav-item" data-view="promociones">Promociones</button>
     </nav>
@@ -335,10 +335,10 @@
     <section class="view" id="banners">
       <div class="section-title">
         <div>
-          <h2>Banners</h2>
-          <span>Gestion de banners del carousel principal.</span>
+          <h2>Portadas</h2>
+          <span>La imagen grande que se ve al entrar a cada pagina. Pulsa Editar en la pagina que quieras cambiar.</span>
         </div>
-        <select class="search" id="bannerVistaFilter" style="width: auto;">
+        <select class="search hidden" id="bannerVistaFilter" style="width: auto;">
           <option value="">Todas las paginas</option>
           <option value="home">Inicio (inicio.html)</option>
           <option value="tienda">Tienda (tienda.html)</option>
@@ -347,13 +347,15 @@
         </select>
       </div>
 
-      <div class="banner-hint" id="bannerHint">Cada banner se muestra en la portada de su pagina: <strong>Inicio</strong> (inicio.html) o <strong>Tienda</strong> (tienda.html).</div>
+      <div class="portadas-grid" id="portadasGrid"></div>
 
-      <div class="banner-portadas hidden" id="bannerPortadas"></div>
+      <div class="banner-hint" id="bannerHint">Elige arriba la pagina cuya imagen quieres cambiar.</div>
+
+      <div class="banner-estado" id="bannerEstado"></div>
 
       <div class="work-grid">
         <form class="form-panel" id="bannerForm">
-          <h3 id="bannerFormTitle">Nuevo banner</h3>
+          <h3 id="bannerFormTitle">Nueva imagen</h3>
           <input type="hidden" name="idBanner">
           <label class="span-2">Titulo<input name="titulo" required placeholder="Ofertas de temporada" title="Ej: Ofertas de temporada"></label>
           <label class="span-2">Subtitulo<input name="subtitulo" placeholder="Tarjetas graficas de ultima generacion" title="Ej: Tarjetas graficas de ultima generacion"></label>
@@ -384,12 +386,13 @@
             </select>
           </label>
           <div class="form-actions span-2">
-            <button class="primary-btn" id="bannerSubmitBtn" type="submit">Guardar banner</button>
+            <button class="primary-btn" id="bannerSubmitBtn" type="submit">Guardar imagen</button>
             <button class="ghost-btn hidden" id="cancelBannerEditBtn" type="button">Cancelar edicion</button>
           </div>
         </form>
 
-        <div class="panel table-wrap">
+        <div class="panel table-wrap" id="bannerTable">
+          <div class="lista-titulo">Imagenes que rotan (carrusel) &mdash; Inicio y Tienda</div>
           <table>
             <thead>
               <tr>
@@ -427,7 +430,7 @@
             <option value="footer">Footer</option>
           </select>
           <button class="ghost-btn" id="nuevoContenidoBtn" type="button" title="Abrir el formulario para agregar un texto nuevo">+ Nuevo contenido</button>
-          <button class="ghost-btn" id="irBannersBtn" type="button" title="Ir a la seccion Banners (donde se edita el carrusel)">Banners &rarr;</button>
+          <button class="ghost-btn" id="irBannersBtn" type="button" title="Ir a la seccion Portadas (donde se edita la imagen de cada pagina)">Portadas &rarr;</button>
         </div>
       </div>
 
@@ -438,7 +441,7 @@
             <div style="font-size:12px; color:#64748b;">Haz clic en un bloque para filtrar su contenido; al editar un texto, el bloque se ilumina.</div>
           </div>
           <div class="mapa-leyenda" style="margin-left:auto;">
-            <span><i style="background:#0f172a;"></i>Banner (abre Banners)</span>
+            <span><i style="background:#0f172a;"></i>Portada (abre Portadas)</span>
             <span><i style="background:#2563eb;"></i>Filtro aplicado</span>
             <span><i style="background:#f59e0b;"></i>Campo en edicion</span>
             <span><i style="background:#cbd5e1;"></i>Zona fija (sin textos)</span>
@@ -520,7 +523,7 @@
           <label>Aplicar a<select name="idReferencia" id="promoReferencia" required></select></label>
           <label>Nombre<input name="nombre" placeholder="Oferta Flash"></label>
           <label>Descuento %<input name="porcentaje" type="number" step="0.01" min="1" max="99" required placeholder="20"></label>
-          <label class="span-2">Mensaje para el cliente<input name="mensaje" placeholder="¡OFERTA! -20% solo por hoy"></label>
+          <label class="span-2">Mensaje para el cliente<input name="mensaje" placeholder="Â¡OFERTA! -20% solo por hoy"></label>
           <label>Desde<input name="fechaInicio" type="datetime-local"></label>
           <label>Hasta<input name="fechaFin" type="datetime-local"></label>
           <label>Estado

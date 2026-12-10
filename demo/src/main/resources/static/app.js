@@ -40,64 +40,64 @@ const CLAVES_FOOTER = ["marca_texto", "correo", "telefono", "direccion", "facebo
  */
 const MAPA_ZONAS = {
   home: [
-    { id: "navbar", nombre: "Barra de navegacion", desc: "Logo, menu y enlaces de arriba", tipo: "visual", icono: "🧭" },
+    { id: "navbar", nombre: "Barra de navegacion", desc: "Logo, menu y enlaces de arriba", tipo: "visual", icono: "ðŸ§­" },
     { id: "banner", nombre: "Carrusel de banners", desc: "Imagenes o colores que rotan en la portada", tipo: "banner" },
-    { id: "categorias", nombre: "Explorar categorias", desc: "Menu lateral de categorias", tipo: "visual", icono: "📂", ir: "categorias", donde: "Categorias" },
-    { id: "ofertas", nombre: "Ofertas del dia", desc: "Franja de ofertas con descuentos", tipo: "visual", icono: "🔥", ir: "promociones", donde: "Promociones" },
-    { id: "destacados", nombre: "Productos destacados", desc: "Cuadricula de destacados", tipo: "visual", icono: "⭐", ir: "productos", donde: "Productos" },
-    { id: "razones", nombre: "Por que elegirnos", desc: "Titulo y subtitulo de la franja de confianza", icono: "✅", claves: ["seccion_razones_titulo", "seccion_razones_subtitulo"] },
-    { id: "ayuda", nombre: "Necesitas ayuda?", desc: "Franja final de contacto rapido (texto fijo)", tipo: "visual", icono: "💬" },
-    { id: "legado", nombre: "Textos guardados (hoy no se muestran)", desc: "Estan en la BD pero Inicio aun no los pinta", icono: "🕰️", claves: ["titulo_principal", "subtitulo_principal", "texto_boton_catalogo", "seccion_destacados_titulo", "seccion_destacados_subtitulo"] },
-    { id: "pie", nombre: "Pie de pagina", desc: "Marca, contacto y redes (comun a todas las paginas)", tipo: "pie", icono: "📎" }
+    { id: "categorias", nombre: "Explorar categorias", desc: "Menu lateral de categorias", tipo: "visual", icono: "ðŸ“‚", ir: "categorias", donde: "Categorias" },
+    { id: "ofertas", nombre: "Ofertas del dia", desc: "Franja de ofertas con descuentos", tipo: "visual", icono: "ðŸ”¥", ir: "promociones", donde: "Promociones" },
+    { id: "destacados", nombre: "Productos destacados", desc: "Cuadricula de destacados", tipo: "visual", icono: "â­", ir: "productos", donde: "Productos" },
+    { id: "razones", nombre: "Por que elegirnos", desc: "Titulo y subtitulo de la franja de confianza", icono: "âœ…", claves: ["seccion_razones_titulo", "seccion_razones_subtitulo"] },
+    { id: "ayuda", nombre: "Necesitas ayuda?", desc: "Franja final de contacto rapido (texto fijo)", tipo: "visual", icono: "ðŸ’¬" },
+    { id: "legado", nombre: "Textos guardados (hoy no se muestran)", desc: "Estan en la BD pero Inicio aun no los pinta", icono: "ðŸ•°ï¸", claves: ["titulo_principal", "subtitulo_principal", "texto_boton_catalogo", "seccion_destacados_titulo", "seccion_destacados_subtitulo"] },
+    { id: "pie", nombre: "Pie de pagina", desc: "Marca, contacto y redes (comun a todas las paginas)", tipo: "pie", icono: "ðŸ“Ž" }
   ],
   nosotros: [
-    { id: "navbar", nombre: "Barra de navegacion", desc: "Logo, menu y enlaces de arriba", tipo: "visual", icono: "🧭" },
-    { id: "banner", nombre: "Banner de portada", desc: "Imagen de fondo con titulo y subtitulo", tipo: "banner", icono: "🖼️", claves: ["titulo", "subtitulo", "imagen_fondo"] },
-    { id: "historia", nombre: "Nuestra historia", desc: "Titulo de la seccion", icono: "📖", claves: ["seccion_historia_titulo"] },
-    { id: "mision", nombre: "Card Mision", desc: "Texto de la mision", icono: "🎯", claves: ["mision"] },
-    { id: "vision", nombre: "Card Vision", desc: "Texto de la vision", icono: "🔭", claves: ["vision"] },
-    { id: "valores", nombre: "Card Valores", desc: "Titulo y texto de valores", icono: "💎", claves: ["valores_titulo", "valores_texto"] },
-    { id: "diferentes", nombre: "Por que somos diferentes", desc: "Franja verde con ventajas (texto fijo)", tipo: "visual", icono: "🏆" },
-    { id: "equipo", nombre: "Nuestro equipo", desc: "Cards del equipo (texto fijo)", tipo: "visual", icono: "👥" },
-    { id: "cta", nombre: "Quieres conocernos mas", desc: "Boton a contacto (texto fijo)", tipo: "visual", icono: "👉" },
-    { id: "pie", nombre: "Pie de pagina", desc: "Marca, contacto y redes (comun a todas las paginas)", tipo: "pie", icono: "📎" }
+    { id: "navbar", nombre: "Barra de navegacion", desc: "Logo, menu y enlaces de arriba", tipo: "visual", icono: "ðŸ§­" },
+    { id: "banner", nombre: "Banner de portada", desc: "Imagen de fondo con titulo y subtitulo", tipo: "banner", icono: "ðŸ–¼ï¸", claves: ["titulo", "subtitulo", "imagen_fondo"] },
+    { id: "historia", nombre: "Nuestra historia", desc: "Titulo de la seccion", icono: "ðŸ“–", claves: ["seccion_historia_titulo"] },
+    { id: "mision", nombre: "Card Mision", desc: "Texto de la mision", icono: "ðŸŽ¯", claves: ["mision"] },
+    { id: "vision", nombre: "Card Vision", desc: "Texto de la vision", icono: "ðŸ”­", claves: ["vision"] },
+    { id: "valores", nombre: "Card Valores", desc: "Titulo y texto de valores", icono: "ðŸ’Ž", claves: ["valores_titulo", "valores_texto"] },
+    { id: "diferentes", nombre: "Por que somos diferentes", desc: "Franja verde con ventajas (texto fijo)", tipo: "visual", icono: "ðŸ†" },
+    { id: "equipo", nombre: "Nuestro equipo", desc: "Cards del equipo (texto fijo)", tipo: "visual", icono: "ðŸ‘¥" },
+    { id: "cta", nombre: "Quieres conocernos mas", desc: "Boton a contacto (texto fijo)", tipo: "visual", icono: "ðŸ‘‰" },
+    { id: "pie", nombre: "Pie de pagina", desc: "Marca, contacto y redes (comun a todas las paginas)", tipo: "pie", icono: "ðŸ“Ž" }
   ],
   contactanos: [
-    { id: "navbar", nombre: "Barra de navegacion", desc: "Logo, menu y enlaces de arriba", tipo: "visual", icono: "🧭" },
-    { id: "banner", nombre: "Banner de portada", desc: "Imagen de fondo con titulo y subtitulo", tipo: "banner", icono: "🖼️", claves: ["titulo", "subtitulo", "imagen_fondo"] },
-    { id: "datos", nombre: "Datos de contacto", desc: "Telefono, correo y direccion", icono: "📞", claves: ["telefono", "correo", "direccion"] },
-    { id: "redes", nombre: "Redes sociales", desc: "Facebook, Instagram y TikTok", icono: "🌐", claves: ["facebook", "instagram", "tiktok"] },
-    { id: "whatsapp", nombre: "Boton de WhatsApp", desc: "Numero y mensaje del boton flotante", icono: "💚", claves: ["whatsapp", "whatsapp_mensaje"] },
-    { id: "formulario", nombre: "Formulario de contacto", desc: "Nombre, correo y mensaje (llegan a tu correo)", tipo: "visual", icono: "📝" },
-    { id: "cta", nombre: "Prefieres comprar directamente", desc: "Franja verde con boton (texto fijo)", tipo: "visual", icono: "👉" },
-    { id: "pie", nombre: "Pie de pagina", desc: "Marca, contacto y redes (comun a todas las paginas)", tipo: "pie", icono: "📎" }
+    { id: "navbar", nombre: "Barra de navegacion", desc: "Logo, menu y enlaces de arriba", tipo: "visual", icono: "ðŸ§­" },
+    { id: "banner", nombre: "Banner de portada", desc: "Imagen de fondo con titulo y subtitulo", tipo: "banner", icono: "ðŸ–¼ï¸", claves: ["titulo", "subtitulo", "imagen_fondo"] },
+    { id: "datos", nombre: "Datos de contacto", desc: "Telefono, correo y direccion", icono: "ðŸ“ž", claves: ["telefono", "correo", "direccion"] },
+    { id: "redes", nombre: "Redes sociales", desc: "Facebook, Instagram y TikTok", icono: "ðŸŒ", claves: ["facebook", "instagram", "tiktok"] },
+    { id: "whatsapp", nombre: "Boton de WhatsApp", desc: "Numero y mensaje del boton flotante", icono: "ðŸ’š", claves: ["whatsapp", "whatsapp_mensaje"] },
+    { id: "formulario", nombre: "Formulario de contacto", desc: "Nombre, correo y mensaje (llegan a tu correo)", tipo: "visual", icono: "ðŸ“" },
+    { id: "cta", nombre: "Prefieres comprar directamente", desc: "Franja verde con boton (texto fijo)", tipo: "visual", icono: "ðŸ‘‰" },
+    { id: "pie", nombre: "Pie de pagina", desc: "Marca, contacto y redes (comun a todas las paginas)", tipo: "pie", icono: "ðŸ“Ž" }
   ],
   tienda: [
-    { id: "navbar", nombre: "Barra de navegacion", desc: "Logo, menu y carrito", tipo: "visual", icono: "🧭" },
+    { id: "navbar", nombre: "Barra de navegacion", desc: "Logo, menu y carrito", tipo: "visual", icono: "ðŸ§­" },
     { id: "banner", nombre: "Banner de tienda", desc: "Hero con imagen, titulo y boton", tipo: "banner" },
-    { id: "portada", nombre: "Textos de la portada", desc: "Texto pequeno, titulo, subtitulo y boton", icono: "✏️", claves: ["eyebrow", "titulo_principal", "subtitulo_principal", "texto_boton"] },
-    { id: "catalogo", nombre: "Catalogo", desc: "Filtros y cuadricula de productos", tipo: "visual", icono: "🗂️", ir: "productos", donde: "Productos" },
-    { id: "carrito", nombre: "Panel del carrito", desc: "Lista de compra y total (automatico)", tipo: "visual", icono: "🛍️" },
-    { id: "cuenta", nombre: "Ingreso / Mis compras", desc: "Modal del cliente (automatico)", tipo: "visual", icono: "👤" },
-    { id: "pie", nombre: "Pie de pagina", desc: "Marca, contacto y redes (comun a todas las paginas)", tipo: "pie", icono: "📎" }
+    { id: "portada", nombre: "Textos de la portada", desc: "Texto pequeno, titulo, subtitulo y boton", icono: "âœï¸", claves: ["eyebrow", "titulo_principal", "subtitulo_principal", "texto_boton"] },
+    { id: "catalogo", nombre: "Catalogo", desc: "Filtros y cuadricula de productos", tipo: "visual", icono: "ðŸ—‚ï¸", ir: "productos", donde: "Productos" },
+    { id: "carrito", nombre: "Panel del carrito", desc: "Lista de compra y total (automatico)", tipo: "visual", icono: "ðŸ›ï¸" },
+    { id: "cuenta", nombre: "Ingreso / Mis compras", desc: "Modal del cliente (automatico)", tipo: "visual", icono: "ðŸ‘¤" },
+    { id: "pie", nombre: "Pie de pagina", desc: "Marca, contacto y redes (comun a todas las paginas)", tipo: "pie", icono: "ðŸ“Ž" }
   ],
   productos: [
-    { id: "navbar", nombre: "Barra de navegacion", desc: "Logo, menu y enlaces de arriba", tipo: "visual", icono: "🧭" },
-    { id: "portada", nombre: "Cabecera de productos", desc: "Titulo, subtitulo y boton de compra", icono: "✏️", claves: ["titulo", "subtitulo", "texto_boton_comprar"] },
-    { id: "grid", nombre: "Cuadricula de productos", desc: "Tarjetas con precio y boton (automatico)", tipo: "visual", icono: "🃏" },
-    { id: "cta", nombre: "Listo para comprar", desc: "Franja oscura con boton (texto fijo)", tipo: "visual", icono: "👉" },
-    { id: "pie", nombre: "Pie de pagina", desc: "Marca, contacto y redes (comun a todas las paginas)", tipo: "pie", icono: "📎" }
+    { id: "navbar", nombre: "Barra de navegacion", desc: "Logo, menu y enlaces de arriba", tipo: "visual", icono: "ðŸ§­" },
+    { id: "portada", nombre: "Cabecera de productos", desc: "Titulo, subtitulo y boton de compra", icono: "âœï¸", claves: ["titulo", "subtitulo", "texto_boton_comprar"] },
+    { id: "grid", nombre: "Cuadricula de productos", desc: "Tarjetas con precio y boton (automatico)", tipo: "visual", icono: "ðŸƒ" },
+    { id: "cta", nombre: "Listo para comprar", desc: "Franja oscura con boton (texto fijo)", tipo: "visual", icono: "ðŸ‘‰" },
+    { id: "pie", nombre: "Pie de pagina", desc: "Marca, contacto y redes (comun a todas las paginas)", tipo: "pie", icono: "ðŸ“Ž" }
   ],
   login: [
-    { id: "pantalla", nombre: "Pantalla de ingreso", desc: "Titulo, subtitulo y boton de acceso", icono: "🔑", claves: ["titulo", "subtitulo", "texto_boton"] },
-    { id: "campos", nombre: "Campos de usuario y clave", desc: "Formulario de acceso (fijo)", tipo: "visual", icono: "📝" }
+    { id: "pantalla", nombre: "Pantalla de ingreso", desc: "Titulo, subtitulo y boton de acceso", icono: "ðŸ”‘", claves: ["titulo", "subtitulo", "texto_boton"] },
+    { id: "campos", nombre: "Campos de usuario y clave", desc: "Formulario de acceso (fijo)", tipo: "visual", icono: "ðŸ“" }
   ],
   footer: [
-    { id: "marca", nombre: "Marca y descripcion", desc: "Logo SV y texto de la marca", icono: "🏷️", claves: ["marca_texto"] },
-    { id: "navegacion", nombre: "Navegacion", desc: "Enlaces fijos: Inicio, Productos, Nosotros, Contacto", tipo: "visual", icono: "🔗" },
-    { id: "servicio", nombre: "Servicio", desc: "Enlaces fijos: Tienda, Mis pedidos, Garantias", tipo: "visual", icono: "🛠️" },
-    { id: "contacto", nombre: "Contacto", desc: "Telefono, correo y direccion", icono: "📇", claves: ["correo", "telefono", "direccion"] },
-    { id: "redes", nombre: "Redes y libro de reclamaciones", desc: "Facebook, Instagram, TikTok e INDECOPI", icono: "📣", claves: ["facebook", "instagram", "tiktok"] }
+    { id: "marca", nombre: "Marca y descripcion", desc: "Logo SV y texto de la marca", icono: "ðŸ·ï¸", claves: ["marca_texto"] },
+    { id: "navegacion", nombre: "Navegacion", desc: "Enlaces fijos: Inicio, Productos, Nosotros, Contacto", tipo: "visual", icono: "ðŸ”—" },
+    { id: "servicio", nombre: "Servicio", desc: "Enlaces fijos: Tienda, Mis pedidos, Garantias", tipo: "visual", icono: "ðŸ› ï¸" },
+    { id: "contacto", nombre: "Contacto", desc: "Telefono, correo y direccion", icono: "ðŸ“‡", claves: ["correo", "telefono", "direccion"] },
+    { id: "redes", nombre: "Redes y libro de reclamaciones", desc: "Facebook, Instagram, TikTok e INDECOPI", icono: "ðŸ“£", claves: ["facebook", "instagram", "tiktok"] }
   ]
 };
 
@@ -190,7 +190,7 @@ document.getElementById("bannerImageFile").addEventListener("change", function()
   const nombre = this.files && this.files[0] ? this.files[0].name : "";
   if (fileState) {
     if (nombre) {
-      const corta = nombre.length > 30 ? nombre.slice(0, 30) + "…" : nombre;
+      const corta = nombre.length > 30 ? nombre.slice(0, 30) + "â€¦" : nombre;
       fileState.textContent = corta;
       fileState.title = nombre;
       fileState.classList.add("con-archivo");
@@ -218,7 +218,7 @@ document.getElementById("bannerForm").querySelector('input[name="imagenUrl"]').a
 document.getElementById("irBannersBtn").addEventListener("click", () => {
   showView("banners");
   renderBanners();
-  toast("Seccion Banners: ahi se edita el carrusel de cada pagina");
+  toast("Seccion Portadas: ahi se cambia la imagen de cada pagina");
 });
 document.getElementById("contenidoForm").addEventListener("submit", saveContenido);
 document.getElementById("nuevoContenidoBtn").addEventListener("click", () => {
@@ -275,7 +275,7 @@ document.getElementById("mapaZonas").addEventListener("click", (event) => {
       if (sel && (vista === "home" || vista === "tienda")) sel.value = vista;
       showView("banners");
       renderBanners();
-      toast("Seccion Banners - pagina " + nombrePagina(vista));
+      toast("Seccion Portadas - pagina " + nombrePagina(vista));
     } else {
       document.getElementById("contenidoVistaFilter").value = vista;
       state.filtroZona = { vista, zona };
@@ -994,58 +994,80 @@ function renderBannerHint(filtro) {
   const hint = document.getElementById("bannerHint");
   if (!hint) return;
   if (filtro === "home") {
-    hint.innerHTML = "<strong>Este banner aparece en la portada de Inicio</strong> (inicio.html): es lo primero que ve el cliente al entrar al sitio.";
+    hint.innerHTML = "<strong>Estas viendo el carrusel de Inicio</strong> (inicio.html): las imagenes que rotan al entrar al sitio.";
   } else if (filtro === "tienda") {
-    hint.innerHTML = "<strong>Este banner aparece en la portada de Tienda</strong> (tienda.html): el hero con imagen, titulo y boton.";
+    hint.innerHTML = "<strong>Estas viendo el carrusel de Tienda</strong> (tienda.html): el hero con imagen, titulo y boton.";
   } else if (filtro === "nosotros" || filtro === "contactanos") {
-    hint.innerHTML = `<strong>${nombrePagina(filtro)} no usa carrusel</strong>: su portada es una imagen fija. Se edita aqui abajo, en la tarjeta «Portada fija».`;
+    hint.innerHTML = `<strong>${nombrePagina(filtro)} usa una sola imagen fija</strong>, sin carrusel. Pulsa Editar en su tarjeta de arriba para cambiarla.`;
   } else {
-    hint.innerHTML = "Inicio y Tienda usan <strong>carrusel</strong> (tabla de abajo). Nosotros y Contacto usan una <strong>portada fija</strong> (tarjeta de abajo).";
+    hint.innerHTML = "Elige arriba la pagina cuya imagen quieres cambiar: <strong>Inicio</strong> y <strong>Tienda</strong> tienen carrusel; <strong>Nosotros</strong> y <strong>Contacto</strong> tienen una imagen fija.";
   }
 }
 
-/* Portadas fijas de Nosotros y Contacto: su imagen vive en Contenido */
-const PORTADAS_FIJAS = [
+/* PORTADAS: una tarjeta por pagina.
+   Inicio/Tienda = carrusel (tabla de abajo). Nosotros/Contacto = portada
+   fija (una sola imagen, vive en Contenido y se edita en flotante). */
+const PORTADAS_PAGINA = [
+  { vista: "home", archivo: "inicio.html" },
+  { vista: "tienda", archivo: "tienda.html" },
   { vista: "nosotros", archivo: "nosotros.html" },
   { vista: "contactanos", archivo: "contactanos.html" }
 ];
 
-function renderBannerPortadas(filtro) {
-  const caja = document.getElementById("bannerPortadas");
+function renderPortadas() {
+  const caja = document.getElementById("portadasGrid");
   if (!caja) return;
-  const vistas = PORTADAS_FIJAS.filter((p) => !filtro || filtro === p.vista);
-  const tarjetas = [];
 
-  vistas.forEach((p) => {
-    const items = state.contenido.filter((c) => c.vista === p.vista);
-    const img = items.find((c) => c.clave === "imagen_fondo");
-    const tit = items.find((c) => c.clave === "titulo");
-    if (!img && !tit) return;
-    const url = (img && (img.valorTexto || img.imagenUrl)) || "";
-    const titulo = (tit && (tit.valorTexto || "")) || "Sin titulo";
-    tarjetas.push(`
-      <article class="portada-card">
-        <span class="portada-media" style="${url ? `background-image:url('${url}')` : "background-color:#1a1a2e"}">
-          <span class="mapa-banner-tag">PORTADA FIJA</span>
-        </span>
+  caja.innerHTML = PORTADAS_PAGINA.map((p) => {
+    const carrusel = p.vista === "home" || p.vista === "tienda";
+    let url = "";
+    let cantidad = 0;
+    let como;
+
+    if (carrusel) {
+      const lista = state.banners.filter((b) => (b.pagina || "home") === p.vista && b.activo === "SI");
+      cantidad = lista.length;
+      url = cantidad ? (lista[0].imagenUrl || "") : "";
+      como = cantidad
+        ? `${cantidad} imagen${cantidad > 1 ? "es" : ""} que rota${cantidad > 1 ? "n" : ""}`
+        : "Sin imagenes en el carrusel";
+    } else {
+      const items = state.contenido.filter((c) => c.vista === p.vista);
+      const img = items.find((c) => c.clave === "imagen_fondo");
+      url = (img && (img.valorTexto || img.imagenUrl)) || "";
+      cantidad = url ? 1 : 0;
+      como = url ? "1 imagen fija" : "Sin imagen de portada";
+    }
+
+    const tag = carrusel ? (cantidad ? `${cantidad} IMAGEN${cantidad > 1 ? "ES" : ""}` : "VACIO") : "FIJA";
+    const fondo = url ? `background-image:url('${url}')` : "background-color:#1a1a2e";
+
+    return `
+      <article class="portada-card${carrusel ? "" : " fija"}">
+        <span class="portada-media" style="${fondo}"><span class="mapa-banner-tag">${tag}</span></span>
         <span class="portada-txt">
           <strong>${nombrePagina(p.vista)}</strong>
-          <small>${titulo} · ${p.archivo}</small>
+          <small>${como} Â· ${p.archivo}</small>
         </span>
-        <button class="mini-btn" type="button" data-portada="${p.vista}">Editar portada</button>
-      </article>`);
-  });
-
-  if (!tarjetas.length) {
-    caja.classList.add("hidden");
-    caja.innerHTML = "";
-    return;
-  }
-  caja.classList.remove("hidden");
-  caja.innerHTML = `<div class="portadas-titulo">Portadas fijas (sin carrusel) · su imagen y textos estan en Contenido</div>` + tarjetas.join("");
+        <button class="mini-btn" type="button" data-portada="${p.vista}">Editar</button>
+      </article>`;
+  }).join("");
 }
 
+/* Un solo boton Editar: carrusel -> tabla; portada fija -> editor flotante */
 function editarPortada(vista) {
+  const carrusel = vista === "home" || vista === "tienda";
+
+  if (carrusel) {
+    const sel = document.getElementById("bannerVistaFilter");
+    if (sel) sel.value = vista;
+    renderBanners();
+    const tabla = document.getElementById("bannerTable");
+    if (tabla) tabla.scrollIntoView({ behavior: "smooth", block: "start" });
+    toast(`Carrusel de ${nombrePagina(vista)}: elige una imagen de la tabla y pulsa Editar`);
+    return;
+  }
+
   const items = state.contenido.filter((c) => c.vista === vista);
   const objetivo = items.find((c) => c.clave === "imagen_fondo") || items.find((c) => c.clave === "titulo");
   if (!objetivo) {
@@ -1054,14 +1076,38 @@ function editarPortada(vista) {
   }
   editContenido(objetivo.idContenido);
   moverFormContenidoA(document.getElementById("banners"));
-  toast(`Portada de ${nombrePagina(vista)}: se esta editando «${etiquetaClave(objetivo.clave)}»`);
+  toast(`Portada de ${nombrePagina(vista)}: se esta editando Â«${etiquetaClave(objetivo.clave)}Â»`);
 }
 
-const bannerPortadasEl = document.getElementById("bannerPortadas");
-if (bannerPortadasEl) {
-  bannerPortadasEl.addEventListener("click", (event) => {
+const portadasGridEl = document.getElementById("portadasGrid");
+if (portadasGridEl) {
+  portadasGridEl.addEventListener("click", (event) => {
     const btn = event.target.closest("[data-portada]");
     if (btn) editarPortada(btn.dataset.portada);
+  });
+}
+
+/* Linea de estado sobre la tabla: que se esta mostrando + "Ver todas" */
+function renderBannerEstado(filtro, total) {
+  const caja = document.getElementById("bannerEstado");
+  if (!caja) return;
+  if (!filtro) {
+    caja.innerHTML = total
+      ? `Mostrando las <strong>${total} imagen${total > 1 ? "es" : ""}</strong> del carrusel de Inicio y Tienda.`
+      : "";
+    return;
+  }
+  caja.innerHTML = `Mostrando el carrusel de <strong>${nombrePagina(filtro)}</strong>
+    <button class="mini-btn" type="button" id="bannerVerTodasBtn">Ver todas</button>`;
+}
+
+const bannerEstadoEl = document.getElementById("bannerEstado");
+if (bannerEstadoEl) {
+  bannerEstadoEl.addEventListener("click", (event) => {
+    if (event.target.id !== "bannerVerTodasBtn") return;
+    const sel = document.getElementById("bannerVistaFilter");
+    if (sel) sel.value = "";
+    renderBanners();
   });
 }
 
@@ -1069,14 +1115,15 @@ function renderBanners() {
   const filtroEl = document.getElementById("bannerVistaFilter");
   const filtro = filtroEl ? filtroEl.value : "";
   renderBannerHint(filtro);
-  renderBannerPortadas(filtro);
+  renderPortadas();
   const lista = filtro ? state.banners.filter((banner) => (banner.pagina || "home") === filtro) : state.banners;
+  renderBannerEstado(filtro, lista.length);
 
   if (!lista.length) {
     document.getElementById("bannerRows").innerHTML = emptyRow(
       filtro === "nosotros" || filtro === "contactanos"
-        ? nombrePagina(filtro) + " no usa carrusel: usa la portada fija de arriba"
-        : (filtro ? "No hay banners de " + nombrePagina(filtro) : "No hay banners registrados")
+        ? nombrePagina(filtro) + " no usa carrusel: usa su tarjeta de arriba"
+        : (filtro ? "No hay imagenes de " + nombrePagina(filtro) : "No hay imagenes en el carrusel")
     );
     return;
   }
@@ -1101,7 +1148,7 @@ function renderBanners() {
 function editBanner(id) {
   const banner = state.banners.find((item) => item.idBanner === id);
   if (!banner) {
-    toast("Banner no encontrado");
+    toast("Imagen no encontrada");
     return;
   }
 
@@ -1125,7 +1172,7 @@ function editBanner(id) {
   const fileState = document.getElementById("bannerFileState");
   if (fileState) {
     if (banner.imagenUrl) {
-      const corta = banner.imagenUrl.length > 34 ? banner.imagenUrl.slice(0, 34) + "…" : banner.imagenUrl;
+      const corta = banner.imagenUrl.length > 34 ? banner.imagenUrl.slice(0, 34) + "â€¦" : banner.imagenUrl;
       fileState.textContent = "Imagen actual: " + corta;
       fileState.title = banner.imagenUrl;
       fileState.classList.add("con-archivo");
@@ -1137,8 +1184,8 @@ function editBanner(id) {
   }
 
   form.classList.add("editando");
-  document.getElementById("bannerFormTitle").textContent = `Editando banner #${banner.idBanner}`;
-  document.getElementById("bannerSubmitBtn").textContent = "Actualizar banner";
+  document.getElementById("bannerFormTitle").textContent = `Editando imagen #${banner.idBanner}`;
+  document.getElementById("bannerSubmitBtn").textContent = "Actualizar imagen";
   document.getElementById("cancelBannerEditBtn").classList.remove("hidden");
   document.getElementById("bannerForm").scrollIntoView({ behavior: "smooth", block: "start" });
 }
@@ -1161,8 +1208,8 @@ function resetBannerForm() {
     fileState.title = "Ningun archivo seleccionado";
     fileState.classList.remove("con-archivo");
   }
-  document.getElementById("bannerFormTitle").textContent = "Nuevo banner";
-  document.getElementById("bannerSubmitBtn").textContent = "Guardar banner";
+  document.getElementById("bannerFormTitle").textContent = "Nueva imagen";
+  document.getElementById("bannerSubmitBtn").textContent = "Guardar imagen";
   document.getElementById("cancelBannerEditBtn").classList.add("hidden");
 }
 
@@ -1209,16 +1256,16 @@ async function saveBanner(event) {
   };
   
   if (idBanner) {
-    await saveAndRefresh(`/api/admin/banners/${idBanner}`, "PUT", banner, "Banner actualizado");
+    await saveAndRefresh(`/api/admin/banners/${idBanner}`, "PUT", banner, "Imagen actualizada");
     cancelBannerEdit();
     return;
   }
-  await saveAndRefresh("/api/admin/banners", "POST", banner, "Banner guardado");
+  await saveAndRefresh("/api/admin/banners", "POST", banner, "Imagen guardada");
   resetBannerForm();
 }
 
 async function deleteBanner(id) {
-  await saveAndRefresh(`/api/admin/banners/${id}`, "DELETE", null, "Banner eliminado");
+  await saveAndRefresh(`/api/admin/banners/${id}`, "DELETE", null, "Imagen eliminada");
 }
 
 /* Contenido */
@@ -1314,9 +1361,9 @@ function renderMapa() {
     const color = n ? (bannersPag[0].colorFondo || "") : "";
     let sub;
     if (n) {
-      sub = `${n} activo${n > 1 ? "s" : ""} · se edita en la seccion Banners`;
+      sub = `${n} activo${n > 1 ? "s" : ""} Â· se edita en Portadas`;
     } else if (heroItem) {
-      sub = "Sin banner en Banners · la imagen sale de Contenido";
+      sub = "Sin banner en Banners Â· la imagen sale de Contenido";
     } else {
       sub = "Aun no hay banner para esta pagina";
     }
@@ -1333,7 +1380,7 @@ function renderMapa() {
   const bloqueVisual = (z) => {
     const tag = z.ir ? z.donde : "fijo";
     return `<button class="mapa-bloque mapa-visual" style="--i:${i++}" data-accion="visual" data-vista="${vista}" data-zona="${z.id}" data-ir="${z.ir || ""}" data-donde="${z.donde || ""}">
-        <span class="mapa-ico">${z.icono || "◻️"}</span>
+        <span class="mapa-ico">${z.icono || "â—»ï¸"}</span>
         <span class="mapa-bloque-txt"><strong>${z.nombre}</strong><small>${z.desc || "Zona sin textos editables"}</small></span>
         <span class="mapa-tag">${tag}</span>
       </button>`;
@@ -1343,7 +1390,7 @@ function renderMapa() {
   const bloquePie = (z) => {
     const n = state.contenido.filter((c) => c.vista === "footer" && CLAVES_FOOTER.includes(c.clave)).length;
     return `<button class="mapa-bloque mapa-pie" style="--i:${i++}" data-accion="pie" data-vista="${vista}" data-zona="${z.id}">
-        <span class="mapa-ico">${z.icono || "📎"}</span>
+        <span class="mapa-ico">${z.icono || "ðŸ“Ž"}</span>
         <span class="mapa-bloque-txt"><strong>${z.nombre}</strong><small>${z.desc}</small></span>
         <span class="mapa-cont">${n}</span>
       </button>`;
@@ -1354,7 +1401,7 @@ function renderMapa() {
     const n = items.filter((c) => z.claves.includes(c.clave)).length;
     const hero = z.id === "portada" || z.id === "banner";
     return `<button class="mapa-bloque${hero ? " hero" : ""}${destacada(z) ? " activa" : ""}" style="--i:${i++}" data-accion="zona" data-vista="${vista}" data-zona="${z.id}">
-        <span class="mapa-ico">${z.icono || "✏️"}</span>
+        <span class="mapa-ico">${z.icono || "âœï¸"}</span>
         <span class="mapa-bloque-txt"><strong>${z.nombre}</strong><small>${z.desc || "Textos de esta zona"}</small></span>
         <span class="mapa-cont">${n}</span>
       </button>`;
@@ -1371,7 +1418,7 @@ function renderMapa() {
   if (otros.length) {
     const activaOtros = state.filtroZona && state.filtroZona.vista === vista && state.filtroZona.zona === "otros";
     html += `<button class="mapa-bloque${activaOtros ? " activa" : ""}" style="--i:${i++}" data-accion="zona" data-vista="${vista}" data-zona="otros">
-        <span class="mapa-ico">🧩</span>
+        <span class="mapa-ico">ðŸ§©</span>
         <span class="mapa-bloque-txt"><strong>Otros (sin clasificar)</strong><small>Textos que no encajan en ninguna zona</small></span>
         <span class="mapa-cont">${otros.length}</span>
       </button>`;
@@ -1551,7 +1598,7 @@ async function saveContenido(event) {
     const existente = state.contenido.find((item) => String(item.idContenido) === String(idContenido));
     const nombre = existente ? etiquetaClave(existente.clave) : "este contenido";
     const pagina = existente ? nombrePagina(existente.vista) : "";
-    const seguro = window.confirm(`¿Guardar los cambios de «${nombre}»${pagina ? " (" + pagina + ")" : ""}?`);
+    const seguro = window.confirm(`Â¿Guardar los cambios de Â«${nombre}Â»${pagina ? " (" + pagina + ")" : ""}?`);
     if (!seguro) {
       toast("Edicion cancelada: no se guardo nada");
       return;
