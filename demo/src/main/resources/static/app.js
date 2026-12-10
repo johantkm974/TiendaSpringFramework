@@ -505,10 +505,10 @@ function renderProducts() {
         <p><strong>Marca:</strong> ${producto.marca || "-"}</p>
         <p><strong>Stock:</strong> ${producto.stock}</p>
         <strong class="price">${currency.format(producto.precio || 0)}</strong>
-        <div class="actions">
-          <button class="mini-btn" onclick="editProduct(${producto.idProducto})">Editar</button>
-          ${statusButton("Product", producto.idProducto, producto.estado)}
-        </div>
+        ${menuAcciones("prod-" + producto.idProducto, `
+          <button class="menu-item" onclick="editProduct(${producto.idProducto})">Editar</button>
+          ${statusMenuItem("Product", producto.idProducto, producto.estado)}
+        `)}
       </div>
     </article>
   `).join("") : emptyPanel("No hay productos para mostrar");
@@ -523,10 +523,10 @@ function renderSales() {
       <td>${stateBadge(venta.estado)}</td>
       <td>${currency.format(venta.total || 0)}</td>
       <td>
-        <div class="actions">
-          <button class="mini-btn" onclick="updateSaleStatus(${venta.idVenta}, 'PAGADA')">Pagar</button>
-          <button class="mini-btn danger" onclick="updateSaleStatus(${venta.idVenta}, 'CANCELADA')">Cancelar</button>
-        </div>
+        ${menuAcciones("venta-" + venta.idVenta, `
+          <button class="menu-item" onclick="updateSaleStatus(${venta.idVenta}, 'PAGADA')">Pagar</button>
+          <button class="menu-item danger" onclick="updateSaleStatus(${venta.idVenta}, 'CANCELADA')">Cancelar</button>
+        `)}
       </td>
     </tr>
   `).join(emptyRow("No hay ventas registradas"));
@@ -550,10 +550,10 @@ function renderClients() {
       <td>${cliente.telefono || "-"}</td>
       <td>${stateBadge(cliente.estado)}</td>
       <td>
-        <div class="actions">
-          <button class="mini-btn" onclick="showClientHistory(${cliente.idCliente})">Historial</button>
-          ${statusButton("Client", cliente.idCliente, cliente.estado)}
-        </div>
+        ${menuAcciones("cli-" + cliente.idCliente, `
+          <button class="menu-item" onclick="showClientHistory(${cliente.idCliente})">Historial</button>
+          ${statusMenuItem("Client", cliente.idCliente, cliente.estado)}
+        `)}
       </td>
     </tr>
   `).join(emptyRow("No hay clientes registrados"));
@@ -569,11 +569,11 @@ function renderShippings() {
       <td>${stateBadge(envio.estadoEnvio)}</td>
       <td>${currency.format(envio.costoEnvio || 0)}</td>
       <td>
-        <div class="actions">
-          <button class="mini-btn warn" onclick="updateShippingStatus(${envio.idEnvio}, 'EN CAMINO')">En camino</button>
-          <button class="mini-btn" onclick="updateShippingStatus(${envio.idEnvio}, 'ENTREGADO')">Entregado</button>
-          <button class="mini-btn danger" onclick="updateShippingStatus(${envio.idEnvio}, 'CANCELADO')">Cancelar</button>
-        </div>
+        ${menuAcciones("env-" + envio.idEnvio, `
+          <button class="menu-item warn" onclick="updateShippingStatus(${envio.idEnvio}, 'EN CAMINO')">En camino</button>
+          <button class="menu-item" onclick="updateShippingStatus(${envio.idEnvio}, 'ENTREGADO')">Entregado</button>
+          <button class="menu-item danger" onclick="updateShippingStatus(${envio.idEnvio}, 'CANCELADO')">Cancelar</button>
+        `)}
       </td>
     </tr>
   `).join(emptyRow("No hay envios registrados"));
@@ -588,9 +588,9 @@ function renderUsers() {
       <td>${usuario.rol?.nombreRol || "-"}</td>
       <td>${stateBadge(usuario.estado)}</td>
       <td>
-        <div class="actions">
-          <button class="mini-btn danger" onclick="disableUser(${usuario.idUsuario})">Desactivar</button>
-        </div>
+        ${menuAcciones("usr-" + usuario.idUsuario, `
+          <button class="menu-item danger" onclick="disableUser(${usuario.idUsuario})">Desactivar</button>
+        `)}
       </td>
     </tr>
   `).join(emptyRow("No hay usuarios registrados"));
@@ -606,10 +606,10 @@ function renderCategories() {
       <td>${categoria.orden || 0}</td>
       <td>${stateBadge(categoria.estado)}</td>
       <td>
-        <div class="actions">
-          <button class="mini-btn" onclick="editCategory(${categoria.idCategoria})">Editar</button>
-          <button class="mini-btn danger" onclick="disableCategory(${categoria.idCategoria})">Desactivar</button>
-        </div>
+        ${menuAcciones("cat-" + categoria.idCategoria, `
+          <button class="menu-item" onclick="editCategory(${categoria.idCategoria})">Editar</button>
+          <button class="menu-item danger" onclick="disableCategory(${categoria.idCategoria})">Desactivar</button>
+        `)}
       </td>
     </tr>
   `).join(emptyRow("No hay categorias registradas"));
@@ -951,6 +951,79 @@ function statusButton(kind, id, estado) {
   return `<button class="mini-btn" onclick="activate${kind}(${id})">Activar</button>`;
 }
 
+function statusMenuItem(kind, id, estado) {
+  if (estado === "ACTIVO") {
+    return `<button class="menu-item danger" onclick="disable${kind}(${id})">Desactivar</button>`;
+  }
+  return `<button class="menu-item" onclick="activate${kind}(${id})">Activar</button>`;
+}
+
+/* ── MENU DESPLEGABLE DE ACCIONES ──
+   Un solo boton "⋯" por fila; el menu se posiciona con position:fixed
+   para que no lo recorte el overflow de la tabla (.table-wrap). */
+function menuAcciones(clave, items) {
+  return `
+    <div class="actions">
+      <button class="menu-toggle" type="button" data-menu="${clave}" title="Mas acciones" aria-label="Mas acciones">&#8943;</button>
+      <div class="menu-desplegable hidden" id="menu-${clave}">
+        <div class="menu-head">
+          <span>Acciones</span>
+          <button class="menu-close" type="button" data-menu-close title="Cerrar menu" aria-label="Cerrar menu">&#10005;</button>
+        </div>
+        <div class="menu-items">${items}</div>
+      </div>
+    </div>`;
+}
+
+function cerrarMenus() {
+  document.querySelectorAll(".menu-desplegable:not(.hidden)").forEach((menu) => menu.classList.add("hidden"));
+}
+
+function abrirMenu(clave) {
+  const menu = document.getElementById("menu-" + clave);
+  const btn = document.querySelector(`[data-menu="${clave}"]`);
+  if (!menu || !btn) return;
+  menu.classList.remove("hidden");
+  menu.style.top = "0px";
+  menu.style.left = "0px";
+  const r = btn.getBoundingClientRect();
+  const mw = menu.offsetWidth;
+  const mh = menu.offsetHeight;
+  let top = r.bottom + 6;
+  if (top + mh > window.innerHeight - 8) top = Math.max(8, r.top - mh - 6);
+  let left = r.right - mw;
+  if (left < 8) left = 8;
+  if (left + mw > window.innerWidth - 8) left = window.innerWidth - mw - 8;
+  menu.style.top = top + "px";
+  menu.style.left = left + "px";
+}
+
+document.addEventListener("click", (event) => {
+  const toggle = event.target.closest("[data-menu]");
+  if (toggle) {
+    event.stopPropagation();
+    const clave = toggle.dataset.menu;
+    const menu = document.getElementById("menu-" + clave);
+    const yaAbierto = menu && !menu.classList.contains("hidden");
+    cerrarMenus();
+    if (menu && !yaAbierto) abrirMenu(clave);
+    return;
+  }
+  if (event.target.closest("[data-menu-close]")) {
+    cerrarMenus();
+    return;
+  }
+  if (event.target.closest(".menu-desplegable")) {
+    if (event.target.closest(".menu-item")) cerrarMenus();
+    return;
+  }
+  cerrarMenus();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") cerrarMenus();
+});
+window.addEventListener("scroll", cerrarMenus, true);
+
 function fullName(usuario) {
   if (!usuario) {
     return "-";
@@ -1136,10 +1209,10 @@ function renderBanners() {
       <td>${banner.orden || 0}</td>
       <td>${stateBadge(banner.activo === "SI" ? "ACTIVO" : "INACTIVO")}</td>
       <td>
-        <div class="actions">
-          <button class="mini-btn" onclick="editBanner(${banner.idBanner})">Editar</button>
-          <button class="mini-btn danger" onclick="deleteBanner(${banner.idBanner})">Eliminar</button>
-        </div>
+        ${menuAcciones("img-" + banner.idBanner, `
+          <button class="menu-item" onclick="editBanner(${banner.idBanner})">Editar</button>
+          <button class="menu-item danger" onclick="deleteBanner(${banner.idBanner})">Eliminar</button>
+        `)}
       </td>
     </tr>
   `).join("");
@@ -1322,10 +1395,10 @@ function renderContenido() {
       <td>${(item.valorTexto || (item.imagenUrl ? item.imagenUrl : "-")).substring(0, 50)}${(item.valorTexto || "").length > 50 ? "..." : ""}</td>
       <td>${stateBadge(item.activo === "SI" ? "ACTIVO" : "INACTIVO")}</td>
       <td>
-        <div class="actions">
-          <button class="mini-btn" onclick="editContenido(${item.idContenido})">Editar</button>
-          <button class="mini-btn danger" onclick="deleteContenido(${item.idContenido})">Eliminar</button>
-        </div>
+        ${menuAcciones("cnt-" + item.idContenido, `
+          <button class="menu-item" onclick="editContenido(${item.idContenido})">Editar</button>
+          <button class="menu-item danger" onclick="deleteContenido(${item.idContenido})">Eliminar</button>
+        `)}
       </td>
     </tr>
   `).join("");
@@ -1647,10 +1720,10 @@ function renderPromociones() {
       <td>${vigencia}</td>
       <td>${stateBadge(promo.estado)}</td>
       <td>
-        <div class="actions">
-          <button class="mini-btn" onclick="editPromo(${promo.idPromocion})">Editar</button>
-          <button class="mini-btn danger" onclick="deletePromo(${promo.idPromocion})">Eliminar</button>
-        </div>
+        ${menuAcciones("pro-" + promo.idPromocion, `
+          <button class="menu-item" onclick="editPromo(${promo.idPromocion})">Editar</button>
+          <button class="menu-item danger" onclick="deletePromo(${promo.idPromocion})">Eliminar</button>
+        `)}
       </td>
     </tr>
   `;
