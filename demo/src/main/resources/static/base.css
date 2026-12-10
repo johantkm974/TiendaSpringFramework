@@ -273,7 +273,7 @@ input:focus, select:focus, textarea:focus {
 }
 
 /* Banner rojo con brillo para el mensaje de oferta */
-.offer-banner {
+.product-body .offer-banner {
   display: block;
   background: linear-gradient(90deg, #dc2626 0%, #b91c1c 100%);
   color: #fff;
