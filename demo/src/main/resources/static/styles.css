@@ -429,7 +429,28 @@ h2 { font-size: 20px; font-weight: 700; }
   box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
   animation: editorPop 0.18s ease;
 }
-.form-panel.flotante h3 { color: var(--blue); border-bottom-color: var(--blue); }
+.form-panel.flotante h3 { color: var(--blue); border-bottom-color: var(--blue); padding-right: 34px; }
+.editor-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: #f1f5f9;
+  color: #64748b;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 3;
+  transition: 0.15s;
+}
+.editor-close:hover {
+  background: #fee2e2;
+  color: #dc2626;
+  transform: rotate(90deg);
+}
 .edit-meta {
   grid-column: 1 / -1;
   display: flex;

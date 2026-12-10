@@ -230,6 +230,10 @@ document.getElementById("nuevoContenidoBtn").addEventListener("click", () => {
   if (form.clave) form.clave.focus();
 });
 syncContenidoGrid();
+document.getElementById("contenidoCloseBtn").addEventListener("click", () => {
+  cancelContenidoEdit();
+  toast("Editor cerrado");
+});
 document.getElementById("contenidoImageFile").addEventListener("change", function() {
   const preview = document.getElementById("contenidoImagePreview");
   if (!preview) return;
@@ -1607,6 +1611,8 @@ function editContenido(id) {
 function cancelContenidoEdit() {
   state.editingContenidoId = null;
   resetContenidoForm();
+  resaltarZona("", "");
+  renderContenido();
 }
 
 function resetContenidoForm() {
