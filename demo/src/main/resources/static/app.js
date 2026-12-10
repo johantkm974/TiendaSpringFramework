@@ -28,36 +28,76 @@ const MAPA_PAGINAS = [
   { id: "login", nombre: "Login" }
 ];
 
+const CLAVES_FOOTER = ["marca_texto", "correo", "telefono", "direccion", "facebook", "instagram", "tiktok"];
+
+/*
+ * Mapa de la pagina COMPLETA, en el mismo orden en que se ve en el sitio.
+ * - sin "claves" y tipo "visual"  -> zona fija (sin textos editables)
+ * - tipo "banner"                 -> bloque de banner (miniatura real)
+ * - tipo "pie"                    -> pie de pagina (su contenido vive en la vista footer)
+ * - con "claves"                  -> editable: al hacer clic filtra la tabla
+ * - "ir"                          -> a que seccion del panel te lleva
+ */
 const MAPA_ZONAS = {
   home: [
-    { id: "portada", nombre: "Portada principal", desc: "Titulo, subtitulo y boton del hero", claves: ["titulo_principal", "subtitulo_principal", "texto_boton_catalogo"] },
-    { id: "razones", nombre: "Razones / beneficios", desc: "Los puntos de confianza", claves: ["seccion_razones_titulo", "seccion_razones_subtitulo"] },
-    { id: "destacados", nombre: "Productos destacados", desc: "Titulo de la seccion de ofertas", claves: ["seccion_destacados_titulo", "seccion_destacados_subtitulo"] }
+    { id: "navbar", nombre: "Barra de navegacion", desc: "Logo, menu y enlaces de arriba", tipo: "visual", icono: "🧭" },
+    { id: "banner", nombre: "Carrusel de banners", desc: "Imagenes o colores que rotan en la portada", tipo: "banner" },
+    { id: "categorias", nombre: "Explorar categorias", desc: "Menu lateral de categorias", tipo: "visual", icono: "📂", ir: "categorias", donde: "Categorias" },
+    { id: "ofertas", nombre: "Ofertas del dia", desc: "Franja de ofertas con descuentos", tipo: "visual", icono: "🔥", ir: "promociones", donde: "Promociones" },
+    { id: "destacados", nombre: "Productos destacados", desc: "Cuadricula de destacados", tipo: "visual", icono: "⭐", ir: "productos", donde: "Productos" },
+    { id: "razones", nombre: "Por que elegirnos", desc: "Titulo y subtitulo de la franja de confianza", icono: "✅", claves: ["seccion_razones_titulo", "seccion_razones_subtitulo"] },
+    { id: "ayuda", nombre: "Necesitas ayuda?", desc: "Franja final de contacto rapido (texto fijo)", tipo: "visual", icono: "💬" },
+    { id: "legado", nombre: "Textos guardados (hoy no se muestran)", desc: "Estan en la BD pero Inicio aun no los pinta", icono: "🕰️", claves: ["titulo_principal", "subtitulo_principal", "texto_boton_catalogo", "seccion_destacados_titulo", "seccion_destacados_subtitulo"] },
+    { id: "pie", nombre: "Pie de pagina", desc: "Marca, contacto y redes (comun a todas las paginas)", tipo: "pie", icono: "📎" }
   ],
   nosotros: [
-    { id: "portada", nombre: "Portada principal", desc: "Titulo, subtitulo e imagen del banner", claves: ["titulo", "subtitulo", "imagen_fondo"] },
-    { id: "historia", nombre: "Nuestra historia", desc: "Titulo de la seccion", claves: ["seccion_historia_titulo"] },
-    { id: "mision", nombre: "Mision", desc: "Texto de la mision", claves: ["mision"] },
-    { id: "vision", nombre: "Vision", desc: "Texto de la vision", claves: ["vision"] },
-    { id: "valores", nombre: "Valores", desc: "Titulo y texto", claves: ["valores_titulo", "valores_texto"] }
+    { id: "navbar", nombre: "Barra de navegacion", desc: "Logo, menu y enlaces de arriba", tipo: "visual", icono: "🧭" },
+    { id: "banner", nombre: "Banner de portada", desc: "Imagen de fondo con titulo y subtitulo", tipo: "banner", icono: "🖼️", claves: ["titulo", "subtitulo", "imagen_fondo"] },
+    { id: "historia", nombre: "Nuestra historia", desc: "Titulo de la seccion", icono: "📖", claves: ["seccion_historia_titulo"] },
+    { id: "mision", nombre: "Card Mision", desc: "Texto de la mision", icono: "🎯", claves: ["mision"] },
+    { id: "vision", nombre: "Card Vision", desc: "Texto de la vision", icono: "🔭", claves: ["vision"] },
+    { id: "valores", nombre: "Card Valores", desc: "Titulo y texto de valores", icono: "💎", claves: ["valores_titulo", "valores_texto"] },
+    { id: "diferentes", nombre: "Por que somos diferentes", desc: "Franja verde con ventajas (texto fijo)", tipo: "visual", icono: "🏆" },
+    { id: "equipo", nombre: "Nuestro equipo", desc: "Cards del equipo (texto fijo)", tipo: "visual", icono: "👥" },
+    { id: "cta", nombre: "Quieres conocernos mas", desc: "Boton a contacto (texto fijo)", tipo: "visual", icono: "👉" },
+    { id: "pie", nombre: "Pie de pagina", desc: "Marca, contacto y redes (comun a todas las paginas)", tipo: "pie", icono: "📎" }
   ],
   contactanos: [
-    { id: "portada", nombre: "Portada principal", desc: "Titulo, subtitulo e imagen del banner", claves: ["titulo", "subtitulo", "imagen_fondo"] },
-    { id: "datos", nombre: "Datos de contacto", desc: "Telefono, correo y direccion", claves: ["telefono", "correo", "direccion"] },
-    { id: "redes", nombre: "Redes sociales", desc: "Facebook, Instagram y TikTok", claves: ["facebook", "instagram", "tiktok"] },
-    { id: "whatsapp", nombre: "Boton de WhatsApp", desc: "Numero y mensaje", claves: ["whatsapp", "whatsapp_mensaje"] }
+    { id: "navbar", nombre: "Barra de navegacion", desc: "Logo, menu y enlaces de arriba", tipo: "visual", icono: "🧭" },
+    { id: "banner", nombre: "Banner de portada", desc: "Imagen de fondo con titulo y subtitulo", tipo: "banner", icono: "🖼️", claves: ["titulo", "subtitulo", "imagen_fondo"] },
+    { id: "datos", nombre: "Datos de contacto", desc: "Telefono, correo y direccion", icono: "📞", claves: ["telefono", "correo", "direccion"] },
+    { id: "redes", nombre: "Redes sociales", desc: "Facebook, Instagram y TikTok", icono: "🌐", claves: ["facebook", "instagram", "tiktok"] },
+    { id: "whatsapp", nombre: "Boton de WhatsApp", desc: "Numero y mensaje del boton flotante", icono: "💚", claves: ["whatsapp", "whatsapp_mensaje"] },
+    { id: "formulario", nombre: "Formulario de contacto", desc: "Nombre, correo y mensaje (llegan a tu correo)", tipo: "visual", icono: "📝" },
+    { id: "cta", nombre: "Prefieres comprar directamente", desc: "Franja verde con boton (texto fijo)", tipo: "visual", icono: "👉" },
+    { id: "pie", nombre: "Pie de pagina", desc: "Marca, contacto y redes (comun a todas las paginas)", tipo: "pie", icono: "📎" }
   ],
   tienda: [
-    { id: "portada", nombre: "Portada de tienda", desc: "Titulo, subtitulo, texto pequeño y boton", claves: ["titulo_principal", "subtitulo_principal", "eyebrow", "texto_boton"] }
+    { id: "navbar", nombre: "Barra de navegacion", desc: "Logo, menu y carrito", tipo: "visual", icono: "🧭" },
+    { id: "banner", nombre: "Banner de tienda", desc: "Hero con imagen, titulo y boton", tipo: "banner" },
+    { id: "portada", nombre: "Textos de la portada", desc: "Texto pequeno, titulo, subtitulo y boton", icono: "✏️", claves: ["eyebrow", "titulo_principal", "subtitulo_principal", "texto_boton"] },
+    { id: "catalogo", nombre: "Catalogo", desc: "Filtros y cuadricula de productos", tipo: "visual", icono: "🗂️", ir: "productos", donde: "Productos" },
+    { id: "carrito", nombre: "Panel del carrito", desc: "Lista de compra y total (automatico)", tipo: "visual", icono: "🛍️" },
+    { id: "cuenta", nombre: "Ingreso / Mis compras", desc: "Modal del cliente (automatico)", tipo: "visual", icono: "👤" },
+    { id: "pie", nombre: "Pie de pagina", desc: "Marca, contacto y redes (comun a todas las paginas)", tipo: "pie", icono: "📎" }
   ],
   productos: [
-    { id: "portada", nombre: "Portada de productos", desc: "Titulo, subtitulo y boton de compra", claves: ["titulo", "subtitulo", "texto_boton_comprar"] }
+    { id: "navbar", nombre: "Barra de navegacion", desc: "Logo, menu y enlaces de arriba", tipo: "visual", icono: "🧭" },
+    { id: "portada", nombre: "Cabecera de productos", desc: "Titulo, subtitulo y boton de compra", icono: "✏️", claves: ["titulo", "subtitulo", "texto_boton_comprar"] },
+    { id: "grid", nombre: "Cuadricula de productos", desc: "Tarjetas con precio y boton (automatico)", tipo: "visual", icono: "🃏" },
+    { id: "cta", nombre: "Listo para comprar", desc: "Franja oscura con boton (texto fijo)", tipo: "visual", icono: "👉" },
+    { id: "pie", nombre: "Pie de pagina", desc: "Marca, contacto y redes (comun a todas las paginas)", tipo: "pie", icono: "📎" }
   ],
   login: [
-    { id: "portada", nombre: "Titulo del login", desc: "Titulo, subtitulo y boton", claves: ["titulo", "subtitulo", "texto_boton"] }
+    { id: "pantalla", nombre: "Pantalla de ingreso", desc: "Titulo, subtitulo y boton de acceso", icono: "🔑", claves: ["titulo", "subtitulo", "texto_boton"] },
+    { id: "campos", nombre: "Campos de usuario y clave", desc: "Formulario de acceso (fijo)", tipo: "visual", icono: "📝" }
   ],
   footer: [
-    { id: "pie", nombre: "Pie de pagina", desc: "Texto de marca, contacto y redes", claves: ["marca_texto", "correo", "telefono", "direccion", "facebook", "instagram", "tiktok"] }
+    { id: "marca", nombre: "Marca y descripcion", desc: "Logo SV y texto de la marca", icono: "🏷️", claves: ["marca_texto"] },
+    { id: "navegacion", nombre: "Navegacion", desc: "Enlaces fijos: Inicio, Productos, Nosotros, Contacto", tipo: "visual", icono: "🔗" },
+    { id: "servicio", nombre: "Servicio", desc: "Enlaces fijos: Tienda, Mis pedidos, Garantias", tipo: "visual", icono: "🛠️" },
+    { id: "contacto", nombre: "Contacto", desc: "Telefono, correo y direccion", icono: "📇", claves: ["correo", "telefono", "direccion"] },
+    { id: "redes", nombre: "Redes y libro de reclamaciones", desc: "Facebook, Instagram, TikTok e INDECOPI", icono: "📣", claves: ["facebook", "instagram", "tiktok"] }
   ]
 };
 
@@ -93,6 +133,11 @@ const ETIQUETAS_CLAVE = {
 
 function etiquetaClave(clave) {
   return ETIQUETAS_CLAVE[clave] || clave;
+}
+
+function nombrePagina(id) {
+  const p = MAPA_PAGINAS.find((x) => x.id === id);
+  return p ? p.nombre : id;
 }
 
 let authToken = localStorage.getItem("authToken");
@@ -168,6 +213,10 @@ document.getElementById("contenidoVistaFilter").addEventListener("change", () =>
   renderContenido();
   renderMapa();
 });
+const bannerVistaFilterEl = document.getElementById("bannerVistaFilter");
+if (bannerVistaFilterEl) {
+  bannerVistaFilterEl.addEventListener("change", renderBanners);
+}
 document.getElementById("contenidoSearch").addEventListener("input", renderContenido);
 document.getElementById("mapaChips").addEventListener("click", (event) => {
   const chip = event.target.closest(".mapa-chip");
@@ -180,8 +229,55 @@ document.getElementById("mapaChips").addEventListener("click", (event) => {
 document.getElementById("mapaZonas").addEventListener("click", (event) => {
   const bloque = event.target.closest(".mapa-bloque");
   if (!bloque) return;
-  const vista = bloque.dataset.vista;
-  const zona = bloque.dataset.zona;
+  const accion = bloque.dataset.accion || "zona";
+  const vista = bloque.dataset.vista || "";
+  const zona = bloque.dataset.zona || "";
+
+  /* BANNER -> seccion Banners con esa pagina filtrada (o Contenido si no hay banners) */
+  if (accion === "banner") {
+    const hayBanners = state.banners.some((b) => (b.pagina || "home") === vista && b.activo === "SI");
+    if (hayBanners) {
+      const sel = document.getElementById("bannerVistaFilter");
+      if (sel && (vista === "home" || vista === "tienda")) sel.value = vista;
+      showView("banners");
+      renderBanners();
+      toast("Seccion Banners - pagina " + nombrePagina(vista));
+    } else {
+      document.getElementById("contenidoVistaFilter").value = vista;
+      state.filtroZona = { vista, zona };
+      showView("contenido");
+      renderContenido();
+      renderMapa();
+      toast("Esta pagina no tiene banners: su imagen y textos se editan en Contenido");
+    }
+    return;
+  }
+
+  /* PIE -> el contenido vive en la vista footer */
+  if (accion === "pie") {
+    document.getElementById("contenidoVistaFilter").value = "footer";
+    state.filtroZona = null;
+    showView("contenido");
+    renderContenido();
+    renderMapa();
+    toast("Pie de pagina: textos comunes a todas las paginas");
+    return;
+  }
+
+  /* ZONA FIJA -> no hay textos que editar, pero decimos donde se gestiona */
+  if (accion === "visual") {
+    const ir = bloque.dataset.ir;
+    if (ir) {
+      showView(ir);
+      toast("Seccion " + (bloque.dataset.donde || ir) + ": ahi se gestiona esa zona");
+    } else {
+      const titulo = bloque.querySelector("strong");
+      toast((titulo ? titulo.textContent : "Zona") + ": es una zona visual, no tiene textos editables");
+    }
+    return;
+  }
+
+  /* ZONA EDITABLE -> filtra la tabla a esa zona */
   document.getElementById("contenidoVistaFilter").value = vista;
   if (state.filtroZona && state.filtroZona.vista === vista && state.filtroZona.zona === zona) {
     state.filtroZona = null;
@@ -861,11 +957,17 @@ function toast(message) {
 
 /* Banners */
 function renderBanners() {
-  if (!state.banners.length) {
-    document.getElementById("bannerRows").innerHTML = emptyRow("No hay banners registrados");
+  const filtroEl = document.getElementById("bannerVistaFilter");
+  const filtro = filtroEl ? filtroEl.value : "";
+  const lista = filtro ? state.banners.filter((banner) => (banner.pagina || "home") === filtro) : state.banners;
+
+  if (!lista.length) {
+    document.getElementById("bannerRows").innerHTML = emptyRow(
+      filtro ? "No hay banners de " + nombrePagina(filtro) : "No hay banners registrados"
+    );
     return;
   }
-  document.getElementById("bannerRows").innerHTML = state.banners.map((banner) => `
+  document.getElementById("bannerRows").innerHTML = lista.map((banner) => `
     <tr>
       <td>#${banner.idBanner}</td>
       <td>${banner.pagina || "home"}</td>
@@ -1047,7 +1149,7 @@ function renderContenido() {
   `).join("");
 }
 
-/* Mapa interactivo 2D de la pagina seleccionada */
+/* Mapa interactivo 2D de la pagina COMPLETA (en el orden real del sitio) */
 function renderMapa() {
   const chips = document.getElementById("mapaChips");
   const plano = document.getElementById("mapaZonas");
@@ -1062,26 +1164,85 @@ function renderMapa() {
 
   const zonas = MAPA_ZONAS[vista] || [];
   const items = state.contenido.filter((c) => c.vista === vista);
-  const usadas = zonas.flatMap((z) => z.claves);
+  const usadas = zonas.filter((z) => z.claves && z.claves.length).flatMap((z) => z.claves);
   const otros = items.filter((c) => !usadas.includes(c.clave));
+  const bannersPag = state.banners.filter((b) => (b.pagina || "home") === vista && b.activo === "SI");
 
-  const bloqueHtml = (z, n, hero) => {
-    const activa = state.filtroZona && state.filtroZona.vista === vista && state.filtroZona.zona === z.id;
-    return `<button class="mapa-bloque${hero ? " hero" : ""}${activa ? " activa" : ""}" data-vista="${vista}" data-zona="${z.id}">
-        <span>${z.nombre}<small>${z.desc || "Contenido de esta zona"}</small></span>
+  let i = 0;
+  const destacada = (z) => state.filtroZona && state.filtroZona.vista === vista && state.filtroZona.zona === z.id;
+
+  /* Bloque BANNER: miniatura real (imagen o color) + cuantos hay activos */
+  const bloqueBanner = (z) => {
+    const n = bannersPag.length;
+    const heroItem = items.find((c) => c.clave === "imagen_fondo");
+    const img = n ? (bannersPag[0].imagenUrl || "") : ((heroItem && (heroItem.valorTexto || heroItem.imagenUrl)) || "");
+    const color = n ? (bannersPag[0].colorFondo || "") : "";
+    let sub;
+    if (n) {
+      sub = `${n} activo${n > 1 ? "s" : ""} · se edita en la seccion Banners`;
+    } else if (heroItem) {
+      sub = "Sin banner en Banners · la imagen sale de Contenido";
+    } else {
+      sub = "Aun no hay banner para esta pagina";
+    }
+    const fondo = img ? `background-image:url('${img}')` : `background-color:${color || "#1a1a2e"}`;
+    const cuenta = n || (z.claves ? items.filter((c) => z.claves.includes(c.clave)).length : 0);
+    return `<button class="mapa-bloque mapa-banner${destacada(z) ? " activa" : ""}" style="--i:${i++}" data-accion="banner" data-vista="${vista}" data-zona="${z.id}">
+        <span class="mapa-banner-media" style="${fondo}"><span class="mapa-banner-tag">BANNER</span></span>
+        <span class="mapa-bloque-txt"><strong>${z.nombre}</strong><small>${sub}</small></span>
+        <span class="mapa-cont">${cuenta}</span>
+      </button>`;
+  };
+
+  /* Bloque FIJO: sin textos editables (pero dice donde se gestiona) */
+  const bloqueVisual = (z) => {
+    const tag = z.ir ? z.donde : "fijo";
+    return `<button class="mapa-bloque mapa-visual" style="--i:${i++}" data-accion="visual" data-vista="${vista}" data-zona="${z.id}" data-ir="${z.ir || ""}" data-donde="${z.donde || ""}">
+        <span class="mapa-ico">${z.icono || "◻️"}</span>
+        <span class="mapa-bloque-txt"><strong>${z.nombre}</strong><small>${z.desc || "Zona sin textos editables"}</small></span>
+        <span class="mapa-tag">${tag}</span>
+      </button>`;
+  };
+
+  /* Bloque PIE: su contenido vive en la vista footer */
+  const bloquePie = (z) => {
+    const n = state.contenido.filter((c) => c.vista === "footer" && CLAVES_FOOTER.includes(c.clave)).length;
+    return `<button class="mapa-bloque mapa-pie" style="--i:${i++}" data-accion="pie" data-vista="${vista}" data-zona="${z.id}">
+        <span class="mapa-ico">${z.icono || "📎"}</span>
+        <span class="mapa-bloque-txt"><strong>${z.nombre}</strong><small>${z.desc}</small></span>
         <span class="mapa-cont">${n}</span>
       </button>`;
   };
 
-  let html = `<div class="mapa-strip">Barra superior (menu)</div>`;
-  html += zonas.map((z) => bloqueHtml(z, items.filter((c) => z.claves.includes(c.clave)).length, z.id === "portada")).join("");
+  /* Bloque editable: filtra la tabla a esa zona */
+  const bloqueEditable = (z) => {
+    const n = items.filter((c) => z.claves.includes(c.clave)).length;
+    const hero = z.id === "portada" || z.id === "banner";
+    return `<button class="mapa-bloque${hero ? " hero" : ""}${destacada(z) ? " activa" : ""}" style="--i:${i++}" data-accion="zona" data-vista="${vista}" data-zona="${z.id}">
+        <span class="mapa-ico">${z.icono || "✏️"}</span>
+        <span class="mapa-bloque-txt"><strong>${z.nombre}</strong><small>${z.desc || "Textos de esta zona"}</small></span>
+        <span class="mapa-cont">${n}</span>
+      </button>`;
+  };
+
+  let html = "";
+  zonas.forEach((z) => {
+    if (z.tipo === "banner") html += bloqueBanner(z);
+    else if (z.tipo === "visual") html += bloqueVisual(z);
+    else if (z.tipo === "pie") html += bloquePie(z);
+    else html += bloqueEditable(z);
+  });
+
   if (otros.length) {
-    html += bloqueHtml({ id: "otros", nombre: "Otros (sin clasificar)", desc: "Textos que no encajan en ninguna zona" }, otros.length, false);
+    const activaOtros = state.filtroZona && state.filtroZona.vista === vista && state.filtroZona.zona === "otros";
+    html += `<button class="mapa-bloque${activaOtros ? " activa" : ""}" style="--i:${i++}" data-accion="zona" data-vista="${vista}" data-zona="otros">
+        <span class="mapa-ico">🧩</span>
+        <span class="mapa-bloque-txt"><strong>Otros (sin clasificar)</strong><small>Textos que no encajan en ninguna zona</small></span>
+        <span class="mapa-cont">${otros.length}</span>
+      </button>`;
   }
-  if (vista !== "footer") {
-    html += `<div class="mapa-strip">Pie de pagina</div>`;
-  }
-  plano.innerHTML = html;
+
+  plano.innerHTML = html || `<div class="mapa-strip">Esta pagina no tiene zonas definidas</div>`;
 }
 
 /* Sincronizacion: ilumina en el mapa la zona del campo que se esta editando */
@@ -1089,9 +1250,20 @@ function resaltarZona(vista, clave) {
   document.querySelectorAll(".mapa-bloque.resaltada").forEach((b) => b.classList.remove("resaltada"));
   if (!vista || !clave) return;
   const zonas = MAPA_ZONAS[vista] || [];
-  const def = zonas.find((z) => z.claves.includes(clave));
+  if (!zonas.length) return;
+  const def = zonas.find((z) => z.claves && z.claves.includes(clave));
+
+  /* Si el mapa esta mostrando otra pagina, lo movemos a la del texto editado */
+  const select = document.getElementById("contenidoVistaFilter");
+  if (select && select.value !== vista) {
+    select.value = vista;
+    state.filtroZona = null;
+    renderContenido();
+    renderMapa();
+  }
+
   const id = def ? def.id : "otros";
-  const bloque = document.querySelector(`.mapa-bloque[data-vista="${vista}"][data-zona="${id}"]`);
+  const bloque = document.querySelector(`.mapa-bloque[data-zona="${id}"]`);
   if (bloque) {
     bloque.classList.add("resaltada");
     bloque.scrollIntoView({ behavior: "smooth", block: "nearest" });

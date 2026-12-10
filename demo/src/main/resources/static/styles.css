@@ -669,3 +669,155 @@ tr:hover td { background: #f9fafb; }
   background: rgba(255, 255, 255, 0.25);
   color: #fff;
 }
+
+/* ── MAPA v2: entrada escalonada, iconos, bloque banner, pulsos ── */
+@keyframes mapaEntrada {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes mapaPulso {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45); }
+  50% { box-shadow: 0 0 0 7px rgba(37, 99, 235, 0); }
+}
+@keyframes mapaResalte {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.35); }
+  50% { box-shadow: 0 0 0 7px rgba(245, 158, 11, 0.12); }
+}
+@keyframes mapaPop {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes mapaBrillo {
+  from { left: -60%; }
+  to { left: 120%; }
+}
+
+.mapa-bloque {
+  position: relative;
+  overflow: hidden;
+  animation: mapaEntrada 0.4s ease backwards;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+.mapa-bloque:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
+}
+.mapa-bloque.activa {
+  animation: mapaEntrada 0.4s ease backwards, mapaPulso 2.2s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * 45ms), 0s;
+}
+.mapa-bloque.resaltada {
+  border-color: #f59e0b;
+  animation: mapaEntrada 0.4s ease backwards, mapaResalte 1.6s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * 45ms), 0s;
+}
+
+/* Icono y texto de cada bloque */
+.mapa-ico {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  font-size: 16px;
+}
+.mapa-bloque.activa .mapa-ico {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+.mapa-bloque-txt {
+  flex: 1;
+  min-width: 0;
+}
+.mapa-tag {
+  flex-shrink: 0;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  color: #64748b;
+  white-space: nowrap;
+}
+.mapa-bloque.activa .mapa-tag {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #fff;
+}
+
+/* Contador con pop */
+.mapa-cont {
+  animation: mapaPop 0.3s ease backwards;
+  animation-delay: calc(var(--i, 0) * 45ms + 200ms);
+}
+
+/* Bloque BANNER: se ve como un banner de verdad */
+.mapa-banner {
+  display: grid;
+  grid-template-columns: 96px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px 8px 8px;
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #e2e8f0;
+}
+.mapa-banner small {
+  color: #94a3b8;
+}
+.mapa-banner .mapa-cont {
+  background: #f59e0b;
+  color: #422006;
+}
+.mapa-banner:hover:not(.activa) {
+  background: #1e293b;
+  border-color: #2563eb;
+}
+.mapa-banner.activa .mapa-cont,
+.mapa-banner.activa small {
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+}
+.mapa-banner-media {
+  position: relative;
+  height: 58px;
+  border-radius: 6px;
+  background-color: #1a1a2e;
+  background-size: cover;
+  background-position: center;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+}
+.mapa-banner-tag {
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  background: rgba(15, 23, 42, 0.88);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.mapa-banner::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  transform: skewX(-18deg);
+  opacity: 0;
+  pointer-events: none;
+}
+.mapa-banner:hover::after {
+  opacity: 1;
+  animation: mapaBrillo 0.9s ease;
+}

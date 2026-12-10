@@ -338,6 +338,11 @@
           <h2>Banners</h2>
           <span>Gestion de banners del carousel principal.</span>
         </div>
+        <select class="search" id="bannerVistaFilter" style="width: auto;">
+          <option value="">Todas las paginas</option>
+          <option value="home">Inicio (inicio.html)</option>
+          <option value="tienda">Tienda (tienda.html)</option>
+        </select>
       </div>
 
       <div class="work-grid">
@@ -418,8 +423,10 @@
             <div style="font-size:12px; color:#64748b;">Haz clic en un bloque para filtrar su contenido; al editar un texto, el bloque se ilumina.</div>
           </div>
           <div class="mapa-leyenda" style="margin-left:auto;">
+            <span><i style="background:#0f172a;"></i>Banner (abre Banners)</span>
             <span><i style="background:#2563eb;"></i>Filtro aplicado</span>
             <span><i style="background:#f59e0b;"></i>Campo en edicion</span>
+            <span><i style="background:#cbd5e1;"></i>Zona fija (sin textos)</span>
           </div>
         </div>
         <div class="mapa-chips" id="mapaChips"></div>
