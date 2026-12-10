@@ -176,7 +176,7 @@ function renderProducts(products) {
   
   grid.innerHTML = products.map(product => `
     <article class="product-card">
-      ${product.enPromocion ? `<span class="offer-badge">OFERTA -${Number(product.descuento)}%</span>` : ''}
+      ${product.enPromocion ? `<span class="offer-ribbon">-${Number(product.descuento)}%</span>` : ''}
       <img src="${product.imagen || fallbackImage()}" alt="${product.nombre}">
       <div class="product-body">
         <div class="product-meta">
@@ -185,7 +185,7 @@ function renderProducts(products) {
         </div>
         <h3>${product.nombre}</h3>
         <p>${product.descripcion || 'Producto disponible para compra online.'}</p>
-        ${product.enPromocion && product.mensajeOferta ? `<p class="offer-msg">${product.mensajeOferta}</p>` : ''}
+        ${product.enPromocion && product.mensajeOferta ? `<p class="offer-banner">🔥 ${product.mensajeOferta}</p>` : ''}
         <div class="product-footer">
           <div class="price-wrap">
             ${product.enPromocion ? `<span class="price-old">${currency.format(product.precioOriginal || 0)}</span>` : ''}

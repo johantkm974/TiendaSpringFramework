@@ -254,37 +254,57 @@ input:focus, select:focus, textarea:focus {
   position: relative;
 }
 
-.offer-badge {
+/* Cinta diagonal roja sobre la imagen (estilo SALE) */
+.offer-ribbon {
   position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 2;
+  top: 16px;
+  left: -44px;
+  z-index: 3;
+  width: 160px;
+  padding: 7px 0;
   background: var(--red);
   color: #fff;
-  font-size: 13px;
-  font-weight: 800;
-  padding: 5px 11px;
-  border-radius: 999px;
-  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.45);
-  letter-spacing: 0.4px;
+  font-size: 15px;
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: 1px;
+  transform: rotate(-45deg);
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.5);
 }
 
-.offer-msg {
+/* Banner rojo con brillo para el mensaje de oferta */
+.offer-banner {
   display: block;
-  background: #fef2f2;
-  border: 1px solid #fecaca;
-  color: var(--red);
-  font-size: 13px;
-  font-weight: 700;
-  padding: 6px 10px;
+  background: linear-gradient(90deg, #dc2626 0%, #b91c1c 100%);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 9px 10px;
   border-radius: 8px;
   text-align: center;
-  animation: offerPulse 1.8s ease-in-out infinite;
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.4);
+  animation: offerGlow 1.8s ease-in-out infinite;
 }
 
-@keyframes offerPulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.02); }
+@keyframes offerGlow {
+  0%, 100% { box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35); }
+  50% { box-shadow: 0 4px 24px rgba(220, 38, 38, 0.8); }
+}
+
+/* Filtro "Solo ofertas" */
+.filter-tag.offer-tag {
+  border-color: #fecaca;
+  color: var(--red);
+  font-weight: 700;
+}
+
+.filter-tag.offer-tag:hover,
+.filter-tag.offer-tag.active {
+  background: var(--red);
+  color: #fff;
+  border-color: var(--red);
 }
 
 .price-wrap {

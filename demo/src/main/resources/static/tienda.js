@@ -99,6 +99,7 @@ function renderFilterTags() {
   const container = document.getElementById("filterTags");
   container.innerHTML = `
     <button class="filter-tag${state.selectedCategory === "all" ? " active" : ""}" data-category="all">Todos</button>
+    <button class="filter-tag offer-tag${state.selectedCategory === "offers" ? " active" : ""}" data-category="offers">🔥 Ofertas</button>
     ${categories.map(cat => `
       <button class="filter-tag${state.selectedCategory === cat ? " active" : ""}" data-category="${cat}">${cat}</button>
     `).join("")}
@@ -120,7 +121,10 @@ function renderProductos() {
       .join(" ")
       .toLowerCase()
       .includes(query);
-    const matchesCategory = state.selectedCategory === "all" || producto.categoria === state.selectedCategory;
+    const matchesCategory = state.selectedCategory === "all"
+      || (state.selectedCategory === "offers"
+        ? producto.enPromocion === true
+        : producto.categoria === state.selectedCategory);
     return matchesSearch && matchesCategory;
   });
 
@@ -129,7 +133,7 @@ function renderProductos() {
     const stockBajo = producto.stock <= 5;
     return `
     <article class="product-card" data-id="${producto.idProducto}">
-      ${producto.enPromocion ? `<span class="offer-badge">OFERTA -${Number(producto.descuento)}%</span>` : ''}
+      ${producto.enPromocion ? `<span class="offer-ribbon">-${Number(producto.descuento)}%</span>` : ''}
       <img src="${producto.imagen || fallbackImage()}" alt="${producto.nombre}">
       <div class="product-body">
         <div class="meta-row">
@@ -138,7 +142,7 @@ function renderProductos() {
         </div>
         <h3>${producto.nombre}</h3>
         <p>${producto.descripcion || "Producto disponible para compra online."}</p>
-        ${producto.enPromocion && producto.mensajeOferta ? `<p class="offer-msg">${producto.mensajeOferta}</p>` : ''}
+        ${producto.enPromocion && producto.mensajeOferta ? `<p class="offer-banner">🔥 ${producto.mensajeOferta}</p>` : ''}
         <div class="product-footer">
           <div class="price-wrap">
             ${producto.enPromocion ? `<span class="price-old">${currency.format(producto.precioOriginal || 0)}</span>` : ''}
