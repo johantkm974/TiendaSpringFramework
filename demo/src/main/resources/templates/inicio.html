@@ -45,15 +45,29 @@
   <section class="hero">
     <div class="banner-carousel">
       <div class="banner-track" id="bannerTrack">
-        <div class="banner-slide" style="background-image: url('https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=1400&q=80')">
-          <div class="banner-overlay">
-            <div class="banner-content">
-              <span class="eyebrow">Cargando...</span>
-              <h1>Bienvenido</h1>
-              <p>Preparando contenido...</p>
+        <th:block th:if="${slides.isEmpty()}">
+          <div class="banner-slide" style="background-image: url('https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=1400&q=80')">
+            <div class="banner-overlay">
+              <div class="banner-content">
+                <span class="eyebrow">Cargando...</span>
+                <h1>Bienvenido</h1>
+                <p>Preparando contenido...</p>
+              </div>
             </div>
           </div>
-        </div>
+        </th:block>
+        <th:block th:each="s : ${slides}">
+          <div class="banner-slide" th:style="${s['style']}">
+            <div class="banner-overlay">
+              <div class="banner-content">
+                <span class="eyebrow" th:text="${s['titulo']}">Cargando...</span>
+                <h1 th:text="${s['subtitulo']}">Bienvenido</h1>
+                <p th:text="${s['descripcion']}">Preparando contenido...</p>
+                <a th:if="${s['enlace']}" th:href="${s['enlace']}" class="primary-btn" href="#">Ver mas</a>
+              </div>
+            </div>
+          </div>
+        </th:block>
       </div>
       <button class="banner-btn prev" onclick="prevBanner()" aria-label="Anterior">&#10094;</button>
       <button class="banner-btn next" onclick="nextBanner()" aria-label="Siguiente">&#10095;</button>
@@ -102,8 +116,8 @@
   <section class="section" style="background: linear-gradient(135deg, #e9f1ff 0%, #f0fdf4 100%); max-width: 100%; padding: 60px 5vw;">
     <div style="max-width: 1200px; margin: 0 auto;">
       <div class="section-header">
-        <h2 id="razonesTitle">¿Por qué elegirnos?</h2>
-        <p id="razonesSubtitle">Somos tu mejor opción en componentes electrónicos</p>
+        <h2 id="razonesTitle" th:text="${c['seccion_razones_titulo']}">¿Por qué elegirnos?</h2>
+        <p id="razonesSubtitle" th:text="${c['seccion_razones_subtitulo']}">Somos tu mejor opción en componentes electrónicos</p>
       </div>
       <div class="values-grid">
         <div class="value-item">
@@ -152,7 +166,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="brand-icon">SV</div>
-        <p id="footerMarcaTexto">Tu tienda de confianza para componentes electrónicos. Ofrecemos los mejores productos con garantía y soporte.</p>
+        <p id="footerMarcaTexto" th:text="${pie['marca_texto']}">Tu tienda de confianza para componentes electrónicos. Ofrecemos los mejores productos con garantía y soporte.</p>
         <a href="libro-reclamaciones.html" title="Libro de Reclamaciones - INDECOPI" style="display: inline-block; margin-top: 14px;">
           <img src="aviso-libro-reclamaciones.png" alt="Libro de reclamaciones - Aviso oficial INDECOPI" style="width: 170px; max-width: 100%; border-radius: 8px; display: block;">
         </a>
@@ -178,9 +192,9 @@
       <div class="footer-col">
         <h4>Contacto</h4>
         <ul>
-          <li><a id="footerTelefono" href="tel:+51999888777">+51 999 888 777</a></li>
-          <li><a id="footerCorreo" href="mailto:ventas@svelectronicos.com">ventas@svelectronicos.com</a></li>
-          <li><a id="footerDireccion" href="#">Lima, Perú</a></li>
+          <li><a id="footerTelefono" th:href="'tel:' + ${pie['telefono']}" href="tel:+51999888777" th:text="${pie['telefono']}">+51 999 888 777</a></li>
+          <li><a id="footerCorreo" th:href="'mailto:' + ${pie['correo']}" href="mailto:ventas@svelectronicos.com" th:text="${pie['correo']}">ventas@svelectronicos.com</a></li>
+          <li><a id="footerDireccion" href="#" th:text="${pie['direccion']}">Lima, Perú</a></li>
         </ul>
       </div>
     </div>

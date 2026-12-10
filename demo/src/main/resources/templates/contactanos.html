@@ -41,10 +41,10 @@
     </div>
   </header>
 
-  <section id="pageHero" class="section" style="max-width: 100%; min-height: 380px; display: flex; align-items: center; background: linear-gradient(rgba(8,16,13,0.62), rgba(8,16,13,0.62)), url('banner-nosotros-contacto.jpg') center/cover no-repeat; background-size: cover; background-position: center; background-repeat: no-repeat; padding: 80px 5vw; text-align: center; color: #fff;">
+  <section id="pageHero" class="section" th:style="${heroStyle}" style="max-width: 100%; min-height: 380px; display: flex; align-items: center; background: linear-gradient(rgba(8,16,13,0.62), rgba(8,16,13,0.62)), url('banner-nosotros-contacto.jpg') center/cover no-repeat; background-size: cover; background-position: center; background-repeat: no-repeat; padding: 80px 5vw; text-align: center; color: #fff;">
     <div style="max-width: 800px; margin: 0 auto;">
-      <h1 id="pageTitle" style="font-size: clamp(32px, 5vw, 52px); margin-bottom: 16px;">Contáctanos</h1>
-      <p id="pageSubtitle" style="color: rgba(255,255,255,0.8); font-size: 18px; line-height: 1.7;">
+      <h1 id="pageTitle" th:text="${c['titulo']}" style="font-size: clamp(32px, 5vw, 52px); margin-bottom: 16px;">Contáctanos</h1>
+      <p id="pageSubtitle" th:text="${c['subtitulo']}" style="color: rgba(255,255,255,0.8); font-size: 18px; line-height: 1.7;">
         ¿Tienes alguna pregunta o necesitas asesoría? Estamos aquí para ayudarte. 
         Escríbenos o llámanos y te responderemos lo antes posible.
       </p>
@@ -58,7 +58,7 @@
           <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></div>
           <div>
             <h4>Teléfono</h4>
-            <p id="contactTelefono">+51 999 888 777</p>
+            <p id="contactTelefono" th:text="${c['telefono']}">+51 999 888 777</p>
             <p style="color: var(--muted); font-size: 13px;">Lun - Vie: 9:00 AM - 6:00 PM</p>
           </div>
         </div>
@@ -66,7 +66,7 @@
           <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2" ry="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg></div>
           <div>
             <h4>Correo Electrónico</h4>
-            <p id="contactCorreo">ventas@svelectronicos.com</p>
+            <p id="contactCorreo" th:text="${c['correo']}">ventas@svelectronicos.com</p>
             <p style="color: var(--muted); font-size: 13px;">Respuesta en menos de 24 horas</p>
           </div>
         </div>
@@ -74,7 +74,7 @@
           <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg></div>
           <div>
             <h4>Ubicación</h4>
-            <p id="contactDireccion">Av. Tecnológica 1234, San Isidro</p>
+            <p id="contactDireccion" th:text="${c['direccion']}">Av. Tecnológica 1234, San Isidro</p>
             <p style="color: var(--muted); font-size: 13px;">Lima, Perú</p>
           </div>
         </div>
@@ -83,10 +83,10 @@
           <div>
             <h4>Redes Sociales</h4>
             <div id="contactSocialLinks" style="display:flex;gap:12px;margin-top:4px;flex-wrap:wrap;">
-              <a id="linkFacebook" href="#" target="_blank" style="color:var(--accent);text-decoration:none;">Facebook</a>
-              <a id="linkTiktok" href="#" target="_blank" style="color:var(--accent);text-decoration:none;">TikTok</a>
-              <a id="linkInstagram" href="#" target="_blank" style="color:var(--accent);text-decoration:none;">Instagram</a>
-              <a id="linkWhatsapp" href="#" target="_blank" style="color:#25d366;text-decoration:none;">WhatsApp</a>
+              <a id="linkFacebook" th:href="${c['facebook']}" href="#" target="_blank" style="color:var(--accent);text-decoration:none;">Facebook</a>
+              <a id="linkTiktok" th:href="${c['tiktok']}" href="#" target="_blank" style="color:var(--accent);text-decoration:none;">TikTok</a>
+              <a id="linkInstagram" th:href="${c['instagram']}" href="#" target="_blank" style="color:var(--accent);text-decoration:none;">Instagram</a>
+              <a id="linkWhatsapp" th:href="${whatsappUrl}" href="#" target="_blank" style="color:#25d366;text-decoration:none;">WhatsApp</a>
             </div>
             <p style="color: var(--muted); font-size: 13px;">Síguenos para ofertas y novedades</p>
           </div>
@@ -142,7 +142,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="brand-icon">SV</div>
-        <p id="footerMarcaTexto">Tu tienda de confianza para componentes electrónicos. Ofrecemos los mejores productos con garantía y soporte.</p>
+        <p id="footerMarcaTexto" th:text="${pie['marca_texto']}">Tu tienda de confianza para componentes electrónicos. Ofrecemos los mejores productos con garantía y soporte.</p>
         <a href="libro-reclamaciones.html" title="Libro de Reclamaciones - INDECOPI" style="display: inline-block; margin-top: 14px;">
           <img src="aviso-libro-reclamaciones.png" alt="Libro de reclamaciones - Aviso oficial INDECOPI" style="width: 170px; max-width: 100%; border-radius: 8px; display: block;">
         </a>
@@ -168,9 +168,9 @@
       <div class="footer-col">
         <h4>Contacto</h4>
         <ul>
-          <li><a id="footerTelefono" href="tel:+51999888777">+51 999 888 777</a></li>
-          <li><a id="footerCorreo" href="mailto:ventas@svelectronicos.com">ventas@svelectronicos.com</a></li>
-          <li><a id="footerDireccion" href="#">Lima, Perú</a></li>
+          <li><a id="footerTelefono" th:href="'tel:' + ${pie['telefono']}" href="tel:+51999888777" th:text="${pie['telefono']}">+51 999 888 777</a></li>
+          <li><a id="footerCorreo" th:href="'mailto:' + ${pie['correo']}" href="mailto:ventas@svelectronicos.com" th:text="${pie['correo']}">ventas@svelectronicos.com</a></li>
+          <li><a id="footerDireccion" href="#" th:text="${pie['direccion']}">Lima, Perú</a></li>
         </ul>
       </div>
     </div>
