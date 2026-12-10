@@ -72,6 +72,17 @@ document.getElementById("bannerImageFile").addEventListener("change", function()
   }
 });
 document.getElementById("contenidoForm").addEventListener("submit", saveContenido);
+document.getElementById("contenidoImageFile").addEventListener("change", function() {
+  const preview = document.getElementById("contenidoImagePreview");
+  if (!preview) return;
+  if (this.files && this.files[0]) {
+    const reader = new FileReader();
+    reader.onload = (e) => { preview.innerHTML = `<img src="${e.target.result}" style="max-height:80px;border-radius:6px">`; };
+    reader.readAsDataURL(this.files[0]);
+  } else {
+    preview.innerHTML = "";
+  }
+});
 document.getElementById("cancelContenidoEditBtn").addEventListener("click", cancelContenidoEdit);
 document.getElementById("contenidoVistaFilter").addEventListener("change", renderContenido);
 document.getElementById("promoForm").addEventListener("submit", savePromo);
@@ -937,11 +948,39 @@ async function saveContenido(event) {
   event.preventDefault();
   const form = new FormData(event.currentTarget);
   const idContenido = form.get("idContenido");
+
+  let valorTexto = form.get("valorTexto");
+  let imagenUrl = form.get("imagenUrl");
+  const fileInput = document.getElementById("contenidoImageFile");
+  if (fileInput && fileInput.files.length > 0) {
+    try {
+      const uploadForm = new FormData();
+      uploadForm.append("file", fileInput.files[0]);
+      const uploadHeaders = {};
+      if (authToken) uploadHeaders.Authorization = `Bearer ${authToken}`;
+      const response = await fetch("/api/admin/upload", {
+        method: "POST",
+        headers: uploadHeaders,
+        body: uploadForm
+      });
+      if (!response.ok) throw new Error("Error al subir imagen");
+      const data = await response.json();
+      if (!data.url) throw new Error("El servidor no devolvio la URL");
+      imagenUrl = data.url;
+      valorTexto = data.url;
+      toast("Imagen subida a Cloudinary");
+    } catch (error) {
+      toast("Error al subir la imagen");
+      console.error(error);
+      return;
+    }
+  }
+
   const contenido = {
     vista: form.get("vista"),
     clave: form.get("clave"),
-    valorTexto: form.get("valorTexto"),
-    imagenUrl: form.get("imagenUrl"),
+    valorTexto: valorTexto,
+    imagenUrl: imagenUrl,
     activo: form.get("activo")
   };
   
