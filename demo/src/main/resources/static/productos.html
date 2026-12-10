@@ -160,6 +160,8 @@
     const categoryParam = urlParams.get('category');
     if (categoryParam) {
       selectedCategory = decodeURIComponent(categoryParam);
+    } else if (urlParams.get('ofertas') === '1') {
+      selectedCategory = 'offers';
     }
     
     const currency = new Intl.NumberFormat('es-PE', {

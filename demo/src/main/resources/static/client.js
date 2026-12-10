@@ -160,21 +160,13 @@ async function loadProducts() {
   }
 }
 
-function renderProducts(products) {
-  const grid = document.getElementById('productGrid');
-  if (!grid) return;
-  
-  if (!products.length) {
-    grid.innerHTML = '<div class="empty-panel">No hay productos disponibles</div>';
-    return;
-  }
-  
-  const currency = new Intl.NumberFormat('es-PE', {
-    style: 'currency',
-    currency: 'PEN'
-  });
-  
-  grid.innerHTML = products.map(product => `
+const currency = new Intl.NumberFormat('es-PE', {
+  style: 'currency',
+  currency: 'PEN'
+});
+
+function productCardHTML(product) {
+  return `
     <article class="product-card">
       ${product.enPromocion ? `<span class="offer-ribbon">-${Number(product.descuento)}%</span>` : ''}
       <img src="${product.imagen || fallbackImage()}" alt="${product.nombre}">
@@ -195,7 +187,40 @@ function renderProducts(products) {
         </div>
       </div>
     </article>
-  `).join('');
+  `;
+}
+
+function renderProducts(products) {
+  const grid = document.getElementById('productGrid');
+  if (!grid) return;
+  
+  if (!products.length) {
+    grid.innerHTML = '<div class="empty-panel">No hay productos disponibles</div>';
+    return;
+  }
+  
+  grid.innerHTML = products.map(productCardHTML).join('');
+}
+
+/* Ofertas del día (sección propia arriba de destacados) */
+async function loadOffers() {
+  const section = document.getElementById('offersSection');
+  const grid = document.getElementById('offersGrid');
+  if (!section || !grid) return;
+
+  try {
+    const response = await fetch('/api/tienda/productos');
+    if (!response.ok) throw new Error(`Error ${response.status}`);
+    const products = await response.json();
+
+    const ofertas = products.filter(product => product.enPromocion).slice(0, 4);
+    if (!ofertas.length) return; // sin ofertas: la seccion queda oculta
+
+    grid.innerHTML = ofertas.map(productCardHTML).join('');
+    section.style.display = '';
+  } catch (error) {
+    console.error('Error cargando ofertas:', error);
+  }
 }
 
 function fallbackImage() {
@@ -253,5 +278,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initBanner();
   loadCategories();
   loadProducts();
+  loadOffers();
   initContactForm();
 });
