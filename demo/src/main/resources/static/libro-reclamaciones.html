@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SV Electrónicos - Libro de Reclamaciones</title>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="whatsapp-float.css">
+  <link rel="stylesheet" href="client.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="inicio.html">SV</a>
+    <nav class="nav-links">
+      <a class="nav-link" href="inicio.html">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        INICIO
+      </a>
+      <a class="nav-link" href="productos.html">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+        PRODUCTOS
+      </a>
+      <a class="nav-link" href="nosotros.html">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        NOSOTROS
+      </a>
+      <a class="nav-link" href="contactanos.html">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+        CONTACTO
+      </a>
+    </nav>
+    <div class="header-actions">
+      <a class="action-link" href="tienda.html">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="m1 1 4 2 3 9h13l3-11H6"></path></svg>
+        Tienda
+      </a>
+      <a class="action-link" href="index.html">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+        Panel
+      </a>
+    </div>
+  </header>
+
+  <section class="section" style="max-width: 100%; background: linear-gradient(135deg, #13201d 0%, #1a3a2f 100%); padding: 64px 5vw; text-align: center; color: #fff;">
+    <div style="max-width: 800px; margin: 0 auto;">
+      <h1 style="font-size: clamp(28px, 4vw, 44px); margin-bottom: 16px;">Libro de Reclamaciones</h1>
+      <p style="color: rgba(255,255,255,0.8); font-size: 17px; line-height: 1.7;">
+        Conforme a la Ley N° 29571 — Código de Protección y Defensa del Consumidor,
+        ponemos a tu disposición nuestro Libro de Reclamaciones virtual.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div style="max-width: 900px; margin: 0 auto; display: grid; gap: 24px;">
+
+      <div style="border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 24px;">
+        <h3 style="margin-bottom: 12px;">Datos del proveedor</h3>
+        <ul style="list-style: none; display: grid; gap: 8px; color: var(--muted); font-size: 15px;">
+          <li><strong style="color: var(--dark);">Razón social:</strong> SV Electrónicos S.A.C.</li>
+          <li><strong style="color: var(--dark);">RUC:</strong> 20512345678</li>
+          <li><strong style="color: var(--dark);">Domicilio:</strong> Av. Tecnológica 1234, San Isidro, Lima</li>
+          <li><strong style="color: var(--dark);">Teléfono:</strong> +51 999 888 777</li>
+          <li><strong style="color: var(--dark);">Correo:</strong> ventas@svelectronicos.com</li>
+        </ul>
+      </div>
+
+      <div style="border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 24px;">
+        <h3 style="margin-bottom: 8px;">Datos del consumidor</h3>
+        <p style="color: var(--muted); font-size: 14px; margin-bottom: 16px;">Completa los datos para registrar tu reclamo o queja.</p>
+        <form id="reclamoForm" style="display: grid; gap: 14px;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+            <label>Nombre y apellido
+              <input name="nombre" type="text" required placeholder="Juan Pérez">
+            </label>
+            <label>DNI / CE
+              <input name="dni" type="text" required placeholder="12345678">
+            </label>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+            <label>Dirección
+              <input name="direccion" type="text" placeholder="Av. Los Olivos 123">
+            </label>
+            <label>Correo electrónico
+              <input name="correo" type="email" required placeholder="juan@ejemplo.com">
+            </label>
+          </div>
+          <label>Teléfono
+            <input name="telefono" type="tel" placeholder="+51 999 999 999">
+          </label>
+          <label>Bien contratado
+            <input name="bien" type="text" required placeholder="Ej: Tarjeta gráfica RTX 5070 Ti">
+          </label>
+          <label>Monto reclamado (S/)
+            <input name="monto" type="number" min="0" step="0.01" placeholder="0.00">
+          </label>
+          <label>Tipo de reclamo
+            <select name="tipo" required>
+              <option value="">Selecciona una opción</option>
+              <option value="reclamo">Reclamo — problema con el producto o servicio</option>
+              <option value="queja">Queja — inconformidad con la atención</option>
+            </select>
+          </label>
+          <label>Detalle del reclamo / queja
+            <textarea name="detalle" rows="5" required placeholder="Describe detalladamente tu reclamo..."></textarea>
+          </label>
+          <label>Pedido al proveedor
+            <select name="pedido" required>
+              <option value="">Selecciona una opción</option>
+              <option value="reparacion">Reparación del bien</option>
+              <option value="reembolso">Reembolso</option>
+              <option value="cambio">Cambio del bien</option>
+              <option value="otro">Otro</option>
+            </select>
+          </label>
+          <button class="primary-btn" type="submit" style="width: 100%;">Registrar reclamo</button>
+        </form>
+      </div>
+
+      <div style="border: 1px dashed var(--line); border-radius: 12px; padding: 20px; color: var(--muted); font-size: 14px; line-height: 1.7;">
+        <strong style="color: var(--dark);">Plazo de respuesta:</strong> el proveedor dispone de un máximo de
+        <strong style="color: var(--dark);">15 días hábiles</strong> para responder tu reclamo. Queda a tu elección
+        acudir a la vía administrativa o judicial si no estás conforme con la respuesta.
+        Este Libro de Reclamaciones es gratuito y no impide recurrir a otras vías de solución de controversias.
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand-icon">SV</div>
+        <p id="footerMarcaTexto">Tu tienda de confianza para componentes electrónicos. Ofrecemos los mejores productos con garantía y soporte.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="inicio.html">Inicio</a></li>
+          <li><a href="productos.html">Productos</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="contactanos.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Servicio</h4>
+        <ul>
+          <li><a href="tienda.html">Tienda Online</a></li>
+          <li><a href="#">Mis pedidos</a></li>
+          <li><a href="#">Garantías</a></li>
+          <li><a href="#">Devoluciones</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a id="footerTelefono" href="tel:+51999888777">+51 999 888 777</a></li>
+          <li><a id="footerCorreo" href="mailto:ventas@svelectronicos.com">ventas@svelectronicos.com</a></li>
+          <li><a id="footerDireccion" href="#">Lima, Perú</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 SV Electrónicos. Todos los derechos reservados. <a href="libro-reclamaciones.html" style="color: var(--yellow); text-decoration: none; font-weight: 600;">Libro de Reclamaciones</a></p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script>
+    document.getElementById('reclamoForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var btn = this.querySelector('button[type="submit"]');
+      var originalText = btn.textContent;
+      btn.textContent = 'Registrando...';
+      btn.disabled = true;
+      setTimeout(function() {
+        toast('Reclamo registrado correctamente. Te responderemos en un máximo de 15 días hábiles.');
+        document.getElementById('reclamoForm').reset();
+        btn.textContent = originalText;
+        btn.disabled = false;
+      }, 1500);
+    });
+
+    function toast(message) {
+      var toastElement = document.getElementById('toast');
+      toastElement.textContent = message;
+      toastElement.classList.add('show');
+      window.clearTimeout(toastElement.timer);
+      toastElement.timer = window.setTimeout(function() { toastElement.classList.remove('show'); }, 3000);
+    }
+  </script>
+  <script src="whatsapp-float.js"></script>
+  <script src="footer.js?v=2"></script>
+</body>
+</html>
