@@ -342,10 +342,14 @@
           <option value="">Todas las paginas</option>
           <option value="home">Inicio (inicio.html)</option>
           <option value="tienda">Tienda (tienda.html)</option>
+          <option value="nosotros">Nosotros (nosotros.html)</option>
+          <option value="contactanos">Contacto (contactanos.html)</option>
         </select>
       </div>
 
       <div class="banner-hint" id="bannerHint">Cada banner se muestra en la portada de su pagina: <strong>Inicio</strong> (inicio.html) o <strong>Tienda</strong> (tienda.html).</div>
+
+      <div class="banner-portadas hidden" id="bannerPortadas"></div>
 
       <div class="work-grid">
         <form class="form-panel" id="bannerForm">
@@ -422,6 +426,7 @@
             <option value="contactanos">Contacto</option>
             <option value="footer">Footer</option>
           </select>
+          <button class="ghost-btn" id="nuevoContenidoBtn" type="button" title="Abrir el formulario para agregar un texto nuevo">+ Nuevo contenido</button>
           <button class="ghost-btn" id="irBannersBtn" type="button" title="Ir a la seccion Banners (donde se edita el carrusel)">Banners &rarr;</button>
         </div>
       </div>
@@ -443,9 +448,10 @@
         <div class="mapa-plano" id="mapaZonas"></div>
       </div>
 
-      <div class="work-grid">
-        <form class="form-panel" id="contenidoForm">
+      <div class="work-grid" id="contenidoGrid">
+        <form class="form-panel hidden" id="contenidoForm">
           <h3 id="contenidoFormTitle">Nuevo contenido</h3>
+          <div class="edit-meta hidden" id="contenidoEditMeta"></div>
           <input type="hidden" name="idContenido">
           <label>Vista
             <select name="vista" required>

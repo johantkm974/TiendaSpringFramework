@@ -221,6 +221,15 @@ document.getElementById("irBannersBtn").addEventListener("click", () => {
   toast("Seccion Banners: ahi se edita el carrusel de cada pagina");
 });
 document.getElementById("contenidoForm").addEventListener("submit", saveContenido);
+document.getElementById("nuevoContenidoBtn").addEventListener("click", () => {
+  resetContenidoForm();
+  const form = document.getElementById("contenidoForm");
+  form.classList.remove("hidden");
+  syncContenidoGrid();
+  form.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (form.clave) form.clave.focus();
+});
+syncContenidoGrid();
 document.getElementById("contenidoImageFile").addEventListener("change", function() {
   const preview = document.getElementById("contenidoImagePreview");
   if (!preview) return;
@@ -988,20 +997,86 @@ function renderBannerHint(filtro) {
     hint.innerHTML = "<strong>Este banner aparece en la portada de Inicio</strong> (inicio.html): es lo primero que ve el cliente al entrar al sitio.";
   } else if (filtro === "tienda") {
     hint.innerHTML = "<strong>Este banner aparece en la portada de Tienda</strong> (tienda.html): el hero con imagen, titulo y boton.";
+  } else if (filtro === "nosotros" || filtro === "contactanos") {
+    hint.innerHTML = `<strong>${nombrePagina(filtro)} no usa carrusel</strong>: su portada es una imagen fija. Se edita aqui abajo, en la tarjeta «Portada fija».`;
   } else {
-    hint.innerHTML = "Cada banner se muestra en la portada de su pagina: <strong>Inicio</strong> (inicio.html) o <strong>Tienda</strong> (tienda.html). Usa el filtro de la derecha para verlos por separado.";
+    hint.innerHTML = "Inicio y Tienda usan <strong>carrusel</strong> (tabla de abajo). Nosotros y Contacto usan una <strong>portada fija</strong> (tarjeta de abajo).";
   }
+}
+
+/* Portadas fijas de Nosotros y Contacto: su imagen vive en Contenido */
+const PORTADAS_FIJAS = [
+  { vista: "nosotros", archivo: "nosotros.html" },
+  { vista: "contactanos", archivo: "contactanos.html" }
+];
+
+function renderBannerPortadas(filtro) {
+  const caja = document.getElementById("bannerPortadas");
+  if (!caja) return;
+  const vistas = PORTADAS_FIJAS.filter((p) => !filtro || filtro === p.vista);
+  const tarjetas = [];
+
+  vistas.forEach((p) => {
+    const items = state.contenido.filter((c) => c.vista === p.vista);
+    const img = items.find((c) => c.clave === "imagen_fondo");
+    const tit = items.find((c) => c.clave === "titulo");
+    if (!img && !tit) return;
+    const url = (img && (img.valorTexto || img.imagenUrl)) || "";
+    const titulo = (tit && (tit.valorTexto || "")) || "Sin titulo";
+    tarjetas.push(`
+      <article class="portada-card">
+        <span class="portada-media" style="${url ? `background-image:url('${url}')` : "background-color:#1a1a2e"}">
+          <span class="mapa-banner-tag">PORTADA FIJA</span>
+        </span>
+        <span class="portada-txt">
+          <strong>${nombrePagina(p.vista)}</strong>
+          <small>${titulo} · ${p.archivo}</small>
+        </span>
+        <button class="mini-btn" type="button" data-portada="${p.vista}">Editar portada</button>
+      </article>`);
+  });
+
+  if (!tarjetas.length) {
+    caja.classList.add("hidden");
+    caja.innerHTML = "";
+    return;
+  }
+  caja.classList.remove("hidden");
+  caja.innerHTML = `<div class="portadas-titulo">Portadas fijas (sin carrusel) · su imagen y textos estan en Contenido</div>` + tarjetas.join("");
+}
+
+function editarPortada(vista) {
+  const items = state.contenido.filter((c) => c.vista === vista);
+  const objetivo = items.find((c) => c.clave === "imagen_fondo") || items.find((c) => c.clave === "titulo");
+  if (!objetivo) {
+    toast(nombrePagina(vista) + " aun no tiene portada registrada en Contenido");
+    return;
+  }
+  editContenido(objetivo.idContenido);
+  moverFormContenidoA(document.getElementById("banners"));
+  toast(`Portada de ${nombrePagina(vista)}: se esta editando «${etiquetaClave(objetivo.clave)}»`);
+}
+
+const bannerPortadasEl = document.getElementById("bannerPortadas");
+if (bannerPortadasEl) {
+  bannerPortadasEl.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-portada]");
+    if (btn) editarPortada(btn.dataset.portada);
+  });
 }
 
 function renderBanners() {
   const filtroEl = document.getElementById("bannerVistaFilter");
   const filtro = filtroEl ? filtroEl.value : "";
   renderBannerHint(filtro);
+  renderBannerPortadas(filtro);
   const lista = filtro ? state.banners.filter((banner) => (banner.pagina || "home") === filtro) : state.banners;
 
   if (!lista.length) {
     document.getElementById("bannerRows").innerHTML = emptyRow(
-      filtro ? "No hay banners de " + nombrePagina(filtro) : "No hay banners registrados"
+      filtro === "nosotros" || filtro === "contactanos"
+        ? nombrePagina(filtro) + " no usa carrusel: usa la portada fija de arriba"
+        : (filtro ? "No hay banners de " + nombrePagina(filtro) : "No hay banners registrados")
     );
     return;
   }
@@ -1193,7 +1268,7 @@ function renderContenido() {
   };
 
   document.getElementById("contenidoRows").innerHTML = contenido.map((item) => `
-    <tr>
+    <tr class="${state.editingContenidoId === item.idContenido ? "fila-editando" : ""}">
       <td>#${item.idContenido}</td>
       <td>${nombresVistas[item.vista] || item.vista}</td>
       <td><strong>${etiquetaClave(item.clave)}</strong><br><small style="color:#94a3b8;">${item.clave}</small></td>
@@ -1330,6 +1405,48 @@ function resaltarZona(vista, clave) {
   }
 }
 
+/* El formulario de Contenido vive en la seccion Contenido, pero mientras
+   se edita se "flota" (position: fixed) y puede viajar a la seccion
+   Banners para editar las portadas fijas de Nosotros/Contacto. */
+const contenidoFormHome = { parent: null, next: null };
+
+function guardarCasaFormContenido() {
+  const form = document.getElementById("contenidoForm");
+  if (form && !contenidoFormHome.parent) {
+    contenidoFormHome.parent = form.parentElement;
+    contenidoFormHome.next = form.nextElementSibling;
+  }
+}
+
+function devolverFormContenido() {
+  const form = document.getElementById("contenidoForm");
+  if (!contenidoFormHome.parent || !form) return;
+  if (form.parentElement === contenidoFormHome.parent) return;
+  const ref = contenidoFormHome.next;
+  if (ref && ref.parentElement === contenidoFormHome.parent) {
+    contenidoFormHome.parent.insertBefore(form, ref);
+  } else {
+    contenidoFormHome.parent.appendChild(form);
+  }
+}
+
+function moverFormContenidoA(destino) {
+  guardarCasaFormContenido();
+  const form = document.getElementById("contenidoForm");
+  if (form && destino && form.parentElement !== destino) {
+    destino.appendChild(form);
+  }
+}
+
+/* La tabla ocupa todo el ancho cuando el formulario esta oculto o flotando */
+function syncContenidoGrid() {
+  const form = document.getElementById("contenidoForm");
+  const grid = document.getElementById("contenidoGrid");
+  if (!form || !grid) return;
+  const visible = !form.classList.contains("hidden") && !form.classList.contains("flotante");
+  grid.classList.toggle("solo-tabla", !visible);
+}
+
 function editContenido(id) {
   const contenido = state.contenido.find((item) => item.idContenido === id);
   if (!contenido) {
@@ -1338,6 +1455,9 @@ function editContenido(id) {
   }
 
   const form = document.getElementById("contenidoForm");
+  devolverFormContenido();
+  form.classList.remove("hidden");
+  form.classList.add("flotante");
   form.idContenido.value = contenido.idContenido;
   form.vista.value = contenido.vista || "";
   form.clave.value = contenido.clave || "";
@@ -1345,12 +1465,23 @@ function editContenido(id) {
   form.imagenUrl.value = contenido.imagenUrl || "";
   form.activo.value = contenido.activo || "SI";
 
+  const meta = document.getElementById("contenidoEditMeta");
+  if (meta) {
+    meta.classList.remove("hidden");
+    meta.innerHTML = `
+      <span><b>Campo:</b> ${etiquetaClave(contenido.clave)}</span>
+      <span><b>Pagina:</b> ${nombrePagina(contenido.vista)}</span>
+      <span><b>ID:</b> #${contenido.idContenido}</span>
+      <span><b>Clave:</b> ${contenido.clave}</span>`;
+  }
+
   state.editingContenidoId = contenido.idContenido;
   resaltarZona(contenido.vista, contenido.clave);
-  document.getElementById("contenidoFormTitle").textContent = `Editando #${contenido.idContenido}`;
-  document.getElementById("contenidoSubmitBtn").textContent = "Actualizar contenido";
+  document.getElementById("contenidoFormTitle").textContent = `Editando: ${etiquetaClave(contenido.clave)}`;
+  document.getElementById("contenidoSubmitBtn").textContent = "Guardar cambios";
   document.getElementById("cancelContenidoEditBtn").classList.remove("hidden");
-  document.getElementById("contenidoForm").scrollIntoView({ behavior: "smooth", block: "start" });
+  syncContenidoGrid();
+  renderContenido();
 }
 
 function cancelContenidoEdit() {
@@ -1362,9 +1493,18 @@ function resetContenidoForm() {
   const form = document.getElementById("contenidoForm");
   form.reset();
   form.idContenido.value = "";
+  form.classList.remove("flotante");
+  form.classList.add("hidden");
+  devolverFormContenido();
+  const meta = document.getElementById("contenidoEditMeta");
+  if (meta) {
+    meta.classList.add("hidden");
+    meta.innerHTML = "";
+  }
   document.getElementById("contenidoFormTitle").textContent = "Nuevo contenido";
   document.getElementById("contenidoSubmitBtn").textContent = "Guardar contenido";
   document.getElementById("cancelContenidoEditBtn").classList.add("hidden");
+  syncContenidoGrid();
 }
 
 async function saveContenido(event) {
@@ -1408,12 +1548,23 @@ async function saveContenido(event) {
   };
   
   if (idContenido) {
+    const existente = state.contenido.find((item) => String(item.idContenido) === String(idContenido));
+    const nombre = existente ? etiquetaClave(existente.clave) : "este contenido";
+    const pagina = existente ? nombrePagina(existente.vista) : "";
+    const seguro = window.confirm(`¿Guardar los cambios de «${nombre}»${pagina ? " (" + pagina + ")" : ""}?`);
+    if (!seguro) {
+      toast("Edicion cancelada: no se guardo nada");
+      return;
+    }
     await saveAndRefresh(`/api/admin/contenido/${idContenido}`, "PUT", contenido, "Contenido actualizado");
     cancelContenidoEdit();
     return;
   }
   await saveAndRefresh("/api/admin/contenido", "POST", contenido, "Contenido guardado");
   resetContenidoForm();
+  const formNuevo = document.getElementById("contenidoForm");
+  formNuevo.classList.remove("hidden");
+  syncContenidoGrid();
 }
 
 async function deleteContenido(id) {
