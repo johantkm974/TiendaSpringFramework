@@ -396,16 +396,34 @@
           <h2>Contenido</h2>
           <span>Textos y valores dinamicos por vista.</span>
         </div>
-        <select class="search" id="contenidoVistaFilter" style="width: auto;">
-          <option value="">Todas las vistas</option>
-          <option value="home">Home</option>
-          <option value="tienda">Tienda</option>
-          <option value="login">Login</option>
-          <option value="productos">Productos</option>
-          <option value="nosotros">Nosotros</option>
-          <option value="contactanos">Contacto</option>
-          <option value="footer">Footer</option>
-        </select>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <input class="search" id="contenidoSearch" placeholder="Buscar por contenido o valor..." style="max-width:260px;">
+          <select class="search" id="contenidoVistaFilter" style="width: auto;">
+            <option value="">Todas las vistas</option>
+            <option value="home">Home</option>
+            <option value="tienda">Tienda</option>
+            <option value="login">Login</option>
+            <option value="productos">Productos</option>
+            <option value="nosotros">Nosotros</option>
+            <option value="contactanos">Contacto</option>
+            <option value="footer">Footer</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom: 20px;">
+        <div class="mapa-header">
+          <div>
+            <strong style="font-size:15px;">Mapa de tu pagina</strong>
+            <div style="font-size:12px; color:#64748b;">Haz clic en un bloque para filtrar su contenido; al editar un texto, el bloque se ilumina.</div>
+          </div>
+          <div class="mapa-leyenda" style="margin-left:auto;">
+            <span><i style="background:#2563eb;"></i>Filtro aplicado</span>
+            <span><i style="background:#f59e0b;"></i>Campo en edicion</span>
+          </div>
+        </div>
+        <div class="mapa-chips" id="mapaChips"></div>
+        <div class="mapa-plano" id="mapaZonas"></div>
       </div>
 
       <div class="work-grid">
@@ -446,7 +464,7 @@
               <tr>
                 <th>ID</th>
                 <th>Vista</th>
-                <th>Clave</th>
+                <th>Contenido</th>
                 <th>Valor</th>
                 <th>Activo</th>
                 <th>Acciones</th>

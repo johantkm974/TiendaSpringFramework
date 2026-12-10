@@ -544,3 +544,128 @@ tr:hover td { background: #f9fafb; }
   .product-card-row { grid-template-columns: 1fr; }
   .product-card-row img { height: auto; aspect-ratio: 16/9; min-height: 0; }
 }
+
+/* ── MAPA INTERACTIVO DE CONTENIDO ── */
+.mapa-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.mapa-leyenda {
+  font-size: 12px;
+  color: #64748b;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.mapa-leyenda i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-right: 5px;
+  vertical-align: -1px;
+}
+.mapa-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.mapa-chip {
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.mapa-chip:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+}
+.mapa-chip.activo {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #fff;
+}
+.mapa-plano {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  padding: 14px;
+}
+.mapa-strip {
+  background: #e2e8f0;
+  color: #475569;
+  border-radius: 6px;
+  padding: 7px 12px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  text-align: center;
+}
+.mapa-bloque {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+  cursor: pointer;
+  transition: 0.15s;
+  text-align: left;
+}
+.mapa-bloque small {
+  display: block;
+  font-weight: 400;
+  color: #64748b;
+  font-size: 12px;
+  margin-top: 2px;
+}
+.mapa-bloque:hover {
+  border-color: #2563eb;
+  background: #eff6ff;
+  transform: translateY(-1px);
+}
+.mapa-bloque.hero {
+  min-height: 74px;
+  background: linear-gradient(135deg, #eff6ff, #dbeafe);
+}
+.mapa-bloque.activa {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #fff;
+}
+.mapa-bloque.activa small {
+  color: #dbeafe;
+}
+.mapa-bloque.resaltada {
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.35);
+}
+.mapa-cont {
+  background: #eef2ff;
+  color: #4338ca;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 9px;
+  flex-shrink: 0;
+}
+.mapa-bloque.activa .mapa-cont {
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+}

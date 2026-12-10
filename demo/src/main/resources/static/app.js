@@ -13,8 +13,87 @@ const state = {
   editingProductId: null,
   editingBannerId: null,
   editingContenidoId: null,
-  editingPromoId: null
+  editingPromoId: null,
+  filtroZona: null
 };
+
+/* Mapa interactivo: zonas por pagina con etiquetas en lenguaje humano */
+const MAPA_PAGINAS = [
+  { id: "home", nombre: "Inicio" },
+  { id: "nosotros", nombre: "Nosotros" },
+  { id: "contactanos", nombre: "Contacto" },
+  { id: "tienda", nombre: "Tienda" },
+  { id: "productos", nombre: "Productos" },
+  { id: "footer", nombre: "Pie de pagina" },
+  { id: "login", nombre: "Login" }
+];
+
+const MAPA_ZONAS = {
+  home: [
+    { id: "portada", nombre: "Portada principal", desc: "Titulo, subtitulo y boton del hero", claves: ["titulo_principal", "subtitulo_principal", "texto_boton_catalogo"] },
+    { id: "razones", nombre: "Razones / beneficios", desc: "Los puntos de confianza", claves: ["seccion_razones_titulo", "seccion_razones_subtitulo"] },
+    { id: "destacados", nombre: "Productos destacados", desc: "Titulo de la seccion de ofertas", claves: ["seccion_destacados_titulo", "seccion_destacados_subtitulo"] }
+  ],
+  nosotros: [
+    { id: "portada", nombre: "Portada principal", desc: "Titulo, subtitulo e imagen del banner", claves: ["titulo", "subtitulo", "imagen_fondo"] },
+    { id: "historia", nombre: "Nuestra historia", desc: "Titulo de la seccion", claves: ["seccion_historia_titulo"] },
+    { id: "mision", nombre: "Mision", desc: "Texto de la mision", claves: ["mision"] },
+    { id: "vision", nombre: "Vision", desc: "Texto de la vision", claves: ["vision"] },
+    { id: "valores", nombre: "Valores", desc: "Titulo y texto", claves: ["valores_titulo", "valores_texto"] }
+  ],
+  contactanos: [
+    { id: "portada", nombre: "Portada principal", desc: "Titulo, subtitulo e imagen del banner", claves: ["titulo", "subtitulo", "imagen_fondo"] },
+    { id: "datos", nombre: "Datos de contacto", desc: "Telefono, correo y direccion", claves: ["telefono", "correo", "direccion"] },
+    { id: "redes", nombre: "Redes sociales", desc: "Facebook, Instagram y TikTok", claves: ["facebook", "instagram", "tiktok"] },
+    { id: "whatsapp", nombre: "Boton de WhatsApp", desc: "Numero y mensaje", claves: ["whatsapp", "whatsapp_mensaje"] }
+  ],
+  tienda: [
+    { id: "portada", nombre: "Portada de tienda", desc: "Titulo, subtitulo, texto pequeño y boton", claves: ["titulo_principal", "subtitulo_principal", "eyebrow", "texto_boton"] }
+  ],
+  productos: [
+    { id: "portada", nombre: "Portada de productos", desc: "Titulo, subtitulo y boton de compra", claves: ["titulo", "subtitulo", "texto_boton_comprar"] }
+  ],
+  login: [
+    { id: "portada", nombre: "Titulo del login", desc: "Titulo, subtitulo y boton", claves: ["titulo", "subtitulo", "texto_boton"] }
+  ],
+  footer: [
+    { id: "pie", nombre: "Pie de pagina", desc: "Texto de marca, contacto y redes", claves: ["marca_texto", "correo", "telefono", "direccion", "facebook", "instagram", "tiktok"] }
+  ]
+};
+
+const ETIQUETAS_CLAVE = {
+  titulo: "Titulo",
+  subtitulo: "Subtitulo",
+  titulo_principal: "Titulo principal",
+  subtitulo_principal: "Subtitulo principal",
+  eyebrow: "Texto pequeno de arriba",
+  texto_boton: "Texto del boton",
+  texto_boton_catalogo: "Texto boton catalogo",
+  texto_boton_comprar: "Texto boton comprar",
+  imagen_fondo: "Imagen de fondo (banner)",
+  seccion_razones_titulo: "Titulo - Razones",
+  seccion_razones_subtitulo: "Subtitulo - Razones",
+  seccion_destacados_titulo: "Titulo - Destacados",
+  seccion_destacados_subtitulo: "Subtitulo - Destacados",
+  seccion_historia_titulo: "Titulo - Nuestra historia",
+  mision: "Mision",
+  vision: "Vision",
+  valores_titulo: "Titulo - Valores",
+  valores_texto: "Texto - Valores",
+  telefono: "Telefono",
+  correo: "Correo",
+  direccion: "Direccion",
+  facebook: "Facebook",
+  instagram: "Instagram",
+  tiktok: "TikTok",
+  whatsapp: "Numero de WhatsApp",
+  whatsapp_mensaje: "Mensaje de WhatsApp",
+  marca_texto: "Texto de la marca"
+};
+
+function etiquetaClave(clave) {
+  return ETIQUETAS_CLAVE[clave] || clave;
+}
 
 let authToken = localStorage.getItem("authToken");
 
@@ -84,7 +163,43 @@ document.getElementById("contenidoImageFile").addEventListener("change", functio
   }
 });
 document.getElementById("cancelContenidoEditBtn").addEventListener("click", cancelContenidoEdit);
-document.getElementById("contenidoVistaFilter").addEventListener("change", renderContenido);
+document.getElementById("contenidoVistaFilter").addEventListener("change", () => {
+  state.filtroZona = null;
+  renderContenido();
+  renderMapa();
+});
+document.getElementById("contenidoSearch").addEventListener("input", renderContenido);
+document.getElementById("mapaChips").addEventListener("click", (event) => {
+  const chip = event.target.closest(".mapa-chip");
+  if (!chip) return;
+  document.getElementById("contenidoVistaFilter").value = chip.dataset.vista;
+  state.filtroZona = null;
+  renderContenido();
+  renderMapa();
+});
+document.getElementById("mapaZonas").addEventListener("click", (event) => {
+  const bloque = event.target.closest(".mapa-bloque");
+  if (!bloque) return;
+  const vista = bloque.dataset.vista;
+  const zona = bloque.dataset.zona;
+  document.getElementById("contenidoVistaFilter").value = vista;
+  if (state.filtroZona && state.filtroZona.vista === vista && state.filtroZona.zona === zona) {
+    state.filtroZona = null;
+  } else {
+    state.filtroZona = { vista, zona };
+  }
+  renderContenido();
+  renderMapa();
+});
+const formContenidoSync = document.getElementById("contenidoForm");
+if (formContenidoSync && formContenidoSync.clave) {
+  formContenidoSync.clave.addEventListener("input", () => {
+    resaltarZona(formContenidoSync.vista.value, formContenidoSync.clave.value.trim());
+  });
+  formContenidoSync.vista.addEventListener("change", () => {
+    resaltarZona(formContenidoSync.vista.value, formContenidoSync.clave.value.trim());
+  });
+}
 document.getElementById("promoForm").addEventListener("submit", savePromo);
 document.getElementById("cancelPromoEditBtn").addEventListener("click", cancelPromoEdit);
 document.getElementById("promoTipo").addEventListener("change", renderPromoReferencias);
@@ -168,6 +283,7 @@ function render() {
   renderCategories();
   renderBanners();
   renderContenido();
+  renderMapa();
   renderPromociones();
 }
 
@@ -871,13 +987,36 @@ async function deleteBanner(id) {
 /* Contenido */
 function renderContenido() {
   const filtro = document.getElementById("contenidoVistaFilter").value;
+  const busqueda = (document.getElementById("contenidoSearch") ? document.getElementById("contenidoSearch").value : "").trim().toLowerCase();
   let contenido = state.contenido;
   if (filtro) {
     contenido = contenido.filter((item) => item.vista === filtro);
   }
 
+  if (state.filtroZona && (!filtro || filtro === state.filtroZona.vista)) {
+    const zonasVista = MAPA_ZONAS[state.filtroZona.vista] || [];
+    if (state.filtroZona.zona === "otros") {
+      const listas = zonasVista.flatMap((z) => z.claves);
+      contenido = contenido.filter((item) => item.vista === state.filtroZona.vista && !listas.includes(item.clave));
+    } else {
+      const def = zonasVista.find((z) => z.id === state.filtroZona.zona);
+      if (def) {
+        contenido = contenido.filter((item) => item.vista === state.filtroZona.vista && def.claves.includes(item.clave));
+      }
+    }
+  }
+
+  if (busqueda) {
+    contenido = contenido.filter((item) =>
+      (item.clave || "").toLowerCase().includes(busqueda) ||
+      etiquetaClave(item.clave).toLowerCase().includes(busqueda) ||
+      (item.valorTexto || "").toLowerCase().includes(busqueda)
+    );
+  }
+
   if (!contenido.length) {
-    document.getElementById("contenidoRows").innerHTML = emptyRow("No hay contenido registrado");
+    const hayFiltro = filtro || busqueda || state.filtroZona;
+    document.getElementById("contenidoRows").innerHTML = emptyRow(hayFiltro ? "Sin resultados para este filtro" : "No hay contenido registrado");
     return;
   }
 
@@ -895,8 +1034,8 @@ function renderContenido() {
     <tr>
       <td>#${item.idContenido}</td>
       <td>${nombresVistas[item.vista] || item.vista}</td>
-      <td>${item.clave}</td>
-      <td>${(item.valorTexto || "-").substring(0, 50)}${(item.valorTexto || "").length > 50 ? "..." : ""}</td>
+      <td><strong>${etiquetaClave(item.clave)}</strong><br><small style="color:#94a3b8;">${item.clave}</small></td>
+      <td>${(item.valorTexto || (item.imagenUrl ? item.imagenUrl : "-")).substring(0, 50)}${(item.valorTexto || "").length > 50 ? "..." : ""}</td>
       <td>${stateBadge(item.activo === "SI" ? "ACTIVO" : "INACTIVO")}</td>
       <td>
         <div class="actions">
@@ -906,6 +1045,57 @@ function renderContenido() {
       </td>
     </tr>
   `).join("");
+}
+
+/* Mapa interactivo 2D de la pagina seleccionada */
+function renderMapa() {
+  const chips = document.getElementById("mapaChips");
+  const plano = document.getElementById("mapaZonas");
+  if (!chips || !plano) return;
+
+  const filtro = document.getElementById("contenidoVistaFilter").value;
+  const vista = filtro || "home";
+
+  chips.innerHTML = MAPA_PAGINAS.map((p) =>
+    `<button class="mapa-chip${p.id === vista ? " activo" : ""}" data-vista="${p.id}">${p.nombre}</button>`
+  ).join("") + `<button class="mapa-chip${!filtro ? " activo" : ""}" data-vista="">Ver todo</button>`;
+
+  const zonas = MAPA_ZONAS[vista] || [];
+  const items = state.contenido.filter((c) => c.vista === vista);
+  const usadas = zonas.flatMap((z) => z.claves);
+  const otros = items.filter((c) => !usadas.includes(c.clave));
+
+  const bloqueHtml = (z, n, hero) => {
+    const activa = state.filtroZona && state.filtroZona.vista === vista && state.filtroZona.zona === z.id;
+    return `<button class="mapa-bloque${hero ? " hero" : ""}${activa ? " activa" : ""}" data-vista="${vista}" data-zona="${z.id}">
+        <span>${z.nombre}<small>${z.desc || "Contenido de esta zona"}</small></span>
+        <span class="mapa-cont">${n}</span>
+      </button>`;
+  };
+
+  let html = `<div class="mapa-strip">Barra superior (menu)</div>`;
+  html += zonas.map((z) => bloqueHtml(z, items.filter((c) => z.claves.includes(c.clave)).length, z.id === "portada")).join("");
+  if (otros.length) {
+    html += bloqueHtml({ id: "otros", nombre: "Otros (sin clasificar)", desc: "Textos que no encajan en ninguna zona" }, otros.length, false);
+  }
+  if (vista !== "footer") {
+    html += `<div class="mapa-strip">Pie de pagina</div>`;
+  }
+  plano.innerHTML = html;
+}
+
+/* Sincronizacion: ilumina en el mapa la zona del campo que se esta editando */
+function resaltarZona(vista, clave) {
+  document.querySelectorAll(".mapa-bloque.resaltada").forEach((b) => b.classList.remove("resaltada"));
+  if (!vista || !clave) return;
+  const zonas = MAPA_ZONAS[vista] || [];
+  const def = zonas.find((z) => z.claves.includes(clave));
+  const id = def ? def.id : "otros";
+  const bloque = document.querySelector(`.mapa-bloque[data-vista="${vista}"][data-zona="${id}"]`);
+  if (bloque) {
+    bloque.classList.add("resaltada");
+    bloque.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
 }
 
 function editContenido(id) {
@@ -924,6 +1114,7 @@ function editContenido(id) {
   form.activo.value = contenido.activo || "SI";
 
   state.editingContenidoId = contenido.idContenido;
+  resaltarZona(contenido.vista, contenido.clave);
   document.getElementById("contenidoFormTitle").textContent = `Editando #${contenido.idContenido}`;
   document.getElementById("contenidoSubmitBtn").textContent = "Actualizar contenido";
   document.getElementById("cancelContenidoEditBtn").classList.remove("hidden");
