@@ -769,6 +769,7 @@ function editBanner(id) {
   form.subtitulo.value = banner.subtitulo || "";
   form.descripcion.value = banner.descripcion || "";
   form.imagenUrl.value = banner.imagenUrl || "";
+  form.colorFondo.value = banner.colorFondo || "#1a1a2e";
   form.enlace.value = banner.enlace || "";
   form.orden.value = banner.orden || 0;
   form.pagina.value = banner.pagina || "home";
@@ -836,6 +837,7 @@ async function saveBanner(event) {
     subtitulo: form.get("subtitulo"),
     descripcion: form.get("descripcion"),
     imagenUrl: imagenUrl,
+    colorFondo: form.get("colorFondo") || null,
     enlace: form.get("enlace"),
     orden: Number(form.get("orden")),
     pagina: form.get("pagina"),

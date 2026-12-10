@@ -24,7 +24,7 @@ async function loadBanners() {
     const dotsContainer = document.getElementById('bannerDots');
     
     track.innerHTML = banners.map(banner => `
-      <div class="banner-slide" style="background-image: url('${banner.imagenUrl || ''}')">
+      <div class="banner-slide" style="${banner.imagenUrl ? `background-image: url('${banner.imagenUrl}')` : (banner.colorFondo ? `background-color: ${banner.colorFondo}` : '')}">
         <div class="banner-overlay">
           <div class="banner-content">
             <span class="eyebrow">${banner.titulo || ''}</span>

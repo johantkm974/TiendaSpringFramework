@@ -665,6 +665,7 @@ async function loadTiendaContenido() {
       if (banners.length > 0) {
         const banner = banners[0];
         if (banner.imagenUrl) document.getElementById('tiendaHero').style.backgroundImage = `url('${banner.imagenUrl}')`;
+        else if (banner.colorFondo) { document.getElementById('tiendaHero').style.backgroundImage = 'none'; document.getElementById('tiendaHero').style.backgroundColor = banner.colorFondo; }
         if (banner.titulo) document.getElementById('tiendaEyebrow').textContent = banner.titulo;
         if (banner.subtitulo) document.getElementById('tiendaTitulo').textContent = banner.subtitulo;
         if (banner.descripcion) document.getElementById('tiendaSubtitulo').textContent = banner.descripcion;

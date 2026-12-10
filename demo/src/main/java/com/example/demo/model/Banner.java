@@ -28,6 +28,9 @@ public class Banner {
     @Column(name = "imagen_url", columnDefinition = "TEXT")
     private String imagenUrl;
 
+    @Column(name = "color_fondo", length = 20)
+    private String colorFondo;
+
     @Column(length = 255)
     private String enlace;
 
