@@ -65,13 +65,21 @@ public class ContenidoService {
     public Map<String, String> obtenerContenidoVista(String vista) {
         List<ContenidoPagina> contenido = contenidoPaginaRepository.findByVistaAndActivo(vista, "SI");
         return contenido.stream()
-                .collect(Collectors.toMap(ContenidoPagina::getClave, c -> c.getValorTexto() != null ? c.getValorTexto() : ""));
+                .collect(Collectors.toMap(ContenidoPagina::getClave, this::valorPublico));
     }
 
     public String obtenerContenidoClave(String vista, String clave) {
         return contenidoPaginaRepository.findByVistaAndClaveAndActivo(vista, clave, "SI")
-                .map(ContenidoPagina::getValorTexto)
+                .map(this::valorPublico)
                 .orElse("");
+    }
+
+    // El panel ofrece el campo "Imagen URL": si valor_texto esta vacio, se usa esa URL
+    private String valorPublico(ContenidoPagina c) {
+        if (c.getValorTexto() != null && !c.getValorTexto().isBlank()) {
+            return c.getValorTexto();
+        }
+        return c.getImagenUrl() != null ? c.getImagenUrl() : "";
     }
 
     // Contenido admin
