@@ -134,13 +134,13 @@ function renderProductos() {
     return `
     <article class="product-card" data-id="${producto.idProducto}">
       ${producto.enPromocion ? `<span class="offer-ribbon">-${Number(producto.descuento)}%</span>` : ''}
-      <img src="${producto.imagen || fallbackImage()}" alt="${producto.nombre}">
+      <img src="${producto.imagen || fallbackImage()}" alt="${producto.nombre}" onclick="abrirDetalleProducto(${producto.idProducto})" style="cursor: pointer;">
       <div class="product-body">
         <div class="meta-row">
           <span class="badge">${producto.categoria || "Catalogo"}</span>
           <span class="muted ${stockBajo ? 'stock-warning' : ''}">${producto.stock} en stock</span>
         </div>
-        <h3>${producto.nombre}</h3>
+        <h3 onclick="abrirDetalleProducto(${producto.idProducto})" style="cursor: pointer;">${producto.nombre}</h3>
         <p>${producto.descripcion || "Producto disponible para compra online."}</p>
         ${producto.enPromocion && producto.mensajeOferta ? `<p class="offer-banner">🔥 ${producto.mensajeOferta}</p>` : ''}
         <div class="product-footer">
@@ -152,7 +152,7 @@ function renderProductos() {
             ${enCarrito > 0 ? `
               <span class="in-cart-badge">${enCarrito} en carrito</span>
             ` : ''}
-            <button class="primary-btn add-btn" type="button" onclick="addToCart(${producto.idProducto})">
+            <button class="primary-btn add-btn${producto.enPromocion ? ' offer-btn' : ''}" type="button" onclick="addToCart(${producto.idProducto})">
               <span class="btn-icon">+</span> Agregar
             </button>
           </div>

@@ -236,13 +236,13 @@
       grid.innerHTML = filtered.map(product => `
         <article class="product-card">
           ${product.enPromocion ? `<span class="offer-ribbon">-${Number(product.descuento)}%</span>` : ''}
-          <img src="${product.imagen || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80'}" alt="${product.nombre}">
+          <img src="${product.imagen || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80'}" alt="${product.nombre}" onclick="abrirDetalleProducto(${product.idProducto})" style="cursor: pointer;">
           <div class="product-body">
             <div class="product-meta">
               <span class="badge">${product.categoria || 'Catálogo'}</span>
               <span class="stock">${product.stock} en stock</span>
             </div>
-            <h3>${product.nombre}</h3>
+            <h3 onclick="abrirDetalleProducto(${product.idProducto})" style="cursor: pointer;">${product.nombre}</h3>
             <p>${product.descripcion || 'Producto disponible para compra online.'}</p>
             ${product.enPromocion && product.mensajeOferta ? `<p class="offer-banner">🔥 ${product.mensajeOferta}</p>` : ''}
             <div class="product-footer">
@@ -250,7 +250,7 @@
                 ${product.enPromocion ? `<span class="price-old">${currency.format(product.precioOriginal || 0)}</span>` : ''}
                 <span class="price${product.enPromocion ? ' price-new' : ''}">${currency.format(product.precio || 0)}</span>
               </div>
-              <button type="button" class="primary-btn" onclick="comprarAhora(${product.idProducto}, '${product.categoria || ''}')">${btnComprarText}</button>
+              <button type="button" class="primary-btn${product.enPromocion ? ' offer-btn' : ''}" onclick="comprarAhora(${product.idProducto}, '${product.categoria || ''}')">${btnComprarText}</button>
             </div>
           </div>
         </article>
@@ -292,6 +292,7 @@
     }
     loadPageContent();
   </script>
+  <script src="product-modal.js"></script>
   <script src="whatsapp-float.js"></script>
   <script src="footer.js?v=2"></script>
 </body>

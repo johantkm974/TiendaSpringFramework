@@ -169,13 +169,13 @@ function productCardHTML(product) {
   return `
     <article class="product-card">
       ${product.enPromocion ? `<span class="offer-ribbon">-${Number(product.descuento)}%</span>` : ''}
-      <img src="${product.imagen || fallbackImage()}" alt="${product.nombre}">
+      <img src="${product.imagen || fallbackImage()}" alt="${product.nombre}" onclick="abrirDetalleProducto(${product.idProducto})" style="cursor: pointer;">
       <div class="product-body">
         <div class="product-meta">
           <span class="badge">${product.categoria?.nombre || product.categoria || 'Catálogo'}</span>
           <span class="stock">${product.stock} en stock</span>
         </div>
-        <h3>${product.nombre}</h3>
+        <h3 onclick="abrirDetalleProducto(${product.idProducto})" style="cursor: pointer;">${product.nombre}</h3>
         <p>${product.descripcion || 'Producto disponible para compra online.'}</p>
         ${product.enPromocion && product.mensajeOferta ? `<p class="offer-banner">🔥 ${product.mensajeOferta}</p>` : ''}
         <div class="product-footer">
@@ -183,7 +183,7 @@ function productCardHTML(product) {
             ${product.enPromocion ? `<span class="price-old">${currency.format(product.precioOriginal || 0)}</span>` : ''}
             <span class="price${product.enPromocion ? ' price-new' : ''}">${currency.format(product.precio || 0)}</span>
           </div>
-          <button type="button" class="primary-btn" onclick="comprarAhora(${product.idProducto}, '${product.categoria?.nombre || product.categoria || ''}')">Comprar</button>
+          <button type="button" class="primary-btn${product.enPromocion ? ' offer-btn' : ''}" onclick="comprarAhora(${product.idProducto}, '${product.categoria?.nombre || product.categoria || ''}')">Comprar</button>
         </div>
       </div>
     </article>

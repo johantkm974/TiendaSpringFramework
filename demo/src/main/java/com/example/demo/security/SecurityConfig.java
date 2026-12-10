@@ -32,7 +32,7 @@ public class SecurityConfig {
                         .requestMatchers("/tienda", "/tienda.html", "/tienda.css", "/tienda.js").permitAll()
                         .requestMatchers("/inicio.html", "/nosotros.html", "/productos.html", "/contactanos.html").permitAll()
                         .requestMatchers("/base.css", "/client.css", "/client.js").permitAll()
-                        .requestMatchers("/footer.js", "/whatsapp-float.js", "/whatsapp-float.css").permitAll()
+                        .requestMatchers("/footer.js", "/whatsapp-float.js", "/whatsapp-float.css", "/product-modal.js").permitAll()
                         .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers("/api/tienda/productos/**", "/api/tienda/productos-comprados", "/api/tienda/promociones", "/api/tienda/registro", "/api/tienda/login").permitAll()
                         .requestMatchers("/api/categorias/activas").permitAll()
