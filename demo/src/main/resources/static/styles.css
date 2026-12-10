@@ -246,6 +246,78 @@ h2 { font-size: 20px; font-weight: 700; }
 .mini-btn { background: #eff6ff; color: var(--blue); }
 .mini-btn.warn { background: #fffbeb; color: var(--amber); }
 .mini-btn.danger { background: #fef2f2; color: var(--red); }
+/* Acciones de la tabla de banners: siempre en fila horizontal compacta */
+.table-wrap .actions { flex-wrap: nowrap; }
+.table-wrap .actions .mini-btn { padding: 0 8px; min-height: 26px; font-size: 11px; }
+
+/* ── BANNERS: claridad de formulario ── */
+.banner-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-left: 4px solid var(--blue);
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-size: 13px;
+  color: #1e40af;
+  margin-bottom: 14px;
+}
+.banner-hint strong { color: #0f172a; }
+.banner-hint::before { content: "ℹ️"; }
+
+.file-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.file-row input[type="file"] {
+  flex: 1;
+  min-width: 160px;
+  font-size: 12px;
+}
+.file-badge {
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  color: #64748b;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+}
+.file-badge.con-archivo {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #047857;
+}
+.field-hint {
+  font-size: 11px;
+  color: #94a3b8;
+  line-height: 1.4;
+}
+.pagina-cell strong {
+  display: block;
+  font-size: 13px;
+  color: #0f172a;
+}
+.pagina-cell small {
+  display: block;
+  font-size: 11px;
+  color: #94a3b8;
+}
+.form-panel.editando h3 {
+  color: var(--blue);
+  border-bottom-color: var(--blue);
+}
+.form-panel.editando {
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.35), var(--shadow);
+}
 
 /* ── METRICS ── */
 .metrics {

@@ -345,19 +345,28 @@
         </select>
       </div>
 
+      <div class="banner-hint" id="bannerHint">Cada banner se muestra en la portada de su pagina: <strong>Inicio</strong> (inicio.html) o <strong>Tienda</strong> (tienda.html).</div>
+
       <div class="work-grid">
         <form class="form-panel" id="bannerForm">
           <h3 id="bannerFormTitle">Nuevo banner</h3>
           <input type="hidden" name="idBanner">
-          <label>Titulo<input name="titulo" required placeholder="Ofertas de temporada"></label>
-          <label>Subtitulo<input name="subtitulo" placeholder="Tarjetas Graficas de ultima generacion"></label>
-          <label class="span-2">Descripcion<textarea name="descripcion" rows="2"></textarea></label>
-          <label class="span-2">Imagen URL<input name="imagenUrl" placeholder="https://..."></label>
-          <label class="span-2">O subir imagen<input type="file" id="bannerImageFile" accept="image/*"></label>
-          <label class="span-2">Color de fondo (si no hay imagen)<input type="color" name="colorFondo" value="#1a1a2e" title="Elige un color para el banner"></label>
+          <label class="span-2">Titulo<input name="titulo" required placeholder="Ofertas de temporada" title="Ej: Ofertas de temporada"></label>
+          <label class="span-2">Subtitulo<input name="subtitulo" placeholder="Tarjetas graficas de ultima generacion" title="Ej: Tarjetas graficas de ultima generacion"></label>
+          <label class="span-2">Descripcion<textarea name="descripcion" rows="2" placeholder="Texto largo del banner (opcional)"></textarea></label>
+          <label class="span-2">Imagen URL<input name="imagenUrl" placeholder="https://..." title="Pega aqui la URL de la imagen del banner"></label>
+          <label class="span-2">O subir imagen
+            <span class="file-row">
+              <input type="file" id="bannerImageFile" accept="image/*">
+              <span class="file-badge" id="bannerFileState" title="Ningun archivo seleccionado">Ningun archivo seleccionado</span>
+            </span>
+          </label>
+          <label class="span-2">Color de fondo<input type="color" name="colorFondo" value="#1a1a2e" title="Se usa si no hay imagen o mientras carga">
+            <small class="field-hint">Se usa si no hay imagen o mientras la imagen carga. Si subes una imagen, esta se ignora.</small>
+          </label>
           <div id="bannerImagePreview" class="span-2" style="margin:8px 0"></div>
-          <label>Enlace<input name="enlace" placeholder="productos.html"></label>
-          <label>Orden<input name="orden" type="number" min="0" value="0"></label>
+          <label>Enlace<input name="enlace" placeholder="productos.html" title="A donde te lleva el clic: productos.html, contactanos.html, tienda.html"></label>
+          <label>Orden<input name="orden" type="number" min="0" value="0" title="0 = se muestra primero"></label>
           <label>Pagina
             <select name="pagina">
               <option value="home">Inicio (inicio.html)</option>
@@ -413,6 +422,7 @@
             <option value="contactanos">Contacto</option>
             <option value="footer">Footer</option>
           </select>
+          <button class="ghost-btn" id="irBannersBtn" type="button" title="Ir a la seccion Banners (donde se edita el carrusel)">Banners &rarr;</button>
         </div>
       </div>
 

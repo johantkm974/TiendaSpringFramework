@@ -186,14 +186,39 @@ document.getElementById("bannerForm").addEventListener("submit", saveBanner);
 document.getElementById("cancelBannerEditBtn").addEventListener("click", cancelBannerEdit);
 document.getElementById("bannerImageFile").addEventListener("change", function() {
   const preview = document.getElementById("bannerImagePreview");
+  const fileState = document.getElementById("bannerFileState");
+  const nombre = this.files && this.files[0] ? this.files[0].name : "";
+  if (fileState) {
+    if (nombre) {
+      const corta = nombre.length > 30 ? nombre.slice(0, 30) + "…" : nombre;
+      fileState.textContent = corta;
+      fileState.title = nombre;
+      fileState.classList.add("con-archivo");
+    } else {
+      fileState.textContent = "Ningun archivo seleccionado";
+      fileState.title = "Ningun archivo seleccionado";
+      fileState.classList.remove("con-archivo");
+    }
+  }
   if (!preview) return;
   if (this.files && this.files[0]) {
     const reader = new FileReader();
-    reader.onload = (e) => { preview.innerHTML = `<img src="${e.target.result}" style="max-height:80px;border-radius:6px">`; };
+    reader.onload = (e) => { preview.innerHTML = `<img src="${e.target.result}" alt="Previsualizacion del banner" style="max-height:80px;border-radius:6px">`; };
     reader.readAsDataURL(this.files[0]);
   } else {
     preview.innerHTML = "";
   }
+});
+document.getElementById("bannerForm").querySelector('input[name="imagenUrl"]').addEventListener("input", function() {
+  const preview = document.getElementById("bannerImagePreview");
+  if (!preview) return;
+  const url = this.value.trim();
+  preview.innerHTML = url ? `<img src="${url}" alt="Previsualizacion por URL" style="max-height:80px;border-radius:6px" onerror="this.parentElement.innerHTML=''">` : "";
+});
+document.getElementById("irBannersBtn").addEventListener("click", () => {
+  showView("banners");
+  renderBanners();
+  toast("Seccion Banners: ahi se edita el carrusel de cada pagina");
 });
 document.getElementById("contenidoForm").addEventListener("submit", saveContenido);
 document.getElementById("contenidoImageFile").addEventListener("change", function() {
@@ -956,9 +981,22 @@ function toast(message) {
 }
 
 /* Banners */
+function renderBannerHint(filtro) {
+  const hint = document.getElementById("bannerHint");
+  if (!hint) return;
+  if (filtro === "home") {
+    hint.innerHTML = "<strong>Este banner aparece en la portada de Inicio</strong> (inicio.html): es lo primero que ve el cliente al entrar al sitio.";
+  } else if (filtro === "tienda") {
+    hint.innerHTML = "<strong>Este banner aparece en la portada de Tienda</strong> (tienda.html): el hero con imagen, titulo y boton.";
+  } else {
+    hint.innerHTML = "Cada banner se muestra en la portada de su pagina: <strong>Inicio</strong> (inicio.html) o <strong>Tienda</strong> (tienda.html). Usa el filtro de la derecha para verlos por separado.";
+  }
+}
+
 function renderBanners() {
   const filtroEl = document.getElementById("bannerVistaFilter");
   const filtro = filtroEl ? filtroEl.value : "";
+  renderBannerHint(filtro);
   const lista = filtro ? state.banners.filter((banner) => (banner.pagina || "home") === filtro) : state.banners;
 
   if (!lista.length) {
@@ -970,7 +1008,7 @@ function renderBanners() {
   document.getElementById("bannerRows").innerHTML = lista.map((banner) => `
     <tr>
       <td>#${banner.idBanner}</td>
-      <td>${banner.pagina || "home"}</td>
+      <td class="pagina-cell"><strong>${nombrePagina(banner.pagina || "home")}</strong><small>${banner.pagina || "home"}</small></td>
       <td>${banner.titulo || "-"}</td>
       <td>${banner.subtitulo || "-"}</td>
       <td>${banner.orden || 0}</td>
@@ -1007,9 +1045,24 @@ function editBanner(id) {
   state.editingBannerId = banner.idBanner;
 
   const preview = document.getElementById("bannerImagePreview");
-  if (preview) preview.innerHTML = banner.imagenUrl ? `<img src="${banner.imagenUrl}" style="max-height:80px;border-radius:6px">` : "";
+  if (preview) preview.innerHTML = banner.imagenUrl ? `<img src="${banner.imagenUrl}" alt="Imagen actual del banner" style="max-height:80px;border-radius:6px">` : "";
 
-  document.getElementById("bannerFormTitle").textContent = `Editando #${banner.idBanner}`;
+  const fileState = document.getElementById("bannerFileState");
+  if (fileState) {
+    if (banner.imagenUrl) {
+      const corta = banner.imagenUrl.length > 34 ? banner.imagenUrl.slice(0, 34) + "…" : banner.imagenUrl;
+      fileState.textContent = "Imagen actual: " + corta;
+      fileState.title = banner.imagenUrl;
+      fileState.classList.add("con-archivo");
+    } else {
+      fileState.textContent = "Ningun archivo seleccionado";
+      fileState.title = "Ningun archivo seleccionado";
+      fileState.classList.remove("con-archivo");
+    }
+  }
+
+  form.classList.add("editando");
+  document.getElementById("bannerFormTitle").textContent = `Editando banner #${banner.idBanner}`;
   document.getElementById("bannerSubmitBtn").textContent = "Actualizar banner";
   document.getElementById("cancelBannerEditBtn").classList.remove("hidden");
   document.getElementById("bannerForm").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1024,8 +1077,15 @@ function resetBannerForm() {
   const form = document.getElementById("bannerForm");
   form.reset();
   form.idBanner.value = "";
+  form.classList.remove("editando");
   const preview = document.getElementById("bannerImagePreview");
   if (preview) preview.innerHTML = "";
+  const fileState = document.getElementById("bannerFileState");
+  if (fileState) {
+    fileState.textContent = "Ningun archivo seleccionado";
+    fileState.title = "Ningun archivo seleccionado";
+    fileState.classList.remove("con-archivo");
+  }
   document.getElementById("bannerFormTitle").textContent = "Nuevo banner";
   document.getElementById("bannerSubmitBtn").textContent = "Guardar banner";
   document.getElementById("cancelBannerEditBtn").classList.add("hidden");
