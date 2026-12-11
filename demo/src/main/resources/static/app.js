@@ -1,6 +1,7 @@
 const state = {
   productos: [],
   ventas: [],
+  detalles: [],
   envios: [],
   usuarios: [],
   clientes: [],
@@ -511,6 +512,16 @@ async function loadData() {
     state.contenido = contenido;
     state.promociones = promociones;
 
+    /* Detalle de ventas (producto y cantidad de cada venta): se pide
+       aparte y a prueba de fallos, para que un error aqui no tumbe el
+       panel entero. Alimenta el grafico de "Productos mas vendidos". */
+    try {
+      state.detalles = await getJson("/api/detalles-venta");
+    } catch (detalleError) {
+      state.detalles = [];
+      console.warn("No se pudo cargar el detalle de ventas:", detalleError.message);
+    }
+
     render();
     setStatus("Datos actualizados");
   } catch (error) {
@@ -548,6 +559,8 @@ async function sendJson(url, method, body) {
 function render() {
   renderSelects();
   renderMetrics();
+  renderIndice();
+  renderDashboardGraficas();
   renderFeaturedProducts();
   renderProducts();
   renderSales();
@@ -610,6 +623,166 @@ function renderMetrics() {
 
 function metric(label, value) {
   return `<article class="metric"><span>${label}</span><strong>${value}</strong></article>`;
+}
+
+/* ── DASHBOARD: indice del sistema + graficas ── */
+const MESES_CORTO = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+const moneyCompacto = new Intl.NumberFormat("es-PE", { notation: "compact", maximumFractionDigits: 1 });
+
+/* Indice general: accesos rapidos a cada seccion del panel */
+function renderIndice() {
+  const cont = document.getElementById("indiceSistema");
+  if (!cont) return;
+
+  const secciones = [
+    { vista: "productos",   nombre: "Productos",   desc: "Catalogo, precios y stock",        n: state.productos.length },
+    { vista: "categorias",  nombre: "Categorias",  desc: "Como se agrupan los productos",    n: state.categorias.length },
+    { vista: "ventas",      nombre: "Ventas",      desc: "Pedidos y estados de pago",        n: state.ventas.length },
+    { vista: "clientes",    nombre: "Clientes",    desc: "Compradores y contacto",           n: state.clientes.length },
+    { vista: "envios",      nombre: "Envios",      desc: "Ruta y entregas",                  n: state.envios.length },
+    { vista: "usuarios",    nombre: "Usuarios",    desc: "Cuentas del panel",                n: state.usuarios.length },
+    { vista: "banners",     nombre: "Portadas",    desc: "Imagenes de cada pagina",          n: state.banners.length },
+    { vista: "contenido",   nombre: "Contenido",   desc: "Textos del sitio",                 n: state.contenido.length },
+    { vista: "promociones", nombre: "Promociones", desc: "Descuentos activos",               n: state.promociones.length }
+  ];
+
+  cont.innerHTML = secciones.map((s) => `
+    <button class="indice-tarjeta" type="button" onclick="showView('${s.vista}')" title="Ir a ${s.nombre}">
+      <span class="indice-nombre">${s.nombre}</span>
+      <span class="indice-desc">${s.desc}</span>
+      <span class="indice-n">${s.n}</span>
+    </button>`).join("");
+}
+
+function renderDashboardGraficas() {
+  renderGananciaMensual();
+  renderTopProductos();
+  renderTopClientes();
+}
+
+/* Ganancias mes por mes de los ultimos 12 meses + total del anio */
+function renderGananciaMensual() {
+  const cont = document.getElementById("graficaMensual");
+  const badge = document.getElementById("gananciaAnual");
+  if (!cont) return;
+
+  const hoy = new Date();
+  const anioActual = hoy.getFullYear();
+  const meses = [];
+  for (let i = 11; i >= 0; i--) {
+    const d = new Date(anioActual, hoy.getMonth() - i, 1);
+    meses.push({
+      clave: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`,
+      etiqueta: MESES_CORTO[d.getMonth()],
+      total: 0
+    });
+  }
+
+  let totalAnio = 0;
+  let ventasAnio = 0;
+  (state.ventas || []).forEach((venta) => {
+    const fecha = String(venta.fechaVenta || "").slice(0, 7);
+    const monto = Number(venta.total) || 0;
+    if (fecha.startsWith(String(anioActual))) {
+      totalAnio += monto;
+      ventasAnio += 1;
+    }
+    const mes = meses.find((m) => m.clave === fecha);
+    if (mes) mes.total += monto;
+  });
+
+  if (badge) badge.textContent = `${anioActual}: ${currency.format(totalAnio)}`;
+
+  const maximo = Math.max(...meses.map((m) => m.total), 0);
+  if (!maximo) {
+    cont.innerHTML = `<div class="grafica-vacia">Todavia no hay ventas registradas en los ultimos 12 meses.<br><small>En cuanto entren ventas, aqui veras la ganancia mes por mes.</small></div>`;
+    return;
+  }
+
+  cont.innerHTML = `
+    <div class="barras">
+      ${meses.map((m) => {
+        const altura = Math.max(Math.round((m.total / maximo) * 100), 2);
+        return `
+        <div class="barra-col${m.total ? "" : " sin-dato"}" title="${m.etiqueta}: ${currency.format(m.total)}">
+          <span class="barra-valor">${m.total ? moneyCompacto.format(m.total) : "0"}</span>
+          <div class="barra" style="height:${altura}%"></div>
+          <span class="barra-mes">${m.etiqueta}</span>
+        </div>`;
+      }).join("")}
+    </div>
+    <p class="grafica-nota">${ventasAnio} venta${ventasAnio === 1 ? "" : "s"} en ${anioActual} · total ${currency.format(totalAnio)}</p>`;
+}
+
+/* Productos mas vendidos (por unidades), con el ingreso que generaron */
+function renderTopProductos() {
+  const cont = document.getElementById("topProductos");
+  if (!cont) return;
+
+  const mapa = new Map();
+  (state.detalles || []).forEach((detalle) => {
+    const id = detalle.producto?.idProducto;
+    if (!id) return;
+    const reg = mapa.get(id) || { producto: detalle.producto, cantidad: 0, ingreso: 0 };
+    reg.cantidad += Number(detalle.cantidad) || 0;
+    reg.ingreso += Number(detalle.subtotal) || 0;
+    mapa.set(id, reg);
+  });
+
+  const lista = [...mapa.values()].sort((a, b) => b.cantidad - a.cantidad).slice(0, 5);
+  if (!lista.length) {
+    cont.innerHTML = emptyPanel("Aun no hay productos vendidos");
+    return;
+  }
+
+  const maximo = lista[0].cantidad || 1;
+  cont.innerHTML = lista.map((item, i) => `
+    <article class="rank-fila">
+      <span class="rank-pos">${i + 1}</span>
+      <img src="${item.producto.imagen || fallbackImage()}" alt="${item.producto.nombre}">
+      <div class="rank-info">
+        <span class="rank-nombre">${item.producto.nombre}</span>
+        <span class="rank-barra"><span style="width:${Math.max(Math.round((item.cantidad / maximo) * 100), 4)}%"></span></span>
+      </div>
+      <span class="rank-dato"><strong>${item.cantidad} ud${item.cantidad === 1 ? "" : "s"}</strong><small>${currency.format(item.ingreso)}</small></span>
+    </article>`).join("");
+}
+
+/* Clientes que mas compran, por dinero total gastado */
+function renderTopClientes() {
+  const cont = document.getElementById("topClientes");
+  if (!cont) return;
+
+  const mapa = new Map();
+  (state.ventas || []).forEach((venta) => {
+    const id = venta.cliente?.idCliente;
+    if (!id) return;
+    const reg = mapa.get(id) || { cliente: venta.cliente, compras: 0, total: 0 };
+    reg.compras += 1;
+    reg.total += Number(venta.total) || 0;
+    mapa.set(id, reg);
+  });
+
+  const lista = [...mapa.values()].sort((a, b) => b.total - a.total).slice(0, 5);
+  if (!lista.length) {
+    cont.innerHTML = emptyPanel("Todavia no hay clientes con compras");
+    return;
+  }
+
+  const maximo = lista[0].total || 1;
+  cont.innerHTML = lista.map((item, i) => {
+    const iniciales = fullName(item.cliente).split(" ").map((p) => p[0] || "").slice(0, 2).join("").toUpperCase();
+    return `
+    <article class="rank-fila">
+      <span class="rank-pos">${i + 1}</span>
+      <span class="rank-avatar">${iniciales}</span>
+      <div class="rank-info">
+        <span class="rank-nombre">${fullName(item.cliente)}</span>
+        <span class="rank-barra"><span style="width:${Math.max(Math.round((item.total / maximo) * 100), 4)}%"></span></span>
+      </div>
+      <span class="rank-dato"><strong>${currency.format(item.total)}</strong><small>${item.compras} compra${item.compras === 1 ? "" : "s"}</small></span>
+    </article>`;
+  }).join("");
 }
 
 function renderFeaturedProducts() {

@@ -709,6 +709,158 @@ tr.fila-editando {
 }
 .panel-head h3 { font-size: 16px; font-weight: 700; }
 
+/* ── DASHBOARD: indice del sistema ── */
+.indice-panel { margin-bottom: 20px; }
+.indice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  gap: 10px;
+}
+.indice-tarjeta {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  text-align: left;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: #f9fafb;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all .15s ease;
+}
+.indice-tarjeta:hover {
+  border-color: var(--blue);
+  background: #eff6ff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(59, 130, 246, .12);
+}
+.indice-nombre { font-size: 14px; font-weight: 700; color: var(--ink); padding-right: 40px; }
+.indice-desc { font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+.indice-n {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+
+/* ── DASHBOARD: graficas ── */
+.panel-ancho { grid-column: 1 / -1; }
+
+.grafica-barras { width: 100%; }
+.grafica-barras .barras {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 200px;
+  padding-top: 16px;
+}
+.barra-col {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+}
+.barra {
+  width: 100%;
+  max-width: 48px;
+  min-height: 3px;
+  background: linear-gradient(180deg, #60a5fa, #2563eb);
+  border-radius: 6px 6px 0 0;
+  transition: height .3s ease;
+}
+.barra-col:hover .barra { background: linear-gradient(180deg, #34d399, #059669); }
+.barra-col.sin-dato .barra { background: #e5e7eb; }
+.barra-col.sin-dato .barra-valor { color: #9ca3af; font-weight: 600; }
+.barra-valor { font-size: 10.5px; font-weight: 800; color: #1d4ed8; white-space: nowrap; }
+.barra-mes { font-size: 11px; color: var(--muted); }
+.grafica-nota { margin-top: 10px; font-size: 12.5px; color: var(--muted); text-align: center; }
+.grafica-vacia {
+  padding: 34px 16px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  background: #f9fafb;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-sm);
+  line-height: 1.5;
+}
+.grafica-vacia small { font-size: 12px; }
+
+/* ── DASHBOARD: ranking (mas vendidos / mejores clientes) ── */
+.rank-lista { display: grid; gap: 8px; }
+.rank-fila {
+  display: grid;
+  grid-template-columns: 22px 44px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  transition: all .15s ease;
+}
+.rank-fila:hover { border-color: var(--blue); background: #f9fbff; }
+.rank-pos {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #e5e7eb;
+  color: #374151;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+.rank-fila:first-child .rank-pos { background: #f59e0b; color: #fff; }
+.rank-fila img { width: 44px; height: 34px; object-fit: cover; border-radius: 6px; background: #f3f4f6; }
+.rank-avatar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 34px;
+  border-radius: 6px;
+  background: #eff6ff;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 800;
+}
+.rank-info { display: grid; gap: 5px; min-width: 0; }
+.rank-nombre {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rank-barra {
+  display: block;
+  height: 6px;
+  background: #e5e7eb;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.rank-barra span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #60a5fa, #2563eb);
+  border-radius: 999px;
+}
+.rank-dato { display: grid; gap: 2px; text-align: right; }
+.rank-dato strong { font-size: 13px; color: var(--ink); white-space: nowrap; }
+.rank-dato small { font-size: 11px; color: var(--muted); white-space: nowrap; }
+
 /* ── WORK GRID ── */
 .work-grid {
   display: grid;
@@ -923,6 +1075,11 @@ tr:hover td { background: #f9fafb; }
   .row-card .price { grid-column: 1 / -1; }
   .product-card-row { grid-template-columns: 1fr; }
   .product-card-row img { height: auto; aspect-ratio: 16/9; min-height: 0; }
+  .indice-grid { grid-template-columns: repeat(2, 1fr); }
+  .grafica-barras .barras { height: 150px; gap: 4px; }
+  .barra-valor { font-size: 9px; }
+  .barra-mes { font-size: 9.5px; }
+  .rank-fila { grid-template-columns: 20px 40px minmax(0, 1fr) auto; gap: 7px; padding: 7px 8px; }
 }
 
 /* ── MAPA INTERACTIVO DE CONTENIDO ── */
