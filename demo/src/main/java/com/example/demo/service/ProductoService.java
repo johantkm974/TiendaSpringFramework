@@ -51,6 +51,7 @@ public class ProductoService {
         producto.setStock(productoDetalles.getStock());
         producto.setMarca(productoDetalles.getMarca());
         producto.setImagen(productoDetalles.getImagen());
+        producto.setImagenes(productoDetalles.getImagenes());
         producto.setEstado(productoDetalles.getEstado());
         return productoRepository.save(producto);
     }

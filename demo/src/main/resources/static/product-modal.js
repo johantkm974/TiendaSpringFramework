@@ -17,7 +17,10 @@
     <div class="product-modal-card" role="dialog" aria-modal="true" aria-label="Detalle del producto">
       <button class="product-modal-close" aria-label="Cerrar" data-close="1">&times;</button>
       <div class="product-modal-grid">
-        <img class="product-modal-img" id="pmImg" alt="">
+        <div class="pm-media">
+          <img class="product-modal-img" id="pmImg" alt="">
+          <div class="pm-thumbs" id="pmThumbs"></div>
+        </div>
         <div class="product-modal-info">
           <span class="badge" id="pmCat"></span>
           <h3 id="pmName"></h3>
@@ -56,6 +59,18 @@
     modal.classList.remove('open');
   }
 
+  /* "imagenes" viene como JSON array; tolera formatos legados */
+  function parseGaleria(valor) {
+    if (!valor) return [];
+    if (Array.isArray(valor)) return valor;
+    try {
+      const parsed = JSON.parse(valor);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return String(valor).split(/[\n,]+/).map((u) => u.trim()).filter(Boolean);
+    }
+  }
+
   async function abrirDetalleProducto(idProducto) {
     const img = document.getElementById('pmImg');
     const name = document.getElementById('pmName');
@@ -66,6 +81,7 @@
     const cat = document.getElementById('pmCat');
     const btn = document.getElementById('pmBtn');
     const cuotas = document.getElementById('pmCuotas');
+    const thumbs = document.getElementById('pmThumbs');
 
     /* Estado de carga inmediato */
     cat.textContent = 'Cargando...';
@@ -75,6 +91,7 @@
     offer.innerHTML = '';
     price.innerHTML = '';
     if (cuotas) cuotas.textContent = '';
+    if (thumbs) thumbs.innerHTML = '';
     btn.textContent = '...';
     btn.disabled = true;
     modal.classList.add('open');
@@ -86,6 +103,33 @@
 
       img.src = product.imagen || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80';
       img.alt = product.nombre || 'Producto';
+
+      /* Galeria: imagen principal + miniaturas clickeables */
+      const principal = product.imagen || '';
+      const galeria = [principal, ...parseGaleria(product.imagenes)].filter(Boolean)
+        .filter((url, i, arr) => arr.indexOf(url) === i);
+      if (thumbs) {
+        thumbs.innerHTML = '';
+        if (galeria.length > 1) {
+          galeria.forEach((url, i) => {
+            const t = document.createElement('button');
+            t.type = 'button';
+            t.className = 'pm-thumb' + (i === 0 ? ' activa' : '');
+            t.setAttribute('aria-label', `Ver imagen ${i + 1}`);
+            const mini = document.createElement('img');
+            mini.src = url;
+            mini.alt = '';
+            mini.loading = 'lazy';
+            t.appendChild(mini);
+            t.addEventListener('click', () => {
+              img.src = url;
+              thumbs.querySelectorAll('.pm-thumb').forEach((el) => el.classList.remove('activa'));
+              t.classList.add('activa');
+            });
+            thumbs.appendChild(t);
+          });
+        }
+      }
       cat.textContent = product.categoria || 'Catálogo';
       name.textContent = product.nombre || '';
       desc.textContent = product.descripcion || 'Producto disponible para compra online.';

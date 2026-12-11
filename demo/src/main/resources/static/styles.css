@@ -887,6 +887,57 @@ tr.fila-editando {
 .form-panel h3, .span-2 { grid-column: 1 / -1; }
 .form-panel h3 { font-size: 16px; font-weight: 700; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 
+/* ── Galeria de imagenes del producto (previsualizacion en el formulario) ── */
+.galeria-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 12px;
+}
+
+.galeria-item {
+  position: relative;
+  width: 74px;
+  height: 74px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f8fafc;
+}
+
+.galeria-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.galeria-quitar {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(17, 24, 39, .78);
+  color: #fff;
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.galeria-quitar:hover { background: var(--red, #dc2626); }
+
+.galeria-vacia {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
 label {
   display: grid;
   gap: 4px;

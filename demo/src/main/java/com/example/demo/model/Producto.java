@@ -43,6 +43,10 @@ public class Producto {
     @Column(length = 255)
     private String imagen;
 
+    /* Galeria: JSON array de URLs extra ("["https://...","https://..."]") */
+    @Column(columnDefinition = "TEXT")
+    private String imagenes;
+
     @Column(nullable = false, length = 20)
     private String estado = "ACTIVO";
 

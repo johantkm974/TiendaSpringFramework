@@ -296,7 +296,8 @@ public class TiendaService {
             Integer stock,
             String marca,
             String imagen,
-            String categoria) {
+            String categoria,
+            String imagenes) {
         static ProductoTiendaResponse from(Producto producto, Promocion promocion) {
             boolean hayPromo = promocion != null;
             BigDecimal precioFinal = hayPromo
@@ -315,7 +316,8 @@ public class TiendaService {
                     producto.getStock(),
                     producto.getMarca(),
                     producto.getImagen(),
-                    producto.getCategoria() == null ? null : producto.getCategoria().getNombre());
+                    producto.getCategoria() == null ? null : producto.getCategoria().getNombre(),
+                    producto.getImagenes());
         }
     }
 

@@ -999,6 +999,7 @@ async function saveProduct(event) {
     precio: Number(form.get("precio")),
     stock: Number(form.get("stock")),
     imagen: form.get("imagen") || fallbackImage(),
+    imagenes: JSON.stringify(galeriaUrls()),
     descripcion: form.get("descripcion"),
     estado: currentProduct?.estado || "ACTIVO"
   };
@@ -1030,6 +1031,8 @@ function editProduct(id) {
   form.stock.value = producto.stock || 0;
   form.imagen.value = producto.imagen || "";
   form.descripcion.value = producto.descripcion || "";
+  document.getElementById("productGallery").value = galeriaATexto(producto.imagenes);
+  renderGaleriaPreview();
 
   state.editingProductId = producto.idProducto;
   document.getElementById("productFormTitle").textContent = `Editando #${producto.idProducto} · ${producto.nombre}`;
@@ -1053,7 +1056,88 @@ function resetProductForm() {
   document.getElementById("productFormTitle").textContent = "Nuevo producto";
   document.getElementById("productSubmitBtn").textContent = "Guardar producto";
   document.getElementById("cancelProductEditBtn").classList.add("hidden");
+  renderGaleriaPreview();
 }
+
+/* ── Galeria de imagenes: varias imagenes del mismo producto ── */
+function galeriaATexto(valor) {
+  if (!valor) return "";
+  if (Array.isArray(valor)) return valor.join("\n");
+  try {
+    const parsed = JSON.parse(valor);
+    return Array.isArray(parsed) ? parsed.join("\n") : String(valor);
+  } catch {
+    /* formato legado: URLs separadas por coma o salto de linea */
+    return String(valor).split(/[\n,]+/).join("\n");
+  }
+}
+
+function galeriaUrls() {
+  const campo = document.getElementById("productGallery");
+  if (!campo) return [];
+  return campo.value.split("\n").map((u) => u.trim()).filter(Boolean);
+}
+
+function renderGaleriaPreview() {
+  const caja = document.getElementById("productGalleryPreview");
+  if (!caja) return;
+  const urls = galeriaUrls();
+  caja.innerHTML = urls.length
+    ? urls.map((url, i) => `
+        <div class="galeria-item">
+          <img src="${url}" alt="Imagen ${i + 1}" loading="lazy">
+          <button type="button" class="galeria-quitar" title="Quitar imagen" data-url="${url}">&#10005;</button>
+        </div>`).join("")
+    : `<span class="galeria-vacia">Aun no hay imagenes extra: la imagen principal se muestra aparte.</span>`;
+
+  caja.querySelectorAll(".galeria-quitar").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const url = btn.dataset.url;
+      const campo = document.getElementById("productGallery");
+      campo.value = campo.value
+        .split("\n")
+        .map((u) => u.trim())
+        .filter((u) => u && u !== url)
+        .join("\n");
+      renderGaleriaPreview();
+    });
+  });
+}
+
+async function subirGaleria(archivos) {
+  const campo = document.getElementById("productGallery");
+  if (!campo || !archivos.length) return;
+  toast(`Subiendo ${archivos.length} imagen(es)...`);
+  try {
+    const urls = [];
+    const headers = {};
+    if (authToken) headers.Authorization = `Bearer ${authToken}`;
+    for (const file of archivos) {
+      const fd = new FormData();
+      fd.append("file", file);
+      const response = await fetch("/api/admin/upload", { method: "POST", headers, body: fd });
+      if (!response.ok) throw new Error("Error al subir imagen");
+      const data = await response.json();
+      if (data.url) urls.push(data.url);
+    }
+    if (urls.length) {
+      const actuales = campo.value.split("\n").map((u) => u.trim()).filter(Boolean);
+      campo.value = [...actuales, ...urls].join("\n");
+      renderGaleriaPreview();
+      toast(`${urls.length} imagen(es) agregada(s) a la galeria`);
+    } else {
+      toast("El servidor no devolvio la URL de la imagen");
+    }
+  } catch (error) {
+    toast(error.message || "No se pudo subir la imagen");
+  }
+}
+
+document.getElementById("productGallery")?.addEventListener("input", renderGaleriaPreview);
+document.getElementById("productGalleryFile")?.addEventListener("change", (event) => {
+  subirGaleria([...event.target.files]);
+  event.target.value = "";
+});
 
 async function createCategory(event) {
   event.preventDefault();

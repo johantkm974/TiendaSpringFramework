@@ -29,6 +29,14 @@ public class LegacySchemaMigrator implements CommandLineRunner {
         }
         permitirNulosEnColumnasLegacyUsuarios();
         permitirNulosEnColumnasLegacyVentas();
+        agregarColumnaGaleriaImagenes();
+    }
+
+    /* Galeria de imagenes del producto: varias URLs por producto */
+    private void agregarColumnaGaleriaImagenes() {
+        if (!existeColumna("productos", "imagenes")) {
+            jdbcTemplate.execute("ALTER TABLE productos ADD COLUMN imagenes TEXT NULL");
+        }
     }
 
     private void permitirNulosEnColumnasLegacyUsuarios() {
