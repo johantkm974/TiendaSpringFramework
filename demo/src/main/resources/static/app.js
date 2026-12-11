@@ -164,8 +164,46 @@ document.getElementById("refreshBtn").addEventListener("click", loadData);
 document.getElementById("logoutBtn").addEventListener("click", logout);
 document.getElementById("loginForm").addEventListener("submit", login);
 document.getElementById("productSearch").addEventListener("input", renderProducts);
+document.getElementById("productFilter").addEventListener("change", renderProducts);
 document.getElementById("productForm").addEventListener("submit", saveProduct);
 document.getElementById("cancelProductEditBtn").addEventListener("click", cancelProductEdit);
+
+/* Formulario de Productos desplegable: oculto por defecto, aparece a la
+   izquierda al pulsar "Nuevo producto" o "Editar" en la tarjeta. */
+function syncProductGrid() {
+  const form = document.getElementById("productForm");
+  const grid = document.getElementById("productGrid");
+  if (!form || !grid) return;
+  const visible = !form.classList.contains("hidden");
+  grid.classList.toggle("solo-tabla", !visible);
+}
+
+function abrirProductoForm() {
+  const form = document.getElementById("productForm");
+  form.classList.remove("hidden");
+  syncProductGrid();
+  form.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function cerrarProductoForm() {
+  const form = document.getElementById("productForm");
+  form.classList.add("hidden");
+  syncProductGrid();
+}
+
+document.getElementById("nuevoProductoBtn").addEventListener("click", () => {
+  resetProductForm();
+  renderProducts();
+  abrirProductoForm();
+  const f = document.getElementById("productForm");
+  if (f.nombre) f.nombre.focus();
+});
+document.getElementById("productCloseBtn").addEventListener("click", () => {
+  cancelProductEdit();
+  cerrarProductoForm();
+  toast("Formulario cerrado");
+});
+syncProductGrid();
 document.getElementById("categoryForm").addEventListener("submit", createCategory);
 document.getElementById("cancelCategoryEditBtn").addEventListener("click", cancelCategoryEdit);
 document.getElementById("categoryImageFile").addEventListener("change", function() {
@@ -522,36 +560,85 @@ function renderFeaturedProducts() {
   `).join(emptyRow("No hay productos registrados"));
 }
 
+/* Stock bajo: umbral elegido por el usuario (<= 10) */
+const STOCK_BAJO = 10;
+
 function renderProducts() {
   const query = document.getElementById("productSearch").value.trim().toLowerCase();
-  const productos = state.productos.filter((producto) => {
+  const filtro = document.getElementById("productFilter") ? document.getElementById("productFilter").value : "";
+
+  let productos = state.productos.filter((producto) => {
     return [producto.nombre, producto.codigoSku, producto.marca, producto.categoria?.nombre]
       .join(" ")
       .toLowerCase()
       .includes(query);
   });
 
-  document.getElementById("productCards").innerHTML = productos.length ? productos.map((producto) => `
-    <article class="card product-card-row">
+  if (filtro === "ACTIVO" || filtro === "INACTIVO") {
+    productos = productos.filter((producto) => producto.estado === filtro);
+  } else if (filtro === "STOCK_BAJO") {
+    productos = productos.filter((producto) => Number(producto.stock) <= STOCK_BAJO);
+  }
+
+  renderStockAlert();
+
+  document.getElementById("productCards").innerHTML = productos.length ? productos.map((producto) => {
+    const stock = Number(producto.stock) || 0;
+    const bajo = stock <= STOCK_BAJO;
+    const editando = state.editingProductId === producto.idProducto;
+    return `
+    <article class="card product-card-row${bajo ? " stock-bajo" : ""}${editando ? " editando" : ""}">
       <img src="${producto.imagen || fallbackImage()}" alt="${producto.nombre}">
       <div class="card-body">
         <div class="card-meta">
           ${stateBadge(producto.estado)}
           <span class="badge">${producto.categoria?.nombre || "Sin categoria"}</span>
+          ${bajo ? `<span class="badge warn" title="Quedan ${stock} unidades (umbral ${STOCK_BAJO})">⚠ Stock bajo: ${stock}</span>` : ""}
         </div>
         <h3>${producto.nombre}</h3>
         <p>${producto.descripcion || "Sin descripcion"}</p>
         <p><strong>SKU:</strong> ${producto.codigoSku}</p>
         <p><strong>Marca:</strong> ${producto.marca || "-"}</p>
-        <p><strong>Stock:</strong> ${producto.stock}</p>
+        <p${bajo ? ' class="stock-numero-bajo"' : ""}><strong>Stock:</strong> ${stock}</p>
         <strong class="price">${currency.format(producto.precio || 0)}</strong>
         ${menuAcciones("prod-" + producto.idProducto, `
           <button class="menu-item" onclick="editProduct(${producto.idProducto})">Editar</button>
           ${statusMenuItem("Product", producto.idProducto, producto.estado)}
         `)}
       </div>
-    </article>
-  `).join("") : emptyPanel("No hay productos para mostrar");
+    </article>`;
+  }).join("") : emptyPanel(filtro === "STOCK_BAJO"
+    ? "Ningun producto tiene stock bajo (menor o igual a " + STOCK_BAJO + ")"
+    : (filtro ? "No hay productos " + (filtro === "ACTIVO" ? "activos" : "inactivos") + " para este filtro" : "No hay productos para mostrar"));
+}
+
+/* Alerta de stock bajo: avisa arriba y permite filtrar de un clic */
+function renderStockAlert() {
+  const caja = document.getElementById("stockAlert");
+  if (!caja) return;
+  const bajos = state.productos.filter((p) => (Number(p.stock) || 0) <= STOCK_BAJO);
+  if (!bajos.length) {
+    caja.classList.add("hidden");
+    caja.innerHTML = "";
+    return;
+  }
+  const sinStock = bajos.filter((p) => Number(p.stock) === 0).length;
+  caja.classList.remove("hidden");
+  caja.innerHTML = `
+    <span class="stock-alert-ico">⚠️</span>
+    <span>
+      <strong>${bajos.length} producto${bajos.length > 1 ? "s" : ""} con stock bajo</strong>
+      <small>Se considera stock bajo cuando hay ${STOCK_BAJO} unidades o menos.${sinStock ? ` ${sinStock} sin stock.` : ""}</small>
+    </span>
+    <button class="mini-btn warn" type="button" id="stockAlertBtn">Ver los ${bajos.length}</button>`;
+  const btn = document.getElementById("stockAlertBtn");
+  if (btn) {
+    btn.addEventListener("click", () => {
+      document.getElementById("productFilter").value = "STOCK_BAJO";
+      renderProducts();
+      toast("Filtro aplicado: stock bajo");
+    });
+  }
 }
 
 function renderSales() {
@@ -676,10 +763,12 @@ async function saveProduct(event) {
   if (idProducto) {
     await saveAndRefresh(`/api/productos/${idProducto}`, "PUT", producto, "Producto actualizado");
     cancelProductEdit();
+    cerrarProductoForm();
     return;
   }
   await saveAndRefresh("/api/productos", "POST", producto, "Producto guardado");
   resetProductForm();
+  cerrarProductoForm();
 }
 
 function editProduct(id) {
@@ -701,15 +790,18 @@ function editProduct(id) {
   form.descripcion.value = producto.descripcion || "";
 
   state.editingProductId = producto.idProducto;
-  document.getElementById("productFormTitle").textContent = `Editando #${producto.idProducto}`;
+  document.getElementById("productFormTitle").textContent = `Editando #${producto.idProducto} · ${producto.nombre}`;
   document.getElementById("productSubmitBtn").textContent = "Actualizar producto";
   document.getElementById("cancelProductEditBtn").classList.remove("hidden");
-  document.getElementById("productForm").scrollIntoView({ behavior: "smooth", block: "start" });
+  renderProducts();
+  abrirProductoForm();
+  toast(`Editando: ${producto.nombre}`);
 }
 
 function cancelProductEdit() {
   state.editingProductId = null;
   resetProductForm();
+  renderProducts();
 }
 
 function resetProductForm() {

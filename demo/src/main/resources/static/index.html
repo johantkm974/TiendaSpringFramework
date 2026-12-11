@@ -102,11 +102,23 @@
           <h2>Productos</h2>
           <span>Catalogo activo, precios y control de stock.</span>
         </div>
-        <input class="search" id="productSearch" type="search" placeholder="Buscar producto o SKU">
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <input class="search" id="productSearch" type="search" placeholder="Buscar producto o SKU" style="max-width:220px;">
+          <select class="search" id="productFilter" style="width:auto;" title="Filtrar por estado o por stock bajo">
+            <option value="">Todos</option>
+            <option value="ACTIVO">Solo activos</option>
+            <option value="INACTIVO">Solo inactivos</option>
+            <option value="STOCK_BAJO">Stock bajo (&le; 10)</option>
+          </select>
+          <button class="ghost-btn" id="nuevoProductoBtn" type="button" title="Abrir el formulario para agregar un producto">+ Nuevo producto</button>
+        </div>
       </div>
 
-      <div class="work-grid">
-        <form class="form-panel" id="productForm">
+      <div class="stock-alert hidden" id="stockAlert"></div>
+
+      <div class="work-grid" id="productGrid">
+        <form class="form-panel hidden" id="productForm">
+          <button class="editor-close" type="button" id="productCloseBtn" title="Cerrar el formulario" aria-label="Cerrar el formulario">&#10005;</button>
           <h3 id="productFormTitle">Nuevo producto</h3>
           <input type="hidden" name="idProducto">
           <label>Categoria<select name="categoria" id="productCategory" required></select></label>
