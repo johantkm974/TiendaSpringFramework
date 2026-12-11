@@ -204,6 +204,72 @@ document.getElementById("productCloseBtn").addEventListener("click", () => {
   toast("Formulario cerrado");
 });
 syncProductGrid();
+
+/* ── Formularios desplegables de las demas secciones (Ventas, Clientes,
+   Envios, Usuarios, Categorias): ocultos por defecto; aparecen a la
+   izquierda al pulsar "+ Nuevo ..." o "Editar" en la tabla. ── */
+function syncFormGrid(formId, gridId) {
+  const form = document.getElementById(formId);
+  const grid = document.getElementById(gridId);
+  if (!form || !grid) return;
+  grid.classList.toggle("solo-tabla", form.classList.contains("hidden"));
+}
+
+function abrirForm(formId, gridId) {
+  const form = document.getElementById(formId);
+  if (!form) return;
+  form.classList.remove("hidden");
+  syncFormGrid(formId, gridId);
+  form.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function cerrarForm(formId, gridId) {
+  const form = document.getElementById(formId);
+  if (!form) return;
+  form.classList.add("hidden");
+  syncFormGrid(formId, gridId);
+}
+
+const formulariosDesplegables = [
+  { form: "saleForm",     grid: "saleGrid",     nuevo: "nuevaVentaBtn",     cerrar: "saleCloseBtn" },
+  { form: "clientForm",   grid: "clientGrid",   nuevo: "nuevoClienteBtn",   cerrar: "clientCloseBtn" },
+  { form: "shippingForm", grid: "shippingGrid", nuevo: "nuevoEnvioBtn",     cerrar: "shippingCloseBtn" },
+  { form: "userForm",     grid: "userGrid",     nuevo: "nuevoUsuarioBtn",   cerrar: "userCloseBtn" },
+  { form: "categoryForm", grid: "categoryGrid", nuevo: "nuevaCategoriaBtn", cerrar: "categoryCloseBtn" }
+];
+
+formulariosDesplegables.forEach((cfg) => {
+  const nuevoBtn = document.getElementById(cfg.nuevo);
+  const cerrarBtn = document.getElementById(cfg.cerrar);
+
+  if (nuevoBtn) {
+    nuevoBtn.addEventListener("click", () => {
+      if (cfg.form === "categoryForm") {
+        cancelCategoryEdit();
+      } else {
+        document.getElementById(cfg.form).reset();
+      }
+      abrirForm(cfg.form, cfg.grid);
+      const primero = document.getElementById(cfg.form).querySelector("select, input:not([type=hidden]), textarea");
+      if (primero) primero.focus();
+    });
+  }
+
+  if (cerrarBtn) {
+    cerrarBtn.addEventListener("click", () => {
+      if (cfg.form === "categoryForm" && !document.getElementById("cancelCategoryEditBtn").classList.contains("hidden")) {
+        cancelCategoryEdit();
+      } else {
+        document.getElementById(cfg.form).reset();
+      }
+      cerrarForm(cfg.form, cfg.grid);
+      toast("Formulario cerrado");
+    });
+  }
+
+  syncFormGrid(cfg.form, cfg.grid);
+});
+
 document.getElementById("categoryForm").addEventListener("submit", createCategory);
 document.getElementById("cancelCategoryEditBtn").addEventListener("click", cancelCategoryEdit);
 document.getElementById("categoryImageFile").addEventListener("change", function() {
@@ -854,11 +920,13 @@ async function createCategory(event) {
   if (idCategoria) {
     await saveAndRefresh(`/api/categorias/${idCategoria}`, "PUT", categoria, "Categoria actualizada");
     cancelCategoryEdit();
+    cerrarForm("categoryForm", "categoryGrid");
     return;
   }
   await saveAndRefresh("/api/categorias", "POST", categoria, "Categoria guardada");
   event.currentTarget.reset();
   document.getElementById("categoryImagePreview").innerHTML = "";
+  cerrarForm("categoryForm", "categoryGrid");
 }
 
 function editCategory(id) {
@@ -878,10 +946,11 @@ function editCategory(id) {
   const preview = document.getElementById("categoryImagePreview");
   preview.innerHTML = categoria.imagenUrl ? `<img src="${categoria.imagenUrl}" style="max-height:80px;border-radius:6px">` : "";
 
-  document.getElementById("categoryFormTitle").textContent = `Editando #${categoria.idCategoria}`;
+  document.getElementById("categoryFormTitle").textContent = `Editando #${categoria.idCategoria} · ${categoria.nombre}`;
   document.getElementById("categorySubmitBtn").textContent = "Actualizar categoria";
   document.getElementById("cancelCategoryEditBtn").classList.remove("hidden");
-  document.getElementById("categoryForm").scrollIntoView({ behavior: "smooth", block: "start" });
+  abrirForm("categoryForm", "categoryGrid");
+  toast(`Editando: ${categoria.nombre}`);
 }
 
 function cancelCategoryEdit() {
@@ -907,6 +976,7 @@ async function createUser(event) {
     estado: "ACTIVO"
   }, "Usuario guardado");
   event.currentTarget.reset();
+  cerrarForm("userForm", "userGrid");
 }
 
 async function createClient(event) {
@@ -921,6 +991,7 @@ async function createClient(event) {
     estado: "ACTIVO"
   }, "Cliente guardado");
   event.currentTarget.reset();
+  cerrarForm("clientForm", "clientGrid");
 }
 
 async function createSale(event) {
@@ -933,6 +1004,7 @@ async function createSale(event) {
     estado: form.get("estado")
   }, "Venta registrada");
   event.currentTarget.reset();
+  cerrarForm("saleForm", "saleGrid");
 }
 
 async function createShipping(event) {
@@ -946,6 +1018,7 @@ async function createShipping(event) {
     estadoEnvio: form.get("estadoEnvio")
   }, "Envio registrado");
   event.currentTarget.reset();
+  cerrarForm("shippingForm", "shippingGrid");
 }
 
 async function updateSaleStatus(id, estado) {

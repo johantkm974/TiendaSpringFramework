@@ -523,6 +523,26 @@ h2 { font-size: 20px; font-weight: 700; }
 }
 .stock-numero-bajo strong { color: #b45309; }
 .stock-numero-bajo { color: #b45309; font-weight: 700; }
+
+/* ── DEMAS SECCIONES: formulario desplegable (Ventas, Clientes,
+   Envios, Usuarios, Categorias) ── */
+#saleGrid.solo-tabla,
+#clientGrid.solo-tabla,
+#shippingGrid.solo-tabla,
+#userGrid.solo-tabla,
+#categoryGrid.solo-tabla { grid-template-columns: minmax(0, 1fr); }
+
+#saleForm h3,
+#clientForm h3,
+#shippingForm h3,
+#userForm h3,
+#categoryForm h3 { padding-right: 34px; }
+
+#saleForm:not(.hidden),
+#clientForm:not(.hidden),
+#shippingForm:not(.hidden),
+#userForm:not(.hidden),
+#categoryForm:not(.hidden) { animation: editorPop 0.18s ease; }
 tr.fila-editando {
   background: #fffbeb;
   box-shadow: inset 3px 0 0 var(--amber);

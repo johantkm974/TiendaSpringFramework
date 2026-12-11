@@ -145,10 +145,12 @@
           <h2>Ventas</h2>
           <span>Registro de pedidos y estados de pago.</span>
         </div>
+        <button class="ghost-btn" id="nuevaVentaBtn" type="button" title="Abrir el formulario para registrar una venta">+ Nueva venta</button>
       </div>
 
-      <div class="work-grid">
-        <form class="form-panel compact" id="saleForm">
+      <div class="work-grid" id="saleGrid">
+        <form class="form-panel compact hidden" id="saleForm">
+          <button class="editor-close" type="button" id="saleCloseBtn" title="Cerrar el formulario" aria-label="Cerrar el formulario">&#10005;</button>
           <h3>Nueva venta</h3>
           <label>Cliente<select name="cliente" id="saleClient" required></select></label>
           <label>Vendedor<select name="vendedor" id="saleSeller" required></select></label>
@@ -187,10 +189,12 @@
           <h2>Clientes</h2>
           <span>Compradores, contacto e historial comercial.</span>
         </div>
+        <button class="ghost-btn" id="nuevoClienteBtn" type="button" title="Abrir el formulario para agregar un cliente">+ Nuevo cliente</button>
       </div>
 
-      <div class="work-grid">
-        <form class="form-panel" id="clientForm">
+      <div class="work-grid" id="clientGrid">
+        <form class="form-panel hidden" id="clientForm">
+          <button class="editor-close" type="button" id="clientCloseBtn" title="Cerrar el formulario" aria-label="Cerrar el formulario">&#10005;</button>
           <h3>Nuevo cliente</h3>
           <label>Nombres<input name="nombres" required></label>
           <label>Apellidos<input name="apellidos" required></label>
@@ -224,10 +228,12 @@
           <h2>Envios</h2>
           <span>Preparacion, ruta y entregas.</span>
         </div>
+        <button class="ghost-btn" id="nuevoEnvioBtn" type="button" title="Abrir el formulario para registrar un envio">+ Nuevo envio</button>
       </div>
 
-      <div class="work-grid">
-        <form class="form-panel compact" id="shippingForm">
+      <div class="work-grid" id="shippingGrid">
+        <form class="form-panel compact hidden" id="shippingForm">
+          <button class="editor-close" type="button" id="shippingCloseBtn" title="Cerrar el formulario" aria-label="Cerrar el formulario">&#10005;</button>
           <h3>Nuevo envio</h3>
           <label>Venta<select name="venta" id="shippingSale" required></select></label>
           <label>Distrito<input name="distrito" required placeholder="Lima"></label>
@@ -269,10 +275,12 @@
           <h2>Usuarios</h2>
           <span>Administradores, vendedores y estado de cuenta.</span>
         </div>
+        <button class="ghost-btn" id="nuevoUsuarioBtn" type="button" title="Abrir el formulario para agregar un usuario">+ Nuevo usuario</button>
       </div>
 
-      <div class="work-grid">
-        <form class="form-panel" id="userForm">
+      <div class="work-grid" id="userGrid">
+        <form class="form-panel hidden" id="userForm">
+          <button class="editor-close" type="button" id="userCloseBtn" title="Cerrar el formulario" aria-label="Cerrar el formulario">&#10005;</button>
           <h3>Nuevo usuario</h3>
           <label>Rol<select name="rol" id="userRole" required></select></label>
           <label>Nombres<input name="nombres" required></label>
@@ -307,10 +315,12 @@
           <h2>Categorias</h2>
           <span>Organizacion del almacen y catalogo.</span>
         </div>
+        <button class="ghost-btn" id="nuevaCategoriaBtn" type="button" title="Abrir el formulario para agregar una categoria">+ Nueva categoria</button>
       </div>
 
-      <div class="work-grid">
-        <form class="form-panel compact" id="categoryForm">
+      <div class="work-grid" id="categoryGrid">
+        <form class="form-panel compact hidden" id="categoryForm">
+          <button class="editor-close" type="button" id="categoryCloseBtn" title="Cerrar el formulario" aria-label="Cerrar el formulario">&#10005;</button>
           <h3 id="categoryFormTitle">Nueva categoria</h3>
           <input type="hidden" name="idCategoria">
           <label>Nombre<input name="nombre" required placeholder="Tarjetas graficas"></label>
