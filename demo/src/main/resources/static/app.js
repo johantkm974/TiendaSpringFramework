@@ -617,7 +617,10 @@ function renderMetrics() {
     metric("Categorias", state.categorias.length),
     metric("Envios activos", resumen.enviosActivos || 0),
     metric("Ticket promedio", currency.format(state.ventas.length ? totalVentas / state.ventas.length : 0)),
-    metric("Bajo stock", resumen.bajoStock || 0)
+    /* Bajo stock: se calcula aqui con MISMO umbral que la alerta de
+       Productos (STOCK_BAJO). El backend sigue mandando bajoStock con
+       umbral <= 5 y por eso el panel salia en 0. */
+    metric("Bajo stock", state.productos.filter((producto) => (Number(producto.stock) || 0) <= STOCK_BAJO).length)
   ].join("");
 }
 
