@@ -443,6 +443,77 @@ input:focus, select:focus, textarea:focus {
   border-radius: 999px;
 }
 
+/* ── MEDIOS DE PAGO (ficha de producto y carrito de la tienda) ── */
+.pm-pagos {
+  display: grid;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #f9fafb;
+}
+
+.pm-pagos-titulo {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .4px;
+  text-transform: uppercase;
+  color: var(--dark);
+}
+
+.pm-pagos-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.chip-pago {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  min-width: 46px;
+  padding: 0 9px;
+  border: 1px solid #d1d5db;
+  border-radius: 5px;
+  background: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  color: #374151;
+}
+
+.chip-visa {
+  color: #1a1f71;
+  font-style: italic;
+  font-size: 13.5px;
+  letter-spacing: 1px;
+}
+
+.chip-mc { padding: 0 7px; gap: 0; }
+.chip-mc i { display: block; width: 15px; height: 15px; border-radius: 50%; }
+.chip-mc i:first-child { background: #eb001b; }
+.chip-mc i:last-child { background: #f79e1b; margin-left: -6px; mix-blend-mode: multiply; }
+
+.chip-diners { color: #0079be; }
+.chip-yape { background: #5c2d91; border-color: #5c2d91; color: #fff; }
+.chip-plin { background: #00bfa5; border-color: #00bfa5; color: #04312c; }
+.chip-mp { background: #009ee3; border-color: #009ee3; color: #fff; }
+
+.pm-cuotas {
+  justify-self: start;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.pm-cuotas:empty { display: none; }
+
 @media (max-width: 720px) {
   .product-modal-grid {
     grid-template-columns: 1fr;

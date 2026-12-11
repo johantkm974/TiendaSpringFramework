@@ -289,6 +289,14 @@ function renderCarrito() {
   document.getElementById("cartTotal").textContent = currency.format(totalConEnvio);
   document.getElementById("cartCount").textContent = getCarritoCount() > 0 ? `(${getCarritoCount()})` : "";
 
+  /* Cuotas del carrito: 6 pagos sobre el total con envio */
+  const cuotasEl = document.getElementById("cartCuotas");
+  if (cuotasEl) {
+    cuotasEl.textContent = items.length
+      ? `Págalo en 6 cuotas desde ${currency.format(totalConEnvio / 6)}`
+      : "";
+  }
+
   const checkoutBtn = document.getElementById("checkoutBtn");
   if (checkoutBtn) {
     checkoutBtn.disabled = items.length === 0;

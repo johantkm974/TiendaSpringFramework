@@ -26,6 +26,18 @@
           <div id="pmOffer"></div>
           <div class="product-modal-price" id="pmPrice"></div>
           <button class="primary-btn" id="pmBtn"></button>
+          <div class="pm-pagos">
+            <span class="pm-pagos-titulo">Pago seguro con MercadoPago</span>
+            <div class="pm-pagos-chips">
+              <span class="chip-pago chip-visa">VISA</span>
+              <span class="chip-pago chip-mc" title="Mastercard"><i></i><i></i></span>
+              <span class="chip-pago chip-diners">Diners</span>
+              <span class="chip-pago chip-yape">Yape</span>
+              <span class="chip-pago chip-plin">Plin</span>
+              <span class="chip-pago chip-mp">MP</span>
+            </div>
+            <span class="pm-cuotas" id="pmCuotas"></span>
+          </div>
         </div>
       </div>
     </div>
@@ -53,6 +65,7 @@
     const price = document.getElementById('pmPrice');
     const cat = document.getElementById('pmCat');
     const btn = document.getElementById('pmBtn');
+    const cuotas = document.getElementById('pmCuotas');
 
     /* Estado de carga inmediato */
     cat.textContent = 'Cargando...';
@@ -61,6 +74,7 @@
     specs.innerHTML = '';
     offer.innerHTML = '';
     price.innerHTML = '';
+    if (cuotas) cuotas.textContent = '';
     btn.textContent = '...';
     btn.disabled = true;
     modal.classList.add('open');
@@ -92,6 +106,11 @@
       } else {
         offer.innerHTML = '';
         price.innerHTML = `<span class="price">${currency.format(product.precio || 0)}</span>`;
+      }
+
+      /* Cuotas: 6 pagos sobre el precio final (igual que la tienda) */
+      if (cuotas) {
+        cuotas.textContent = `Págalo en 6 cuotas desde ${currency.format((Number(product.precio) || 0) / 6)}`;
       }
 
       btn.disabled = false;
